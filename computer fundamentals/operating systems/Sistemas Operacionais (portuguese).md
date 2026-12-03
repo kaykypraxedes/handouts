@@ -56,7 +56,7 @@ A **política** define o que deve ser feito; o **mecanismo**, como realizar a de
 
 ### Endereços de Dispositivos:
 
-Os dispositivos possuem registradores de controle e dados, utilizados pelo processador para consultar informações e enviar comandos. O *driver* conhece sua organização e os acessa por **E/S mapeada em memória** (MMIO - *Memory-Mapped I/O*) ou por instruções e endereços específicos de entrada e saída (E/S), conforme a arquitetura.
+Os dispositivos possuem registradores de controle e dados, utilizados pelo processador para consultar informações e enviar comandos. O *driver* conhece sua organização e os acessa por **I/O mapeada em memória** (MMIO - *Memory-Mapped I/O*) ou por instruções e endereços específicos de entrada e saída (I/O), conforme a arquitetura.
 
 ## Desvios:
 
@@ -93,7 +93,7 @@ As **chamadas de sistema** permitem às aplicações solicitar serviços como le
 
 ---
 
-# 1. Arquitetura de Sistemas Operacionais
+# 1. Arquitetura
 
 ## Divisão do Núcleo:
 
@@ -166,13 +166,13 @@ Um **programa** é uma sequência de instruções armazenada, sem uma execução
 
 ### Sistema Monotarefa:
 
-Executa uma tarefa de cada vez, até sua conclusão. Enquanto ela espera uma operação de E/S, o processador pode permanecer ocioso.
+Executa uma tarefa de cada vez, até sua conclusão. Enquanto ela espera uma operação de I/O, o processador pode permanecer ocioso.
 
 ### Sistema Multitarefa:
 
-Mantém várias tarefas em andamento, alternando o uso da CPU. Se uma fica bloqueada esperando E/S, outra pode executar. Na **multitarefa cooperativa**, a tarefa atual precisa ceder, bloquear ou terminar; um laço infinito pode impedir a alternância. Na **preemptiva**, o sistema pode retirar a CPU da tarefa mesmo sem sua cooperação.
+Mantém várias tarefas em andamento, alternando o uso da CPU. Se uma fica bloqueada esperando I/O, outra pode executar. Na **multitarefa cooperativa**, a tarefa atual precisa ceder, bloquear ou terminar; um laço infinito pode impedir a alternância. Na **preemptiva**, o sistema pode retirar a CPU da tarefa mesmo sem sua cooperação.
 
-> A espera comum por acesso à RAM não implica troca de tarefa; o exemplo considera uma espera bloqueante, como E/S.
+> A espera comum por acesso à RAM não implica troca de tarefa; o exemplo considera uma espera bloqueante, como I/O.
 
 ### Tempo Compartilhado (*Time Sharing*):
 
@@ -191,7 +191,7 @@ Distribui tempo de CPU para manter o sistema responsivo. Cada tarefa recebe uma 
 - **Bloqueada:** Não pode continuar enquanto espera algum evento ou recurso, como a chegada de dados da rede, leitura do disco ou entrada do usuário.
 - **Finalizada:** Terminou sua execução e não precisa mais utilizar o processador.
 
-Uma tarefa passa de pronta para executando ao receber a CPU. Se precisar esperar E/S, fica bloqueada e volta a pronta quando a operação termina.
+Uma tarefa passa de pronta para executando ao receber a CPU. Se precisar esperar I/O, fica bloqueada e volta a pronta quando a operação termina.
 
 ![Diagrama de Estados de uma Tarefa](images/screenshot006.png)<br>
 *Fonte: MAZIERO, Carlos A. Sistemas Operacionais: Conceitos e Mecanismos, 1. ed., 2019, p. 45.*
@@ -259,12 +259,12 @@ Descrevem o mapeamento das *threads* de usuário nas reconhecidas pelo núcleo, 
 
 ## Escalonamento de Tarefas:
 
-Define a ordem de execução das tarefas prontas conforme os objetivos do sistema. A política pode favorecer diferentes perfis: tarefas **limitadas por CPU (*CPU-bound*)** passam mais tempo processando; tarefas **limitadas por E/S (*I/O-bound*)** alternam processamento e esperas por dispositivos ou dados.
+Define a ordem de execução das tarefas prontas conforme os objetivos do sistema. A política pode favorecer diferentes perfis: tarefas **limitadas por CPU (*CPU-bound*)** passam mais tempo processando; tarefas **limitadas por I/O (*I/O-bound*)** alternam processamento e esperas por dispositivos ou dados.
 
 ### Critérios de Escalonamento:
 
 - **Tempo de vida (ou *Turnaround*):** Tempo entre a criação de uma tarefa e o seu encerramento.
-- **Tempo de espera:** Tempo acumulado na fila de tarefas prontas; não inclui o período bloqueado aguardando E/S.
+- **Tempo de espera:** Tempo acumulado na fila de tarefas prontas; não inclui o período bloqueado aguardando I/O.
 - **Tempo de resposta:** Tempo entre uma solicitação e o início de sua resposta. Em exercícios de escalonamento, costuma ser medido entre a chegada da tarefa e sua primeira execução.
 - **Justiça:** Distribuição adequada do uso do processador entre as tarefas, conforme a política do sistema; não significa necessariamente conceder tempos iguais.
 
@@ -349,7 +349,7 @@ A tarefa que possui o recurso pode **herdar temporariamente a prioridade** da ta
 
 ---
 
-# 3. Comunicação, Sincronização e Impasses
+# 3. Comunicação
 
 **Comunicação** permite trocar informações; **sincronização** coordena a ordem das operações e o acesso aos recursos. *Threads* de um processo podem usar a memória que já compartilham, enquanto processos separados recorrem a mecanismos como canais de mensagens ou memória compartilhada autorizada pelo SO.
 
@@ -662,9 +662,10 @@ Recuperar pode exigir restaurar estados ou descartar trabalho, com custo elevado
 
 ---
 
-# 4. Gestão de Memória
+# 4. Memória
 
 > Corrigido até aqui!
+
 ---
 
 # Fontes
