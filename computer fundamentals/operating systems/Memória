@@ -1,0 +1,118 @@
+### Memória
+
+* **Tipos de Memória:**
+* Explicação sobre a hierarquia de memória e exemplos sobre cada um (Registradores, Cache L1 do processador, Memória RAM, discos, dispositivos de armazenamento externos como pen-drives, cartões SD, CD-ROMs, fitas magnéticas, etc.).
+* *Referência visual:* `screenshot0024` (página 163) — mostra a relação desses tipos de memória em relação à capacidade, velocidade e custo, também indicando quando elas são ou não são voláteis.
+* *Tabela a incluir:* Exemplos de memória de cada camada, capacidades médias e velocidade média de transferência (registradores, cache, RAM e disco — considerando SSDs).
+* **Dúvida registrada:** Sobre as caches, se as divisões de Cache L1, L2 e L3 ficam dentro do processador, já que o livro fala *"o cache interno do processador (denominado cache L1), o cache externo da placa mãe (cache L2)"* (verificar se o livro faz uma confusão).
+
+
+* **Organização da Memória:**
+* Indicar que a memória RAM não pode ser completamente usada de maneira indiscriminada, já que partes dela normalmente são reservadas para mapeamento de I/Os, buffers, armazenamento da BIOS, etc.
+* *Referência visual:* `screenshot0025` (página 164) — representação da memória e seus endereços reservados (expandindo para mostrar a área da BIOS).
+* **Dúvida registrada:** Verificar se essa reserva é um padrão da RAM (física) ou se é 100% definido pelo SO.
+
+
+* **Espaço de endereçamento:**
+* O número de endereços que um computador consegue gerar depende diretamente da quantidade de vias (bits) disponíveis para o registro/barramento de endereço.
+* *Exemplos:*
+* Processadores antigos de **32 vias (32 bits):** registram endereços de $0$ até $2^{32} - 1$ (totalizando $2^{32}$ bytes = 4 GB).
+* Processadores mais modernos (como o **Core i7**): utilizam **48 vias** de endereço (mesmo sendo de arquitetura 64 bits — detalhe que será explicado posteriormente), conseguindo endereçar de $0$ até $2^{48} - 1$ (totalizando $2^{48}$ bytes, aproximadamente 256 TB de memória).
+
+
+* O espaço de endereçamento do processador independe da quantidade física de memória RAM instalada na máquina.
+* **Dúvida registrada:** Entender melhor o que ocorre na prática quando o espaço de endereçamento do processador é maior que a RAM física disponível — por exemplo, se a máquina tem 64 GB de RAM física e o processador tenta acessar um endereço correspondente a 65 GB, isso gera um erro nesse momento?
+
+
+* **Memória Virtual e MMU:**
+* **Memória Física vs. Memória Virtual:** A memória física corresponde aos endereços reais em bytes armazenados dentro dos módulos de memória RAM. Já a memória virtual (endereçamento lógico) é uma abstração utilizada internamente pelos programas e pelo processador para tornar o sistema escalável, permitindo que múltiplos programas rodem simultaneamente sem interferirem no espaço de memória uns dos outros.
+* **Abstração na Gerência de Processos:** Com a memória virtual, não é necessário conhecer a localização física exata de um aplicativo na RAM para realizar a gerência de processos, alocações ou desalocações.
+* **MMU (*Memory Management Unit*):** Unidade de hardware integrada ao próprio chip da CPU responsável por traduzir (converter) o endereço lógico/virtual solicitado pelo processador no endereço físico correspondente na memória RAM.
+* **Dúvida registrada:** Entender como funciona a separação/relação entre a visão de memória virtual do processador (quando a CPU solicita o endereço lógico 0 e a MMU traduz para o endereço físico na RAM) e a memória virtual utilizada quando escrevemos um programa (sem lidar diretamente com a RAM física) — esclarecer se são dois conceitos/tipos de memória diferentes ou apenas duas partes/camadas do mesmo processo de abstração.
+
+
+* **Formas de Organização da MMU — Memória Virtual por Partições:**
+* Forma simples de organização onde a memória é dividida em poucas partições de tamanho fixo (blocos grandes de memória), e em cada partição é carregado um processo.
+* *Referências visuais:* `screenshot0027` e `screenshot0028` — representações da memória virtual com partições.
+* **Comportamento de alocação:** Se um processo for menor que o tamanho fixo da partição, o espaço restante não utilizado é desperdiçado (fragmentação interna). Se o processo for maior que uma partição, ele precisará utilizar duas partições.
+* **Cálculo de endereços (Registradores Base e Limite):**
+* O esquema utiliza dois registradores na MMU: **Base** (endereço físico de início da partição na RAM) e **Limite** (tamanho/limite máximo do espaço, e não o endereço final).
+* No espaço virtual, o processo enxerga endereços de $0$ até seu limite.
+* Na tradução para a memória física, soma-se o endereço virtual ao registrador **Base**. Se o resultado estiver dentro do intervalo válido (menor que o limite), o acesso é permitido; caso contrário, gera-se uma interrupção.
+
+
+* **Dúvida registrada:** No modelo de partições, considera-se inicialmente que o processo inteiro entra na partição; entender melhor como funciona o caso em que apenas uma parte do processo é carregada e, ao gerar uma interrupção, a MMU/sistema precisa buscar e chamar a outra parte do processo.
+
+
+* **Formas de Organização da MMU — Memória Virtual por Segmentos:**
+* Nesse modelo, os processos têm suas seções de memória separadas (como `text`, `data`, etc.), e cada seção recebe um pedaço separado na memória RAM. A reserva deixa de ser feita por processo inteiro e passa a ser por região do processo, criando uma subdivisão muito maior, mais heterogênea em tamanho e sem uma separação rígida de blocos fixos.
+* *Referências visuais:* `screenshot0029` e `screenshot0030` — representações da memória virtual por segmentos.
+* **Desvantagem (Fragmentação Externa):** Pode gerar má utilização da memória, deixando vários blocos livres espalhados de tamanhos pequenos que não comportam novos segmentos, o que pode forçar o envio de segmentos para o disco (*swap*) a fim de liberar espaço contínuo.
+* **Cálculo de endereços (Base e Limite por Segmento):**
+* Diferentemente do modelo em que havia apenas um par de delimitadores para o processo inteiro (com **Base** indicando o endereço de início na memória real e **Limite** delimitando o *tamanho* — e não o endereço final), aqui o mecanismo funciona de forma análoga, porém individualmente para cada segmento.
+* Como os segmentos de um mesmo processo não ficam necessariamente contíguos na RAM, cada segmento possui seu próprio registro delimitando sua **Base** (início físico) e seu **Limite** (tamanho).
+* **Possível correção registrada:** Verificar se a segmentação, em vez de usar simplesmente um par de registradores indicando início e tamanho geral, opera mais próxima de um registro para a **base** e outro para o **offset** — já que tanto a segmentação quanto a paginação utilizam endereços bidimensionais na forma *(segmento, offset)* (que são mais intuitivos para o programador, porém mais difíceis de manipular para compiladores e mais sujeitos a erros lógicos).
+
+
+* **Otimização de Desempenho (Registradores Especiais de Segmento):**
+* Em um processo com múltiplos segmentos (ex.: três segmentos), realizar diversas leituras em tabela/memória para cada segmento tornaria os acessos de leitura e escrita muito lentos.
+* Para evitar consultas constantes e manter o desempenho (funcionando de forma semelhante a um cache interno), utilizam-se registradores especiais dedicados aos segmentos em uso:
+* **CS (*Code Segment*):** indica o segmento onde se encontra o código atualmente em execução.
+* **SS (*Stack Segment*):** indica a pilha em uso pelo processo atual (útil, por exemplo, quando o processo possui várias threads).
+* **DS, ES, FS e GS (*Data Segments*):** quatro registradores que apontam para os segmentos de dados utilizados pelo processo atual.
+
+
+* **Formas de Organização da MMU — Memória Virtual por Páginas (Paginação):**
+* **Conceito e Tamanho:** A memória é dividida em pequenos blocos de tamanho fixo — normalmente **4 KB** (valor padronizado, embora não único, existindo outras arquiteturas com tamanhos diferentes). O mapeamento relaciona o endereçamento lógico à memória física e realiza a conversão entre eles.
+* *Referências visuais:* `screenshot0031` e `screenshot0032` — representações da memória virtual por páginas.
+* **Vantagens:**
+* **Aproveitamento de espaço:** Por usar blocos de tamanho padronizado, elimina o problema de buracos inutilizáveis na memória física (qualquer quadro livre serve para qualquer página).
+* **Facilidade de conversão e eficiência:** Apenas uma parte do endereço precisa ser traduzida; a outra serve diretamente para localização interna dentro da página. Além disso, favorece a localidade espacial dos dados (tópico que será aprofundado posteriormente).
+
+
+* **Estrutura do Endereço Virtual:**
+* Assim como a segmentação, trabalha com lógica bidimensional: quando um endereço de memória é buscado, uma parte dos bits identifica a **página** (o bloco que deve ser trazido/traduzido) e os $n$ bits restantes representam o **offset** (deslocamento interno dentro daquele bloco).
+
+
+* **Tabela de Páginas e PTBR:**
+* O mapeamento é feito por meio de uma **Tabela de Páginas**, onde cada entrada corresponde a uma página do processo e armazena o número do **quadro** (*frame*) físico onde ela se encontra na RAM.
+* A tabela é referenciada dentro da MMU pelo registrador **PTBR** (*Page Table Base Register*), que é atualizado a cada troca de contexto.
+
+
+* **Flags de Status e Controle (Bits da Entrada da Tabela de Páginas):**
+* Além do número do quadro correspondente na memória física, cada entrada na tabela de páginas possui um conjunto de bits para controle e gerenciamento (entre outros que podem existir, os principais são):
+* **`valid`:** indica se a página é válida ou se o dado armazenado nela está desatualizado.
+* **`writable`:** controla a permissão de acesso — indica se há permissão de escrita ou apenas permissão de leitura.
+* **`user`:** define o nível de privilégio da página — indica se ela pode ser acessada em modo usuário ou se é restrita ao modo kernel.
+* **`present`:** indica se a página está atualmente carregada na memória RAM.
+* **`accessed`:** indica se a página foi acessada recentemente (utilizado principalmente pelos algoritmos de paginação para definir políticas de troca).
+* **`dirty`:** indica se a página na memória foi modificada (escrita).
+
+
+* **Tabelas de Páginas Multinível:**
+* **Problema das Tabelas Lineares:** Em um mapeamento linear tradicional, a tabela de páginas tem um tamanho fixo por processo. Por exemplo, em uma arquitetura de 32 bits com páginas de 4 KB, existem $2^{20}$ páginas possíveis e cada entrada ocupa 32 bits (4 bytes — sendo 20 bits para o número do quadro e os 12 bits restantes para flags de controle). Isso exige uma tabela linear de 4 MB por processo, o que representa um desperdício enorme para processos pequenos (muitas vezes centenas de vezes maior que o próprio processo).
+* **Organização Hierárquica em Árvore:** Modelo utilizado atualmente em que o mapeamento é dividido hierarquicamente de acordo com a alocação real do processo, evitando desperdício de memória e mantendo a eficiência tanto para processos pequenos quanto para processos grandes.
+* **Funcionamento sob Demanda:** Existe uma tabela inicial (tabela primária) que contém ponteiros para tabelas de páginas secundárias (e assim sucessivamente nos níveis seguintes), até alcançar a tabela que contém os números dos quadros desejados. Se uma tabela secundária não possuir nenhuma entrada válida, ela simplesmente não é alocada — mantendo apenas a tabela base primária ativa e economizando memória.
+* **Exemplo de Decomposição (2 Níveis):** Em um endereço virtual de 32 bits, retiram-se os **12 bits** de *offset* e os **20 bits** restantes são divididos em duas partes: uma parte indica qual entrada/ponteiro procurar na tabela de páginas principal e a outra parte indica qual posição acessar na tabela de páginas secundária *(nota: conferir na imagem `screenshot0035` qual das metades corresponde aos bits mais significativos vs. menos significativos)*.
+* *Referências visuais:* `screenshot0033`, `screenshot0034` e `screenshot0035` — representações das tabelas de páginas multinível e do processo de decomposição do endereço.
+
+
+* **Cache da Tabela de Páginas — TLB (*Translation Lookaside Buffer*):**
+* **Motivação:** Embora as tabelas de páginas multinível economizem espaço em memória, elas aumentam consideravelmente o tempo de acesso, pois exigem múltiplas leituras sucessivas na memória até encontrar o endereço físico real.
+* **Funcionamento:** Como a maioria dos acessos à memória tende a se repetir (localidade), adiciona-se um buffer de cache interno na própria MMU chamado **TLB (*Translation Lookaside Buffer*)**, que armazena os pares *página–quadro* obtidos em consultas recentes.
+* **TLB Hit vs. TLB Miss:**
+* Antes de percorrer a tabela de páginas na memória, a MMU consulta a TLB.
+* **TLB Hit:** A tradução é encontrada diretamente na TLB, evitando leituras extras na tabela de páginas.
+* **TLB Miss:** A tradução não está na TLB, fazendo com que a MMU percorra a tabela de páginas na memória (e atualize a TLB com o novo mapeamento).
+
+
+* **Localidade de Referência:**
+* Princípio que explica os padrões previsíveis de acesso à memória pelos programas e fundamenta o uso de caches e blocos de paginação. Divide-se em pelo menos três formas principais:
+* **Localidade Temporal:** Um recurso utilizado recentemente tem alta probabilidade de ser utilizado novamente em um futuro próximo. É por esse motivo que, ao acessar um dado, o sistema o traz para uma memória cache mais próxima do processador, agilizando os próximos acessos.
+* **Localidade Espacial:** Um recurso tem maior probabilidade de ser acessado se outro recurso fisicamente próximo a ele já foi acessado. Por isso, em vez de buscar apenas o dado isolado, o sistema carrega um bloco inteiro de dados (seja uma página, um segmento ou o processo).
+* **Localidade Sequencial:** Caso específico da localidade espacial em que há predominância de acessos sequenciais aos recursos (por exemplo, ao percorrer uma matriz linha por linha, avançando de coluna em coluna antes de passar para a próxima linha).
+
+
+* **Impacto no Desempenho e Boas Práticas:**
+* Respeitar os princípios de localidade ao estruturar o código reduz drasticamente a ocorrência de *cache misses* e *page misses*, aumentando muito a eficiência de execução.
+* Embora hoje muitas estruturas de dados abstraiam essa complexidade, algoritmos reorganizem padrões de acesso e compiladores otimizem trechos escritos de forma menos eficiente para a memória, manter boas práticas de acesso ainda é fundamental.

@@ -272,52 +272,59 @@ Define a ordem de execução das tarefas prontas conforme os objetivos do sistem
 
 Os exemplos a seguir utilizam a mesma tabela de tarefas e hipóteses simplificadas para permitir a comparação:
 
-![Tarefas Utilizadas nos Exemplos de Escalonamento](images/screenshot008.png)<br>
-*Fonte: MAZIERO, Carlos A. Sistemas Operacionais: Conceitos e Mecanismos, 1. ed., 2019, p. 73.*
+| Tarefa | `t1` | `t2` | `t3` | `t4` | `t5` |
+| --- | --- | --- | --- | --- | --- |
+| Ingresso | 0 | 0 | 1 | 3 | 5 |
+| Duração | 5 | 2 | 4 | 1 | 2 |
+| Prioridade | 2 | 3 | 1 | 4 | 5 |
 
 > O **critério de desempate** entre tarefas de mesma prioridade e com início no mesmo ciclo é o número da tarefa em ordem crescente.
 
-**FCFS (*First-Come, First-Served*):** Atende as tarefas pela ordem de chegada à fila de prontas, sem preempção. Uma tarefa longa pode fazer várias tarefas curtas esperarem atrás dela.
+- **FCFS (*First-Come, First-Served*):** Atende as tarefas pela ordem de chegada à fila de prontas, sem preempção. Uma tarefa longa pode fazer várias tarefas curtas esperarem atrás dela.
 
 ![Escalonamento FCFS](images/screenshot009.png)<br>
 *Fonte: MAZIERO, Carlos A. Sistemas Operacionais: Conceitos e Mecanismos, 1. ed., 2019, p. 73.*
 
-**Revezamento (*Round Robin*):** Utiliza preempção por tempo. Quando esgota seu *quantum*, a tarefa que ainda pode continuar volta ao final da fila de prontas. Se bloquear ou terminar antes disso, libera a CPU antecipadamente.
+- **Revezamento (*Round Robin*):** Utiliza preempção por tempo. Quando esgota seu *quantum*, a tarefa que ainda pode continuar volta ao final da fila de prontas. Se bloquear ou terminar antes disso, libera a CPU antecipadamente.
 
 ![Escalonamento *Round Robin*](images/screenshot010.png)<br>
 *Fonte: MAZIERO, Carlos A. Sistemas Operacionais: Conceitos e Mecanismos, 1. ed., 2019, p. 74.*
 
-**SJF (*Shortest Job First*):** Escolhe a tarefa pronta com o menor próximo trecho de processamento na CPU, sem preempção. Em exercícios em que cada tarefa possui apenas um trecho, esse valor corresponde ao seu tempo total de execução.
+- **SJF (*Shortest Job First*):** Escolhe a tarefa pronta com o menor próximo trecho de processamento na CPU, sem preempção. Em exercícios em que cada tarefa possui apenas um trecho, esse valor corresponde ao seu tempo total de execução.
 
 ![Escalonamento SJF](images/screenshot011.png)<br>
 *Fonte: MAZIERO, Carlos A. Sistemas Operacionais: Conceitos e Mecanismos, 1. ed., 2019, p. 76.*
 
-**SRTF (*Shortest Remaining Time First*):** É a versão preemptiva do SJF. Executa a tarefa com o menor tempo restante no trecho de CPU considerado e pode interromper a tarefa atual se outra com tempo restante menor entrar na fila de prontas.
+- **SRTF (*Shortest Remaining Time First*):** É a versão preemptiva do SJF. Executa a tarefa com o menor tempo restante no trecho de CPU considerado e pode interromper a tarefa atual se outra com tempo restante menor entrar na fila de prontas.
 
 ![Escalonamento SRTF](images/screenshot012.png)<br>
 *Fonte: MAZIERO, Carlos A. Sistemas Operacionais: Conceitos e Mecanismos, 1. ed., 2019, p. 77.*
 
 > Na prática, a duração dos próximos trechos de CPU geralmente não é conhecida. Políticas baseadas nessa duração precisam trabalhar com **estimativas**, como as obtidas pelo histórico de execução. SJF e SRTF também podem provocar inanição de tarefas longas se tarefas curtas continuarem chegando.
 
-**PRIOc (Prioridade Cooperativa):** Escolhe a tarefa pronta de maior prioridade. A tarefa atual não sofre preempção por essa política: continua até terminar, bloquear ou ceder a CPU. Isso não impede que o processador atenda interrupções de dispositivos.
+- **PRIOc (Prioridade Cooperativa):** Escolhe a tarefa pronta de maior prioridade. A tarefa atual não sofre preempção por essa política: continua até terminar, bloquear ou ceder a CPU. Isso não impede que o processador atenda interrupções de dispositivos.
 
 ![Escalonamento PRIOc](images/screenshot013.png)<br>
 *Fonte: MAZIERO, Carlos A. Sistemas Operacionais: Conceitos e Mecanismos, 1. ed., 2019, p. 78.*
 
-**PRIOp (Prioridade Preemptiva):** É parecido com o modelo cooperativo, mas utiliza preempção. Se uma tarefa de maior prioridade entrar na fila de prontas, **a execução atual será pausada** para que a nova tarefa seja executada.
+- **PRIOp (Prioridade Preemptiva):** É parecido com o modelo cooperativo, mas utiliza preempção. Se uma tarefa de maior prioridade entrar na fila de prontas, **a execução atual será pausada** para que a nova tarefa seja executada.
 
 ![Escalonamento PRIOp](images/screenshot014.png)<br>
 *Fonte: MAZIERO, Carlos A. Sistemas Operacionais: Conceitos e Mecanismos, 1. ed., 2019, p. 78.*
 
-**PRIOd (Prioridade Dinâmica):** Altera prioridades ao longo do tempo. O **envelhecimento (*aging*)** aumenta a prioridade de quem espera, reduzindo o risco de inanição (*starvation*). As regras de aumento e retorno à prioridade base dependem da política, que deve permitir o progresso das tarefas preteridas.
+- **PRIOd (Prioridade Dinâmica):** Altera prioridades ao longo do tempo. O **envelhecimento (*aging*)** aumenta a prioridade de quem espera, reduzindo o risco de inanição (*starvation*). As regras de aumento e retorno à prioridade base dependem da política, que deve permitir o progresso das tarefas preteridas.
 
 ![Escalonamento PRIOd](images/screenshot015.png)<br>
 *Fonte: **Adaptado** de MAZIERO, Carlos A. Sistemas Operacionais: Conceitos e Mecanismos, 1. ed., 2019, p. 80.*
 
 **Comparação entre os algoritmos:**
 
-![Comparação entre os algoritmos](images/screenshot016.png)<br>
-*Fonte: MAZIERO, Carlos A. Sistemas Operacionais: Conceitos e Mecanismos, 1. ed., 2019, p. 82.*
+| Algoritmo de Escalonamento | **FCFS** | **RR** | **SJF** | **SRTF** | **PRIOc** | **PRIOp** | **PRIOd** |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Tempo médio de execução ($T_t$) | 8.0 | 8.4 | 5.8 | 5.4 | 6.6 | 5.6 | 5.8 |
+| Tempo médio de espera ($T_w$) | 5.2 | 5.6 | 3.0 | 2.6 | 3.8 | 2.8 | 3.0 |
+| Número de trocas de contexto | 4 | 7 | 4 | 5 | 4 | 6 | 6 |
+| Tempo total de processamento | 14 | 14 | 14 | 14 | 14 | 14 | 14 |
 
 ### Inversão de Prioridade:
 
