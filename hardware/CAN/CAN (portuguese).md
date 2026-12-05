@@ -9,6 +9,16 @@
 
 **Autor: Kayky Moreira Praxedes**
 
+# Sumário
+
+- [0. Introdução](#0-introdução)
+- [1. Esquema Elétrico](#1-esquema-elétrico)
+- [2. Esquema Lógico](#2-esquema-lógico)
+- [3. Quadros](#3-quadros)
+- [4. Funcionamento](#4-funcionamento)
+- [Apêndice A. Desenvolvimento e Simulação](#apêndice-a-desenvolvimento-e-simulação)
+- [Fontes](#fontes)
+
 # 0. Introdução
 
 > Esta apostila utiliza o **CAN clássico**, com a camada física de alta velocidade, como referência.

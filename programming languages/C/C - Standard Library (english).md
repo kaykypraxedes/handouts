@@ -9,6 +9,19 @@
 ```
 **Author: Kayky Moreira Praxedes**
 
+# Contents
+
+- [0. Introduction](#0-introduction)
+- [1. Input and Output - `<stdio.h>`](#1-input-and-output---stdioh)
+- [2. General Utilities - `<stdlib.h>`](#2-general-utilities---stdlibh)
+- [3. Character Classification and Conversion - `<ctype.h>`](#3-character-classification-and-conversion---ctypeh)
+- [4. Strings and Memory Blocks - `<string.h>`](#4-strings-and-memory-blocks---stringh)
+- [5. Standardized Integer Types - `<stdint.h>`](#5-standardized-integer-types---stdinth)
+- [6. Mathematical Functions - `<math.h>`](#6-mathematical-functions---mathh)
+- [7. Variable Arguments - `<stdarg.h>`](#7-variable-arguments---stdargh)
+- [8. Boolean Values - `<stdbool.h>`](#8-boolean-values---stdboolh)
+- [Sources](#sources)
+
 # 0. Introduction
 
 > This handout uses **C17** as its reference.

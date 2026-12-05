@@ -9,6 +9,14 @@
 
 **Author: Kayky Moreira Praxedes**
 
+# Contents
+
+- [0. Basic Concepts](#0-basic-concepts)
+- [1. Basic Commands](#1-basic-commands)
+- [2. Branches and Merging](#2-branches-and-merging)
+- [3. Remote Repositories](#3-remote-repositories)
+- [Sources](#sources)
+
 # 0. Basic Concepts
 
 ## Git and Version Control:

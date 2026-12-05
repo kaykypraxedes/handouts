@@ -17,6 +17,20 @@
 
 **Author: Kayky Moreira Praxedes**
 
+# Contents
+
+- [0. Basic Concepts](#0-basic-concepts)
+- [1. Layered Models](#1-layered-models)
+- [2. Physical Layer](#2-physical-layer)
+- [3. Data Link Layer](#3-data-link-layer)
+- [4. Network Layer](#4-network-layer)
+- [5. Transport Layer](#5-transport-layer)
+- [6. Application Layer](#6-application-layer)
+- [Appendix A. Practical Network Architecture](#appendix-a-practical-network-architecture)
+- [Appendix B. OSI Model](#appendix-b-osi-model)
+- [Appendix C. Important Commands](#appendix-c-important-commands)
+- [Sources](#sources)
+
 # 0. Basic Concepts
 
 > What is a computer network, and how does it allow devices to exchange information and share resources?

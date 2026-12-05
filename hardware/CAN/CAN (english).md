@@ -9,6 +9,16 @@
 
 **Author: Kayky Moreira Praxedes**
 
+# Contents
+
+- [0. Introduction](#0-introduction)
+- [1. Electrical Schematic](#1-electrical-schematic)
+- [2. Logical Schematic](#2-logical-schematic)
+- [3. Frames](#3-frames)
+- [4. Operation](#4-operation)
+- [Appendix A. Development and Simulation](#appendix-a-development-and-simulation)
+- [Sources](#sources)
+
 # 0. Introduction
 
 > This handout uses **classic CAN**, with the high-speed physical layer, as a reference.

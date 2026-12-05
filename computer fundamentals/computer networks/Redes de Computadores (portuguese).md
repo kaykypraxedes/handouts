@@ -17,6 +17,20 @@ ______            _                   _
 
 **Autor: Kayky Moreira Praxedes**
 
+# Sumário
+
+- [0. Conceitos Básicos](#0-conceitos-básicos)
+- [1. Modelo de Camadas](#1-modelo-de-camadas)
+- [2. Camada Física](#2-camada-física)
+- [3. Camada de Enlace](#3-camada-de-enlace)
+- [4. Camada de Rede](#4-camada-de-rede)
+- [5. Camada de Transporte](#5-camada-de-transporte)
+- [6. Camada de Aplicação](#6-camada-de-aplicação)
+- [Apêndice A. Arquitetura Prática de Redes](#apêndice-a-arquitetura-prática-de-redes)
+- [Apêndice B. Modelo OSI](#apêndice-b-modelo-osi)
+- [Apêndice C. Comandos Importantes](#apêndice-c-comandos-importantes)
+- [Fontes](#fontes)
+
 # 0. Conceitos Básicos
 
 > O que é uma rede de computadores e como ela permite que dispositivos troquem informações e compartilhem recursos?

@@ -10,6 +10,16 @@
 
 **Autor: Kayky Moreira Praxedes**
 
+# Sumário
+
+- [0. Características Básicas da Linguagem](#0-características-básicas-da-linguagem)
+- [1. Fundamentos da Linguagem](#1-fundamentos-da-linguagem)
+- [2. Ponteiros](#2-ponteiros)
+- [3. Memória e Alocação](#3-memória-e-alocação)
+- [4. Pré-processamento, Compilação e Ligação](#4-pré-processamento-compilação-e-ligação)
+- [Apêndice A. Estruturas de Dados](#apêndice-a-estruturas-de-dados)
+- [Fontes](#fontes)
+
 # 0. Características Básicas da Linguagem
 
 > Esta apostila utiliza o **C17** como referência.

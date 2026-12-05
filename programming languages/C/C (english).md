@@ -10,6 +10,16 @@
 
 **Author: Kayky Moreira Praxedes**
 
+# Contents
+
+- [0. Basic Characteristics of the Language](#0-basic-characteristics-of-the-language)
+- [1. Language Fundamentals](#1-language-fundamentals)
+- [2. Pointers](#2-pointers)
+- [3. Memory and Allocation](#3-memory-and-allocation)
+- [4. Preprocessing, Compilation, and Linking](#4-preprocessing-compilation-and-linking)
+- [Appendix A. Data Structures](#appendix-a-data-structures)
+- [Sources](#sources)
+
 # 0. Basic Characteristics of the Language
 
 > This handout uses **C17** as its reference.

@@ -2,6 +2,22 @@
 
 **Author: Kayky Moreira Praxedes**
 
+# Contents
+
+- [0. Basic Concepts](#0-basic-concepts)
+- [1. Text Processing](#1-text-processing)
+- [2. File System](#2-file-system)
+- [3. Processes](#3-processes)
+- [4. Inputs, Outputs, and Redirections](#4-inputs-outputs-and-redirections)
+- [5. Expansions](#5-expansions)
+- [6. Variables and Parameters](#6-variables-and-parameters)
+- [7. Conditional Structures](#7-conditional-structures)
+- [8. Repetition Structures](#8-repetition-structures)
+- [9. Regular Expressions](#9-regular-expressions)
+- [10. `sed`](#10-sed)
+- [11. AWK](#11-awk)
+- [Sources](#sources)
+
 # 0. Basic Concepts
 
 > This summary uses **Bash on GNU/*Linux***. System commands may vary by distribution; Bash-specific features are not necessarily available in other shells or when running a file with `sh`.

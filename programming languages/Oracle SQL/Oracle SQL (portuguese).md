@@ -15,6 +15,21 @@
 
 **Autor: Kayky Moreira Praxedes**
 
+# Sumário
+
+- [0. Conceitos Básicos](#0-conceitos-básicos)
+- [1. Estrutura das Tabelas](#1-estrutura-das-tabelas)
+- [2. Consultas Básicas](#2-consultas-básicas)
+- [3. Manipulação e Transações](#3-manipulação-e-transações)
+- [4. Funções e Expressões](#4-funções-e-expressões)
+- [5. Agrupamento e Agregação](#5-agrupamento-e-agregação)
+- [6. Consultas com Múltiplas Tabelas](#6-consultas-com-múltiplas-tabelas)
+- [7. Visões](#7-visões)
+- [8. *Triggers*](#8-triggers)
+- [9. Ferramentas Administrativas](#9-ferramentas-administrativas)
+- [Apêndice A. Tabelas dos Exemplos](#apêndice-a-tabelas-dos-exemplos)
+- [Fontes](#fontes)
+
 # 0. Conceitos Básicos
 
 > Esta apostila aborda SQL no *Oracle Database*. Os exemplos administrativos utilizam `FREEPDB1` como nome de serviço (esse nome depende da instalação).

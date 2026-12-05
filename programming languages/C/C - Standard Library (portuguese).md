@@ -9,6 +9,19 @@
 ```
 **Autor: Kayky Moreira Praxedes**
 
+# Sumário
+
+- [0. Introdução](#0-introdução)
+- [1. Entrada e Saída - `<stdio.h>`](#1-entrada-e-saída---stdioh)
+- [2. Utilidades Gerais - `<stdlib.h>`](#2-utilidades-gerais---stdlibh)
+- [3. Classificação e Conversão de Caracteres - `<ctype.h>`](#3-classificação-e-conversão-de-caracteres---ctypeh)
+- [4. *Strings* e Blocos de Memória - `<string.h>`](#4-strings-e-blocos-de-memória---stringh)
+- [5. Tipos Inteiros Padronizados - `<stdint.h>`](#5-tipos-inteiros-padronizados---stdinth)
+- [6. Funções Matemáticas - `<math.h>`](#6-funções-matemáticas---mathh)
+- [7. Argumentos Variáveis - `<stdarg.h>`](#7-argumentos-variáveis---stdargh)
+- [8. Valores Booleanos - `<stdbool.h>`](#8-valores-booleanos---stdboolh)
+- [Fontes](#fontes)
+
 # 0. Introdução
 
 > Esta apostila utiliza o **C17** como referência.

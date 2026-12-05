@@ -17,6 +17,22 @@
 
 **Autor: Kayky Moreira Praxedes**
 
+# Sumário
+
+- [0. Conceitos Básicos](#0-conceitos-básicos)
+- [1. Processamento de Texto](#1-processamento-de-texto)
+- [2. Sistema de Arquivos](#2-sistema-de-arquivos)
+- [3. Processos](#3-processos)
+- [4. Entradas, Saídas e Redirecionamentos](#4-entradas-saídas-e-redirecionamentos)
+- [5. Expansões](#5-expansões)
+- [6. Variáveis e Parâmetros](#6-variáveis-e-parâmetros)
+- [7. Estruturas Condicionais](#7-estruturas-condicionais)
+- [8. Estruturas de Repetição](#8-estruturas-de-repetição)
+- [9. Expressões Regulares](#9-expressões-regulares)
+- [10. `sed`](#10-sed)
+- [11. AWK](#11-awk)
+- [Fontes](#fontes)
+
 # 0. Conceitos Básicos
 
 > Este resumo utiliza **Bash em GNU/*Linux***. Os comandos de sistema podem variar conforme a distribuição; recursos próprios do Bash não estão necessariamente disponíveis em outras *shells* ou ao executar um arquivo com `sh`. 

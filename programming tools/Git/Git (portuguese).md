@@ -9,6 +9,14 @@
 
 **Autor: Kayky Moreira Praxedes**
 
+# Sumário
+
+- [0. Conceitos Básicos](#0-conceitos-básicos)
+- [1. Comandos Básicos](#1-comandos-básicos)
+- [2. *Branches* e Mesclagem](#2-branches-e-mesclagem)
+- [3. Repositórios Remotos](#3-repositórios-remotos)
+- [Fontes](#fontes)
+
 # 0. Conceitos Básicos
 
 ## Git e Controle de Versões:

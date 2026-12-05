@@ -17,6 +17,18 @@
 
 **Autor: Kayky Moreira Praxedes**
 
+# Sumário
+
+- [0. Conceitos Básicos](#0-conceitos-básicos)
+- [1. Arquitetura](#1-arquitetura)
+- [2. Tarefas](#2-tarefas)
+- [3. Comunicação](#3-comunicação)
+- [4. Memória](#4-memória)
+- [5. Entrada e Saída](#5-entrada-e-saída)
+- [6. Arquivos](#6-arquivos)
+- [7. Segurança](#7-segurança)
+- [Fontes](#fontes)
+
 # 0. Conceitos Básicos
 
 ## O que é um Sistema Operacional:

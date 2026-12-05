@@ -15,6 +15,21 @@
 
 **Author: Kayky Moreira Praxedes**
 
+# Contents
+
+- [0. Basic Concepts](#0-basic-concepts)
+- [1. Table Structure](#1-table-structure)
+- [2. Basic Queries](#2-basic-queries)
+- [3. Data Modification and Transactions](#3-data-modification-and-transactions)
+- [4. Functions and Expressions](#4-functions-and-expressions)
+- [5. Grouping and Aggregation](#5-grouping-and-aggregation)
+- [6. Queries with Multiple Tables](#6-queries-with-multiple-tables)
+- [7. Views](#7-views)
+- [8. Triggers](#8-triggers)
+- [9. Administrative Tools](#9-administrative-tools)
+- [Appendix A. Example Tables](#appendix-a-example-tables)
+- [Sources](#sources)
+
 # 0. Basic Concepts
 
 > This handout covers SQL in Oracle Database. The administrative examples use `FREEPDB1` as the service name (this name depends on the installation).
