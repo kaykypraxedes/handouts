@@ -967,7 +967,7 @@ Se os processos ativos precisarem repetidamente de mais páginas do que cabem na
 
 ## Dispositivos e Controladores:
 
-Quando você pressiona uma tecla, o editor precisa saber qual tecla foi pressionada. A **entrada e saída (E/S ou I/O)** reúne as operações pelas quais o computador troca dados com dispositivos. O teclado fornece entrada, a tela produz saída e uma unidade de armazenamento faz as duas coisas.
+Quando você pressiona uma tecla, o editor precisa saber qual tecla foi pressionada. A **entrada e saída (I/O)** reúne as operações pelas quais o computador troca dados com dispositivos. O teclado fornece entrada, a tela produz saída e uma unidade de armazenamento faz as duas coisas.
 
 No caminho da tecla até o editor, o **dispositivo** detecta a ação física. O **controlador** disponibiliza a informação para o restante do computador e pode guardá-la temporariamente em um ***buffer***, uma área de espera para dados. O **barramento**, como o USB, faz parte da ligação por onde passam comandos e dados. Do lado do sistema operacional, um programa chamado ***driver*** conhece a interface do controlador e sabe como obter o evento. A tecla pode, assim, chegar ao editor mesmo que ele não conheça o modelo do teclado.
 
@@ -989,7 +989,7 @@ A interface oferecida à aplicação depende das operações que fazem sentido p
 
 Do lado do *hardware*, uma interface simples oferece **registradores de controle, estado e dados**. Imagine uma leitura de um sensor. O *driver* escreve o comando “iniciar medição” no registrador de controle, consulta no de estado se a medição terminou e lê o resultado no de dados. São três operações distintas sobre o mesmo controlador.
 
-A CPU pode alcançar esses registradores por **portas de E/S**, com instruções e endereços próprios, ou por **E/S mapeada em memória** (MMIO). Com MMIO, uma faixa do mapa físico corresponde ao dispositivo. Escrever nesse endereço pode iniciar a medição. Escrever em uma posição de RAM usada como *buffer* apenas armazena o valor. O mapa físico determina qual componente responde ao acesso.
+A CPU pode alcançar esses registradores por **portas de I/O**, com instruções e endereços próprios, ou por **I/O mapeada em memória** (MMIO). Com MMIO, uma faixa do mapa físico corresponde ao dispositivo. Escrever nesse endereço pode iniciar a medição. Escrever em uma posição de RAM usada como *buffer* apenas armazena o valor. O mapa físico determina qual componente responde ao acesso.
 
 ## *Polling* e Interrupções:
 
@@ -1006,7 +1006,7 @@ Uma **leitura bloqueante** descreve o que acontece com a tarefa que pediu os dad
 
 ## Transferência de Dados e DMA:
 
-Descobrir que há dados disponíveis resolve a questão do aviso. Ainda é preciso mover os *bytes*. Na **E/S programada**, a CPU executa as instruções que fazem a transferência. Em um dispositivo simples, ela lê um valor do registrador de dados e o grava no *buffer* de destino. Para muitos *bytes*, precisa intermediar o percurso várias vezes.
+Descobrir que há dados disponíveis resolve a questão do aviso. Ainda é preciso mover os *bytes*. Na **I/O programada**, a CPU executa as instruções que fazem a transferência. Em um dispositivo simples, ela lê um valor do registrador de dados e o grava no *buffer* de destino. Para muitos *bytes*, precisa intermediar o percurso várias vezes.
 
 Com **acesso direto à memória** (DMA, *Direct Memory Access*), o controlador do dispositivo ou um controlador de DMA pode transferir os dados entre o dispositivo e a RAM. Em uma leitura do armazenamento, o percurso é o seguinte.
 
@@ -1031,6 +1031,100 @@ Se o trecho precisar vir do SSD, acompanhe o mesmo pedido em um sistema que usa 
 4. **Retorno.** Quando a tarefa retoma a execução, o núcleo pode concluir a cópia para o *buffer* da aplicação e retornar a quantidade lida.
 
 O tamanho e a ordem dos pedidos mudam o custo. Ler **4 KiB de uma vez** ou fazer **4096 chamadas de um *byte*** permite obter o mesmo volume de dados, mas, no segundo caso, o programa entra e sai do núcleo milhares de vezes. Se os dados já estiverem na *cache* de arquivos, essas chamadas podem ser atendidas sem novas leituras físicas. Por isso, ao investigar uma leitura lenta, vale distinguir três medidas: **quantas chamadas o programa fez, quantos *bytes* movimentou e quantas vezes precisou esperar pelo dispositivo**.
+
+# 6. Arquivos
+
+## Arquivos e Sistemas de Arquivos:
+
+Um **arquivo** é uma sequência de *bytes* à qual se pode dar um nome. Em `notas.txt`, as notas escritas pelo professor são o **conteúdo**. O tamanho do arquivo, seu proprietário, suas permissões e a data da última alteração são **metadados**, informações que o sistema mantém sobre o arquivo.
+
+O **sistema de arquivos** organiza os arquivos e diretórios em um volume de armazenamento. Ele mantém os registros que permitem encontrar um arquivo pelo nome, consultar seus metadados e localizar os blocos que guardam seu conteúdo. Assim, o programa pode ler um arquivo como uma sequência de *bytes* mesmo quando seus blocos ocupam posições distantes no dispositivo.
+
+Por exemplo, ao abrir `aulas/notas.txt`, o SO consulta o diretório `aulas` e encontra a entrada de `notas.txt`. Depois, quando o programa pede a leitura de um trecho, o sistema de arquivos usa os registros do arquivo para identificar quais blocos contêm os *bytes* solicitados.
+
+> **FAT32**, **NTFS** e **ext4** são sistemas de arquivos que organizam esses registros de maneiras diferentes. Já o **formato de arquivo**, como PDF, define como interpretar o conteúdo. Um mesmo documento PDF pode ser armazenado em qualquer um desses três sistemas.
+
+## Diretórios, Caminhos e *Links*:
+
+Um **diretório** (ou pasta) associa nomes a arquivos e a outros diretórios. Para localizar `/aulas/so/notas.txt`, o SO parte da raiz `/`, procura `aulas`, encontra `so` dentro dela e, por fim, procura `notas.txt`. Esse é um **caminho absoluto**. Se o diretório atual já for `/aulas`, o **caminho relativo** `so/notas.txt` leva ao mesmo arquivo. O símbolo `.` representa o diretório atual, e `..`, o diretório pai.
+
+![Árvore de diretórios e resolução de um caminho a partir da raiz](images/screenshot054.png)<br>
+*Fonte: MAZIERO, Carlos A. Sistemas Operacionais: Conceitos e Mecanismos, 1. ed., 2019, p. ___.*
+
+Um arquivo também pode ser alcançado por mais de um nome:
+
+- **Link físico** (*hard link*): é outra entrada de diretório para o mesmo arquivo. Se `turma.txt` for um link físico para `notas.txt`, apagar o nome `notas.txt` ainda permite acessar o conteúdo por `turma.txt`.
+- **Link simbólico** (*soft link*): guarda um caminho a seguir. Se esse caminho for `notas.txt` e o nome for removido, o link continua existindo, mas fica sem destino válido.
+
+## Abertura e Acesso a Arquivos:
+
+Ao executar `open()`, o processo informa o caminho e o modo de acesso desejado. O SO localiza o arquivo, verifica as permissões e, se a abertura for bem-sucedida, devolve um **descritor**. O processo usa esse descritor para ler ou escrever sem precisar percorrer o caminho a cada operação. Ao terminar, libera o descritor com `close()`.
+
+No **acesso sequencial**, cada leitura avança a posição no arquivo. Se a primeira chamada a `read()` ler 100 *bytes* a partir da posição 0, a próxima começará na posição 100. No **acesso direto**, o processo pode saltar para uma posição específica, por exemplo com `lseek()`, e começar a leitura dali.
+
+As **permissões** definem quem pode ler, escrever ou executar o arquivo. Em sistemas do tipo UNIX, elas podem ser diferentes para o proprietário, o grupo e os demais usuários. Se dois processos tiverem permissão de escrita e precisarem atualizar o mesmo trecho, podem usar uma **trava** para coordenar as alterações.
+
+## Volumes e Blocos:
+
+Um dispositivo de armazenamento, como um SSD, pode ser dividido em **partições**. Uma partição pode abrigar um **volume**, área de armazenamento que o SO trata como uma unidade. **Montar** um volume torna seu sistema de arquivos acessível por um caminho. No Linux, por exemplo, se um pen drive for montado em `/mnt/dados`, seus arquivos poderão ser acessados a partir desse diretório.
+
+O programa enxerga o arquivo como uma sequência de *bytes*, mas o sistema de arquivos organiza seu conteúdo em **blocos**. Com blocos de 4 KiB (4096 *bytes*) e numeração a partir de zero, as posições 0 a 4095 pertencem ao bloco 0 do arquivo. A posição 4096 já é o primeiro *byte* do bloco 1. Para atender à leitura, o sistema precisa descobrir onde esse bloco está no volume.
+
+## Alocação de Arquivos:
+
+Imagine um arquivo com três blocos. A estratégia de **alocação** determina como localizar cada um deles e o que acontece quando o arquivo precisa crescer.
+
+- **Contígua.** Os blocos ficam em sequência. Se o primeiro está na posição 20 do volume, o terceiro está na 22. Para crescer sem mover o arquivo, é preciso haver espaço livre logo depois.
+
+![Blocos de um arquivo em alocação contígua](images/screenshot055.png)<br>
+*Fonte: MAZIERO, Carlos A. Sistemas Operacionais: Conceitos e Mecanismos, 1. ed., 2019, p. 319.*
+
+- **Encadeada.** Cada bloco da cadeia indica o próximo, e o último marca o fim. Se a cadeia for `20 → 8 → 35`, basta seguir duas indicações para chegar ao bloco 35. Na família FAT, que inclui o FAT32, essas indicações ficam reunidas em uma tabela.
+
+![Percurso entre os blocos de um arquivo em alocação encadeada](images/screenshot056.png)<br>
+*Fonte: MAZIERO, Carlos A. Sistemas Operacionais: Conceitos e Mecanismos, 1. ed., 2019, p. 321.*
+
+- **Indexada.** Um índice do arquivo registra onde estão seus blocos. Se as entradas forem `20, 8, 35`, a terceira indica diretamente o bloco 35.
+
+![Índice que indica a localização dos blocos de um arquivo](images/screenshot057.png)<br>
+*Fonte: MAZIERO, Carlos A. Sistemas Operacionais: Conceitos e Mecanismos, 1. ed., 2019, p. 323.*
+
+- **Por extensões.** Cada **extensão** descreve uma sequência de blocos contíguos pelo início e pela quantidade de blocos. Se a primeira extensão começa em 20 e tem dois blocos, e a próxima começa em 35, o terceiro bloco do arquivo está em 35.
+
+![Arquivo distribuído em extensões de blocos contíguos](images/screenshot058.png)<br>
+*Fonte: MAZIERO, Carlos A. Sistemas Operacionais: Conceitos e Mecanismos, 1. ed., 2019, p. 328.*
+
+No **ext4**, uma estrutura chamada *inode* guarda metadados do arquivo e pode indicar suas extensões. Para descobrir onde ainda há espaço, o sistema mantém um **mapa de bits** (*bitmap*), em que cada *bit* indica se um bloco está livre ou ocupado. Ao aumentar o arquivo, o sistema consulta esse mapa e marca os blocos que reservou.
+
+## Escrita e Recuperação:
+
+Gravar um arquivo pode exigir várias alterações: escrever seu conteúdo, atualizar seu tamanho e marcar os blocos usados. Com a **escrita adiada** (*write-back*), uma chamada de escrita pode retornar enquanto os dados ainda estão na *cache* do SO. Se faltar energia antes que todas as alterações cheguem ao armazenamento, um bloco pode, por exemplo, aparecer como ocupado sem que nenhum arquivo aponte para ele.
+
+A **verificação do sistema de arquivos** procura essas inconsistências comparando diretórios, metadados e registros de espaço livre. Sistemas como o ext4 também usam um **diário** (*journal*) para registrar alterações de metadados antes de aplicá-las em seus locais definitivos. Após uma falha, o sistema consulta o diário para recuperar um estado consistente. O conteúdo mais recente que ainda estava apenas na RAM pode se perder.
+
+> Alguns sistemas usam **cópia na escrita** (*copy-on-write*). Os blocos alterados são gravados em outro local antes que as referências passem a apontar para a nova versão.
+
+# 7. Segurança
+
+## O que o SO Protege:
+
+Considere o arquivo de notas de uma turma. Para o professor, importa quem pode ler as notas, quem pode alterá-las e se o arquivo estará acessível no fechamento do semestre. Essas três preocupações correspondem a propriedades de segurança:
+
+- **Confidencialidade:** somente pessoas autorizadas podem consultar as notas.
+- **Integridade:** as notas devem permanecer corretas, protegidas contra alterações indevidas ou acidentais.
+- **Disponibilidade:** quem tem autorização precisa conseguir acessar o arquivo quando necessário.
+
+## Ameaças, Vulnerabilidades e Ataques:
+
+A possibilidade de alguém alterar uma nota sem autorização é uma **ameaça** à integridade do arquivo. Se, por engano, o arquivo permitir a escrita por qualquer usuário, essa configuração será uma **vulnerabilidade**. Ela já existe mesmo que ninguém tenha alterado o conteúdo.
+
+Um **ataque** ocorre quando alguém tenta explorar essa falha. Por exemplo, um aluno percebe que consegue editar o arquivo e tenta aumentar a própria nota. Se a escrita for concluída, a integridade do arquivo terá sido comprometida.
+
+## Permissões e Privilégios:
+
+Quando um programa tenta abrir o arquivo, o SO considera a identidade associada ao processo, a operação solicitada e as permissões do arquivo. Se o monitor tem permissão apenas de leitura, seu editor pode abrir o arquivo para consulta. Uma tentativa de abri-lo para escrita será negada. Já o professor, com permissão de escrita, pode registrar uma correção.
+
+Conceder ao monitor apenas o acesso necessário para consultar as notas é aplicar o **princípio do menor privilégio**. A mesma ideia vale para programas: se um processo só precisa ler um arquivo para gerar um relatório, dar a ele permissão de leitura já permite concluir a tarefa e evita que um erro no programa altere as notas.
 
 ---
 
