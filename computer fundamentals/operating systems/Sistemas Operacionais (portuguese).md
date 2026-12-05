@@ -282,39 +282,39 @@ Os exemplos a seguir utilizam a mesma tabela de tarefas e hipóteses simplificad
 
 - **FCFS (*First-Come, First-Served*):** Atende as tarefas pela ordem de chegada à fila de prontas, sem preempção. Uma tarefa longa pode fazer várias tarefas curtas esperarem atrás dela.
 
-![Escalonamento FCFS](images/screenshot009.png)<br>
+![Escalonamento FCFS](images/screenshot008.png)<br>
 *Fonte: MAZIERO, Carlos A. Sistemas Operacionais: Conceitos e Mecanismos, 1. ed., 2019, p. 73.*
 
 - **Revezamento (*Round Robin*):** Utiliza preempção por tempo. Quando esgota seu *quantum*, a tarefa que ainda pode continuar volta ao final da fila de prontas. Se bloquear ou terminar antes disso, libera a CPU antecipadamente.
 
-![Escalonamento *Round Robin*](images/screenshot010.png)<br>
+![Escalonamento *Round Robin*](images/screenshot009.png)<br>
 *Fonte: MAZIERO, Carlos A. Sistemas Operacionais: Conceitos e Mecanismos, 1. ed., 2019, p. 74.*
 
 - **SJF (*Shortest Job First*):** Escolhe a tarefa pronta com o menor próximo trecho de processamento na CPU, sem preempção. Em exercícios em que cada tarefa possui apenas um trecho, esse valor corresponde ao seu tempo total de execução.
 
-![Escalonamento SJF](images/screenshot011.png)<br>
+![Escalonamento SJF](images/screenshot010.png)<br>
 *Fonte: MAZIERO, Carlos A. Sistemas Operacionais: Conceitos e Mecanismos, 1. ed., 2019, p. 76.*
 
 - **SRTF (*Shortest Remaining Time First*):** É a versão preemptiva do SJF. Executa a tarefa com o menor tempo restante no trecho de CPU considerado e pode interromper a tarefa atual se outra com tempo restante menor entrar na fila de prontas.
 
-![Escalonamento SRTF](images/screenshot012.png)<br>
+![Escalonamento SRTF](images/screenshot011.png)<br>
 *Fonte: MAZIERO, Carlos A. Sistemas Operacionais: Conceitos e Mecanismos, 1. ed., 2019, p. 77.*
 
 > Na prática, a duração dos próximos trechos de CPU geralmente não é conhecida. Políticas baseadas nessa duração precisam trabalhar com **estimativas**, como as obtidas pelo histórico de execução. SJF e SRTF também podem provocar inanição de tarefas longas se tarefas curtas continuarem chegando.
 
 - **PRIOc (Prioridade Cooperativa):** Escolhe a tarefa pronta de maior prioridade. A tarefa atual não sofre preempção por essa política: continua até terminar, bloquear ou ceder a CPU. Isso não impede que o processador atenda interrupções de dispositivos.
 
-![Escalonamento PRIOc](images/screenshot013.png)<br>
+![Escalonamento PRIOc](images/screenshot012.png)<br>
 *Fonte: MAZIERO, Carlos A. Sistemas Operacionais: Conceitos e Mecanismos, 1. ed., 2019, p. 78.*
 
 - **PRIOp (Prioridade Preemptiva):** É parecido com o modelo cooperativo, mas utiliza preempção. Se uma tarefa de maior prioridade entrar na fila de prontas, **a execução atual será pausada** para que a nova tarefa seja executada.
 
-![Escalonamento PRIOp](images/screenshot014.png)<br>
+![Escalonamento PRIOp](images/screenshot013.png)<br>
 *Fonte: MAZIERO, Carlos A. Sistemas Operacionais: Conceitos e Mecanismos, 1. ed., 2019, p. 78.*
 
 - **PRIOd (Prioridade Dinâmica):** Altera prioridades ao longo do tempo. O **envelhecimento (*aging*)** aumenta a prioridade de quem espera, reduzindo o risco de inanição (*starvation*). As regras de aumento e retorno à prioridade base dependem da política, que deve permitir o progresso das tarefas preteridas.
 
-![Escalonamento PRIOd](images/screenshot015.png)<br>
+![Escalonamento PRIOd](images/screenshot014.png)<br>
 *Fonte: **Adaptado** de MAZIERO, Carlos A. Sistemas Operacionais: Conceitos e Mecanismos, 1. ed., 2019, p. 80.*
 
 **Comparação entre os algoritmos:**
@@ -330,14 +330,14 @@ Os exemplos a seguir utilizam a mesma tabela de tarefas e hipóteses simplificad
 
 Ocorre quando uma tarefa de alta prioridade precisa esperar por um recurso utilizado por uma tarefa de baixa prioridade. Se tarefas de prioridade intermediária atrasarem a tarefa de baixa prioridade, elas também atrasarão indiretamente a tarefa mais prioritária, mesmo sem compartilhar o recurso com ela.
 
-![Inversão de prioridade](images/screenshot017.png)<br>
+![Inversão de prioridade](images/screenshot015.png)<br>
 *Fonte: MAZIERO, Carlos A. Sistemas Operacionais: Conceitos e Mecanismos, 1. ed., 2019, p. 88.*
 
 ### Protocolo de Herança de Prioridade:
 
 A tarefa que possui o recurso pode **herdar temporariamente a prioridade** da tarefa bloqueada. Assim, tarefas intermediárias deixam de interrompê-la até que libere o recurso e perca a prioridade herdada:
 
-![Protocolo de Herança de Prioridade](images/screenshot018.png)<br>
+![Protocolo de Herança de Prioridade](images/screenshot016.png)<br>
 *Fonte: MAZIERO, Carlos A. Sistemas Operacionais: Conceitos e Mecanismos, 1. ed., 2019, p. 88.*
 
 1. **Tarefa Baixa** inicia a execução e adquire o recurso exclusivo (R).
@@ -404,7 +404,7 @@ Preservam os limites entre **mensagens**, retiradas uma por recebimento, e permi
 
 Permite acessar diretamente uma mesma área, reduzindo cópias e chamadas de sistema em trocas frequentes de dados. Um processo cria a área e define as permissões; os autorizados solicitam o mapeamento e passam a ler e escrever nela. Cada processo pode receber um endereço diferente para os mesmos dados.
 
-![Memória Compartilhada](images/screenshot019.png)<br>
+![Memória Compartilhada](images/screenshot017.png)<br>
 *Fonte: MAZIERO, Carlos A. Sistemas Operacionais: Conceitos e Mecanismos, 1. ed., 2019, p. 110.*
 
 > É como dois trabalhadores usando o mesmo quadro de anotações: ambos consultam e alteram o conteúdo, mas precisam combinar quem pode escrever e quando. **Compartilhar a memória não sincroniza seu uso**.
@@ -421,12 +421,12 @@ Em uma conta com saldo `0`, duas tarefas depositam `50` e `1000`. Se ambas lerem
 
 **Condição Ideal (Operações Separadas):**
 
-![Depósitos Separados](images/screenshot020.png)<br>
+![Depósitos Separados](images/screenshot018.png)<br>
 *Fonte: MAZIERO, Carlos A. Sistemas Operacionais: Conceitos e Mecanismos, 1. ed., 2019, p. 110.*
 
 **Concorrência de Operações:**
 
-![Depósitos Simultâneos](images/screenshot021.png)<br>
+![Depósitos Simultâneos](images/screenshot019.png)<br>
 *Fonte: MAZIERO, Carlos A. Sistemas Operacionais: Conceitos e Mecanismos, 1. ed., 2019, p. 110.*
 
 Quando o resultado depende da ordem ou do momento das operações concorrentes, há uma **condição de corrida** (*race condition*). Ela também ocorre por intercalação em uma única CPU: basta interromper uma tarefa entre ler o saldo e gravar sua atualização.
@@ -540,9 +540,11 @@ Organizam a espera por uma condição, como a chegada de um item. **A condição
 
 ```text
 lock(mutex)
+
 while buffer_vazio:
     wait(condicao_itens, mutex)
 retirar_item()
+
 unlock(mutex)
 ```
 
@@ -601,7 +603,7 @@ Imagine cinco filósofos em uma mesa redonda, com um *hashi* entre cada par de p
 2. O *hashi* desejado está com o vizinho, que também espera outro *hashi*.
 3. Como ninguém devolve o que já possui antes de comer, o ciclo de espera permanece.
 
-![Jantar dos Filósofos](images/screenshot022.png)<br>
+![Jantar dos Filósofos](images/screenshot020.png)<br>
 *Fonte: MAZIERO, Carlos A. Sistemas Operacionais: Conceitos e Mecanismos, 1. ed., 2019, p. 144.*
 
 Ninguém come ou devolve os *hashis*. Não é necessário sentir fome simultaneamente: basta que as aquisições levem a esse ciclo.
@@ -639,7 +641,7 @@ Permite a existência das condições necessárias, mas controla a alocação pa
 
 Antes de conceder, o sistema simula a alocação e verifica a segurança do novo estado. Se não houver sequência segura, adia a solicitação; outras requisições seguras podem continuar sendo atendidas.
 
-![Exemplo de Impedimento de Impasses](images/screenshot023.png)<br>
+![Exemplo de Impedimento de Impasses](images/screenshot021.png)<br>
 *Fonte: MAZIERO, Carlos A. Sistemas Operacionais: Conceitos e Mecanismos, 1. ed., 2019, p. 156.*
 
 O **Algoritmo do Banqueiro** só “empresta” recursos se puder garantir os compromissos assumidos. Conhecendo as disponibilidades, alocações e demandas máximas, procura uma tarefa cuja necessidade restante possa ser atendida e simula sua conclusão, liberando seus recursos. Repete até concluir todas ou não encontrar mais nenhuma que possa terminar.
@@ -679,7 +681,7 @@ Podemos imaginar a memória como uma sequência de posições numeradas. Em uma 
 
 Na hierarquia, as camadas próximas da CPU tendem a ser menores e mais rápidas. Duas medidas ajudam a entender essa diferença. **Latência** é quanto se espera até começar a obter uma resposta. **Taxa de transferência** é a quantidade de *bytes* que podem ser movimentados por unidade de tempo. Ao buscar várias posições que dependem umas das outras, cada espera pesa. Ao copiar um arquivo grande em sequência, pesa também a quantidade de dados transferida por segundo.
 
-![Hierarquia de memória](images/screenshot024.png)<br>
+![Hierarquia de memória](images/screenshot022.png)<br>
 *Fonte: MAZIERO, Carlos A. Sistemas Operacionais: Conceitos e Mecanismos, 1. ed., 2019, p. 163.*
 
 ## A Memória de um Processo:
@@ -726,21 +728,21 @@ O nome `notas` aparece em dois usos que ajudam a entender a diferença. Em `nota
 
 Um endereço virtual tem significado dentro do espaço do processo. É como o número de um apartamento: “203” localiza uma unidade quando se sabe de qual prédio se trata. Dois processos podem usar o endereço virtual `100` e chegar a posições físicas diferentes. O núcleo configura os mapeamentos e as permissões. A **MMU** (unidade de gerenciamento de memória) é o componente do processador que aplica essas informações a cada acesso.
 
-![Organização da memória física por partições](images/screenshot050.png)<br>
+![Organização da memória física por partições](images/screenshot023.png)<br>
 *Fonte: MAZIERO, Carlos A. Sistemas Operacionais: Conceitos e Mecanismos, 1. ed., 2019, p. 166.*
 
 ### Espaço de Endereçamento:
 
 O **espaço de endereçamento virtual** é o conjunto de endereços que um processo pode representar. Em uma máquina com endereços virtuais de 32 *bits*, por exemplo, há $2^{32}$ posições de um *byte*, ou 4 GiB. O processo pode usar apenas algumas faixas desse espaço, e a quantidade de RAM ocupada depende de quais páginas estão presentes na memória física.
 
-![Divisão do espaço de endereçamento virtual entre usuário e núcleo](images/screenshot039.png)<br>
+![Divisão do espaço de endereçamento virtual entre usuário e núcleo](images/screenshot024.png)<br>
 *Fonte: MAZIERO, Carlos A. Sistemas Operacionais: Conceitos e Mecanismos, 1. ed., 2019, p. 185.*
 
 - ***User space*:** Nesse espaço ficam o código e os dados que o programa pode acessar diretamente. O código fica na região `TEXT`, as variáveis de duração estática costumam ficar em `DATA` ou `BSS`, e o alocador pode usar o *heap* para atender a pedidos como `malloc()`. Há também uma pilha para cada *thread* e regiões em que o processo pode mapear bibliotecas e arquivos.
 
 > O SO define permissões por região: o código, por exemplo, costuma permitir leitura e execução, enquanto a pilha precisa permitir leitura e escrita.
 
-![Organização do espaço virtual de um processo](images/screenshot040.png)<br>
+![Organização do espaço virtual de um processo](images/screenshot025.png)<br>
 *Fonte: MAZIERO, Carlos A. Sistemas Operacionais: Conceitos e Mecanismos, 1. ed., 2019, p. 187.*
 
 - ***Kernel space*:** É reservado ao sistema operacional e protegido contra acessos diretos em modo usuário. A posição e o tamanho dessas faixas variam conforme a arquitetura e o SO.
@@ -791,12 +793,12 @@ A entrada da tabela de páginas ajuda a decidir se a página está presente e se
 
 Na **tabela linear**, o número da página indica diretamente qual entrada consultar. Com endereços virtuais de 32 *bits* e páginas de 4 KiB, há $2^{20}$ páginas possíveis. Observe na figura que a tabela reserva uma entrada para cada uma delas, inclusive nas faixas que o processo deixa vazias. Com 4 *bytes* por entrada, a tabela completa ocupa **4 MiB**.
 
-![Tabela linear com uma entrada para cada página virtual](images/screenshot036.png)<br>
+![Tabela linear com uma entrada para cada página virtual](images/screenshot032.png)<br>
 *Fonte: MAZIERO, Carlos A. Sistemas Operacionais: Conceitos e Mecanismos, 1. ed., 2019, p. 174.*
 
 Na **tabela multinível**, as páginas são agrupadas por faixas. Na figura abaixo, cada entrada da primeira tabela, chamada **raiz**, representa uma faixa inteira. Quando o processo usa uma página dessa faixa, a entrada aponta para uma **tabela secundária**. Para uma faixa vazia, basta deixar a entrada da raiz sem apontar para uma secundária. É daí que vem a economia de memória.
 
-![Raiz e tabelas secundárias na paginação multinível](images/screenshot037.png)<br>
+![Raiz e tabelas secundárias na paginação multinível](images/screenshot033.png)<br>
 *Fonte: MAZIERO, Carlos A. Sistemas Operacionais: Conceitos e Mecanismos, 1. ed., 2019, p. 175.*
 
 Para comparar as duas figuras, suponha que cada tabela do modelo de dois níveis tenha 1024 entradas de 4 *bytes*. Uma secundária **ocupa 4 KiB de memória** e consegue mapear 1024 páginas de 4 KiB, ou seja, **cobre 4 MiB de endereços virtuais**. Se o processo usar páginas em apenas duas faixas, bastam a raiz e duas secundárias: $3 \times 4\,\text{KiB} = 12\,\text{KiB}$ de tabelas. Na organização linear, a tabela completa ocuparia os mesmos 4 MiB independentemente das faixas usadas.
@@ -813,14 +815,14 @@ Para comparar as duas figuras, suponha que cada tabela do modelo de dois níveis
 2. Siga para a **tabela A** e leia sua entrada `3`. Suponha que a página esteja presente, a leitura seja permitida e a entrada indique o quadro `0x2F`.
 3. A base desse quadro é $\mathtt{0x2F} \times \mathtt{0x1000} = \mathtt{0x2F000}$. Some o deslocamento: $\mathtt{0x2F000} + \mathtt{0xE9A} = \mathtt{0x2FE9A}$. Esse é o endereço físico do *byte*.
 
-![MMU percorrendo a raiz e a tabela secundária](images/screenshot048.png)<br>
+![MMU percorrendo a raiz e a tabela secundária](images/screenshot034.png)<br>
 *Fonte: MAZIERO, Carlos A. Sistemas Operacionais: Conceitos e Mecanismos, 1. ed., 2019, p. 176.*
 
 **Para conferir a conta:** na tabela linear, o número da página seria $6 \times 1024 + 3 = 6147$, ou `0x1803`. Consultar diretamente essa entrada levaria ao mesmo quadro `0x2F`. Os dois níveis mudam o caminho para encontrar a entrada.
 
 Como percorrer tabelas custa tempo, a MMU usa uma pequena *cache* de traduções recentes, a **TLB** (*Translation Lookaside Buffer*). Uma leitura no endereço seguinte, `0x01803E9B`, ainda usa a página `0x1803`. Se a tradução estiver na TLB, a MMU recupera o quadro `0x2F`, verifica a permissão e chega a `0x2FE9B`. Se a tradução faltar na TLB, é preciso consultar a tabela. Uma página presente na RAM pode, portanto, produzir uma **falha na TLB** e ser acessada normalmente após a consulta.
 
-![MMU com TLB](images/screenshot032.png)<br>
+![MMU com TLB](images/screenshot035.png)<br>
 *Fonte: MAZIERO, Carlos A. Sistemas Operacionais: Conceitos e Mecanismos, 1. ed., 2019, p. 177.*
 
 Para estimar o custo, suponha que um acesso completo leve 10 ns com acerto na TLB e 30 ns quando é preciso percorrer a tabela. Com 90 acertos e 10 falhas a cada 100 acessos, todos eles a páginas presentes, a média é $\frac{90 \times 10\,\text{ns} + 10 \times 30\,\text{ns}}{100} = 12\,\text{ns}$.
@@ -837,7 +839,7 @@ Traduzir um endereço permite chegar a um espaço já mapeado. **Alocar** signif
 - **Na carga:** O sistema posiciona o programa na memória virtual do processo.
 - **Na execução:** Para um dado alocado dinamicamente, o endereço do bloco é escolhido durante a execução. Ao chamar `malloc()`, o programa informa o tamanho desejado, e o alocador procura um bloco livre que comporte o pedido. Se encontrar espaço, devolve o endereço do bloco.
 
-![Momentos de atribuição de endereços](images/screenshot049.png)<br>
+![Momentos de atribuição de endereços](images/screenshot036.png)<br>
 *Fonte: MAZIERO, Carlos A. Sistemas Operacionais: Conceitos e Mecanismos, 1. ed., 2019, p. 193.*
 
 ### Alocação e Liberação de Blocos:
@@ -846,7 +848,7 @@ Um **alocador** registra quais trechos da memória estão livres e quais estão 
 
 Na prática, depois de várias alocações e liberações, a memória pode ficar “esburacada”, com lacunas de tamanhos diferentes, o que dificulta o aproveitamento do espaço livre.
 
-![Evolução da memória durante uma sequência de alocações e liberações](images/screenshot051.png)<br>
+![Evolução da memória durante uma sequência de alocações e liberações](images/screenshot037.png)<br>
 *Fonte: MAZIERO, Carlos A. Sistemas Operacionais: Conceitos e Mecanismos, 1. ed., 2019, p. 197.*
 
 ### Escolha e Reutilização de Blocos:
@@ -864,7 +866,7 @@ Se o próximo pedido for de **9 KiB contíguos**, a escolha anterior passa a imp
 
 A **desfragmentação** busca reunir o espaço livre. Quando duas lacunas são vizinhas, basta registrá-las como um único bloco. Quando há blocos ocupados entre elas, é possível **compactar** a memória. Há várias opções, como deslocar os blocos ocupados, na ordem em que aparecem, para uma extremidade ou mover apenas um bloco que caiba exatamente em uma lacuna.
 
-![Alternativas de compactação para reunir o espaço livre](images/screenshot053.png)<br>
+![Alternativas de compactação para reunir o espaço livre](images/screenshot038.png)<br>
 *Fonte: MAZIERO, Carlos A. Sistemas Operacionais: Conceitos e Mecanismos, 1. ed., 2019, p. 199.*
 
 > Mover dados consome tempo de CPU e exige cuidado com os acessos em andamento. Se uma referência continuar apontando para o endereço antigo e ele for reutilizado, uma escrita pode alterar o bloco errado. Também é possível planejar a ocupação desde o início. No modelo clássico em que o *heap* e a pilha crescem a partir de extremidades opostas de uma faixa virtual, ambos podem aproveitar o intervalo livre entre eles. Essa organização dispensa mover os blocos já ocupados, mas ainda podem surgir lacunas dentro do *heap*.
@@ -875,12 +877,12 @@ O núcleo precisa atender a pedidos de tamanhos muito diferentes. Pode precisar 
 
 - **Alocador *buddy*.** Administra blocos em tamanhos que são potências de dois. Para atender a um pedido de 6 KiB a partir de 32 KiB livres, divide o bloco em duas metades de 16 KiB e uma delas em duas de 8 KiB. Entrega um bloco de 8 KiB. Quando ele é liberado, pode voltar a formar um bloco de 16 KiB se a outra metade da mesma divisão também estiver livre.
 
-![Divisão e reunião de blocos no alocador *buddy*](images/screenshot038.png)<br>
+![Divisão e reunião de blocos no alocador *buddy*](images/screenshot039.png)<br>
 *Fonte: MAZIERO, Carlos A. Sistemas Operacionais: Conceitos e Mecanismos, 1. ed., 2019, p. 201.*
 
 - **Alocador *slab*.** Aproveita o fato de que o núcleo cria e libera muitos objetos do mesmo tipo. Ele organiza uma ou mais páginas em posições de tamanho adequado para esses objetos. Quando um descritor de processo é liberado, sua posição pode receber outro descritor. Assim, o *buddy* pode fornecer as páginas, e o *slab* pode atender a vários pedidos pequenos dentro delas.
 
-![Organização de páginas em posições reutilizáveis no alocador *slab*](images/screenshot052.png)<br>
+![Organização de páginas em posições reutilizáveis no alocador *slab*](images/screenshot040.png)<br>
 *Fonte: MAZIERO, Carlos A. Sistemas Operacionais: Conceitos e Mecanismos, 1. ed., 2019, p. 202.*
 
 ## Paginação sob Demanda:
@@ -922,7 +924,7 @@ Manter a ordem exata do LRU custa trabalho a cada acesso. Algumas **aproximaçõ
 
 - **Segunda chance ou relógio.** Um ponteiro percorre as candidatas em círculo. Ao encontrar o *bit* de referência em `1`, limpa o *bit* e avança. A primeira candidata encontrada com `0` pode sair. A busca seguinte recomeça após a vítima.
 
-![Algoritmo do relógio](images/screenshot043.png)<br>
+![Algoritmo do relógio](images/screenshot042.png)<br>
 *Fonte: MAZIERO, Carlos A. Sistemas Operacionais: Conceitos e Mecanismos, 1. ed., 2019, p. 217.*
 
 - **NRU** (*Not Recently Used*). Usa o par `(referenciada, modificada)`. Procura uma vítima na primeira classe disponível nesta ordem: `(0,0)`, `(0,1)`, `(1,0)`, `(1,1)`. O *bit* de referência é limpo periodicamente para voltar a indicar uso recente.
@@ -940,7 +942,7 @@ Duas páginas virtuais, até com números diferentes em processos diferentes, po
 2. O filho tenta gravar `9`. A proteção provoca uma exceção. O núcleo reconhece que a região admite escrita privada e que o quadro ainda é compartilhado.
 3. O núcleo copia A para um quadro B, ajusta a entrada do filho e permite que o filho repita a escrita. O filho passa a ler `9` em B. O pai continua lendo `8` em A.
 
-![Páginas inicialmente compartilhadas entre processos e separação do quadro após uma escrita](images/screenshot042.png)<br>
+![Páginas inicialmente compartilhadas entre processos e separação do quadro após uma escrita](images/screenshot043.png)<br>
 *Fonte: MAZIERO, Carlos A. Sistemas Operacionais: Conceitos e Mecanismos, 1. ed., 2019, p. 230.*
 
 **Arquivos mapeados** associam posições de um arquivo a endereços virtuais. Depois de mapear um arquivo, o programa pode acessar seus *bytes* como acessaria um vetor. O SO pode trazer as páginas conforme o uso. Com um mapeamento **compartilhado**, alterações podem ser vistas por outros processos que mapeiam o mesmo trecho e chegar ao arquivo. Com um mapeamento **privado**, o processo pode modificar sua própria cópia sem alterar o arquivo original. Ver a alteração na RAM e tê-la gravada no armazenamento são momentos distintos.
@@ -956,7 +958,7 @@ Dois programas podem ler os mesmos *bytes* e gastar tempos diferentes por causa 
 
 Usar posições próximas é aproveitar a **localidade espacial**. Reutilizar em pouco tempo o mesmo dado é aproveitar a **localidade temporal**, como ao consultar a mesma tabela pequena a cada iteração. Para essa matriz, colocar o índice da coluna no laço mais interno favorece o percurso por linhas. Mesmo quando a matriz inteira cabe na RAM, a ordem importa para a *cache* e a TLB.
 
-![Organização do espaço virtual de um processo](images/screenshot035.png)<br>
+![Organização do espaço virtual de um processo](images/screenshot044.png)<br>
 *Fonte: MAZIERO, Carlos A. Sistemas Operacionais: Conceitos e Mecanismos, 1. ed., 2019, p. 181.*
 
 O **conjunto de trabalho** é o conjunto de páginas distintas que o processo usou em uma janela recente. Na sequência `1, 2, 1, 3, 4`, considere janelas de três acessos. Na janela `1, 2, 1`, o conjunto é `{1, 2}`. Na seguinte, `2, 1, 3`, passa a `{1, 2, 3}`. A partir daqui, manter só dois quadros já exige uma escolha se as três páginas voltarem a ser usadas.
@@ -1014,7 +1016,7 @@ Com **acesso direto à memória** (DMA, *Direct Memory Access*), o controlador d
 2. O controlador escreve os dados na região de RAM preparada para a operação. Essa região precisa permanecer disponível até o fim da transferência. A CPU fica livre para executar outras instruções.
 3. O controlador registra a conclusão. O *driver* descobre o resultado por interrupção ou consulta de estado e verifica se a transferência terminou com sucesso.
 
-![Funcionamento do acesso direto à memória.](images/screenshot047.png)<br>
+![Funcionamento do acesso direto à memória.](images/screenshot046.png)<br>
 *Fonte: MAZIERO, Carlos A. Sistemas Operacionais: Conceitos e Mecanismos, 1. ed., 2019, p. 257.*
 
 Assim, “**DMA com interrupção**” descreve duas partes do mesmo pedido: o DMA movimenta os *bytes*, e a interrupção avisa que há um evento a verificar.
@@ -1048,7 +1050,7 @@ Por exemplo, ao abrir `aulas/notas.txt`, o SO consulta o diretório `aulas` e en
 
 Um **diretório** (ou pasta) associa nomes a arquivos e a outros diretórios. Para localizar `/aulas/so/notas.txt`, o SO parte da raiz `/`, procura `aulas`, encontra `so` dentro dela e, por fim, procura `notas.txt`. Esse é um **caminho absoluto**. Se o diretório atual já for `/aulas`, o **caminho relativo** `so/notas.txt` leva ao mesmo arquivo. O símbolo `.` representa o diretório atual, e `..`, o diretório pai.
 
-![Árvore de diretórios e resolução de um caminho a partir da raiz](images/screenshot054.png)<br>
+![Árvore de diretórios e resolução de um caminho a partir da raiz](images/screenshot047.png)<br>
 *Fonte: MAZIERO, Carlos A. Sistemas Operacionais: Conceitos e Mecanismos, 1. ed., 2019, p. ___.*
 
 Um arquivo também pode ser alcançado por mais de um nome:
@@ -1076,22 +1078,22 @@ Imagine um arquivo com três blocos. A estratégia de **alocação** determina c
 
 - **Contígua.** Os blocos ficam em sequência. Se o primeiro está na posição 20 do volume, o terceiro está na 22. Para crescer sem mover o arquivo, é preciso haver espaço livre logo depois.
 
-![Blocos de um arquivo em alocação contígua](images/screenshot055.png)<br>
+![Blocos de um arquivo em alocação contígua](images/screenshot048.png)<br>
 *Fonte: MAZIERO, Carlos A. Sistemas Operacionais: Conceitos e Mecanismos, 1. ed., 2019, p. 319.*
 
 - **Encadeada.** Cada bloco da cadeia indica o próximo, e o último marca o fim. Se a cadeia for `20 → 8 → 35`, basta seguir duas indicações para chegar ao bloco 35. Na família FAT, que inclui o FAT32, essas indicações ficam reunidas em uma tabela.
 
-![Percurso entre os blocos de um arquivo em alocação encadeada](images/screenshot056.png)<br>
+![Percurso entre os blocos de um arquivo em alocação encadeada](images/screenshot049.png)<br>
 *Fonte: MAZIERO, Carlos A. Sistemas Operacionais: Conceitos e Mecanismos, 1. ed., 2019, p. 321.*
 
 - **Indexada.** Um índice do arquivo registra onde estão seus blocos. Se as entradas forem `20, 8, 35`, a terceira indica diretamente o bloco 35.
 
-![Índice que indica a localização dos blocos de um arquivo](images/screenshot057.png)<br>
+![Índice que indica a localização dos blocos de um arquivo](images/screenshot050.png)<br>
 *Fonte: MAZIERO, Carlos A. Sistemas Operacionais: Conceitos e Mecanismos, 1. ed., 2019, p. 323.*
 
 - **Por extensões.** Cada **extensão** descreve uma sequência de blocos contíguos pelo início e pela quantidade de blocos. Se a primeira extensão começa em 20 e tem dois blocos, e a próxima começa em 35, o terceiro bloco do arquivo está em 35.
 
-![Arquivo distribuído em extensões de blocos contíguos](images/screenshot058.png)<br>
+![Arquivo distribuído em extensões de blocos contíguos](images/screenshot051.png)<br>
 *Fonte: MAZIERO, Carlos A. Sistemas Operacionais: Conceitos e Mecanismos, 1. ed., 2019, p. 328.*
 
 No **ext4**, uma estrutura chamada *inode* guarda metadados do arquivo e pode indicar suas extensões. Para descobrir onde ainda há espaço, o sistema mantém um **mapa de bits** (*bitmap*), em que cada *bit* indica se um bloco está livre ou ocupado. Ao aumentar o arquivo, o sistema consulta esse mapa e marca os blocos que reservou.
