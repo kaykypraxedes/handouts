@@ -1007,7 +1007,7 @@ Em uma **consulta**, o gerente solicita um valor e o agente responde. Em uma **n
 
 > Como os equipamentos e protocolos de uma rede realizam na prática as funções descritas nos modelos de camadas?
 
-## 1. Camadas Física e de Enlace:
+## 2 e 3. Camadas Física e de Enlace:
 
 ### Sinalização Digital:
 
@@ -1307,7 +1307,7 @@ Dois *switches* podem reunir várias conexões físicas em uma ligação lógica
 
 Se laboratório e administração ocupam dois prédios, um *trunk* entre os *switches* pode transportar as duas VLANs preservando a separação dos grupos. Um *broadcast* do laboratório pode atravessar esse enlace e alcançar as portas do laboratório no outro prédio. Para enviar um pacote à rede da administração, é necessário **roteamento entre as VLANs**, realizado por um roteador ou por um *switch* com função de camada de Rede.
 
-## 2. Camada de Rede:
+## 4. Camada de Rede:
 
 ### Interfaces e Endereços IP:
 
@@ -1460,7 +1460,7 @@ Em uma rede de IPTV, vários receptores podem assistir ao mesmo canal. Uma cópi
 - **Árvore baseada em núcleo (CBT):** O roteador que atende um receptor solicita adesão em direção ao núcleo. Ao encontrar um roteador que já participa da árvore, o novo ramo pode se ligar a ele.
 - **Ponto de encontro (PIM-SM):** Os roteadores dos receptores formam uma árvore em direção ao ponto de encontro (*Rendezvous Point*, RP). O roteador da fonte pode encapsular os pacotes iniciais e enviá-los ao RP para distribuição. Depois, o ramo que atende um receptor pode passar a seguir um caminho de menor custo até a fonte.
 
-## 3. Camada de Transporte:
+## 5. Camada de Transporte:
 
 ### Portas de Serviços e Conexões Simultâneas:
 
@@ -1513,7 +1513,7 @@ Na segunda situação, se o *notebook* já enviou **2.000 *bytes*** que aguardam
 
 3. **Encerramento - *four-way handshake*.** O navegador envia **FIN** para indicar que terminou de transmitir. O servidor confirma com **ACK** e ainda pode enviar dados no sentido inverso. Quando também termina, envia seu próprio **FIN**, e o navegador confirma com **ACK**. Com os envios separados, a sequência é `FIN - ACK - FIN - ACK`. Se o servidor já estiver pronto para encerrar, pode reunir seu ACK e seu FIN no mesmo segmento.
 
-## 4. Camada de Aplicação:
+## 6. Camada de Aplicação:
 
 ### Da URL à Página:
 

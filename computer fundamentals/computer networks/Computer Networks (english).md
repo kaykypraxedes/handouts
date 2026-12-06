@@ -1007,7 +1007,7 @@ In a **query**, the manager requests a value and the agent replies. In a **notif
 
 > How do the devices and protocols in a network perform the functions described in layered models in practice?
 
-## 1. Physical and Data Link Layers:
+## 2 & 3. Physical and Data Link Layers:
 
 ### Digital Signaling:
 
@@ -1307,7 +1307,7 @@ Two switches can combine several physical connections into one logical link (**l
 
 If the lab and the administration occupy two buildings, a trunk between the switches can carry both VLANs while keeping the groups separate. A lab broadcast can cross this link and reach the lab ports in the other building. Sending a packet to the administration network requires **inter-VLAN routing**, performed by a router or a switch with Network layer capabilities.
 
-## 2. Network Layer:
+## 4. Network Layer:
 
 ### Interfaces and IP Addresses:
 
@@ -1460,7 +1460,7 @@ On an IPTV network, multiple receivers can watch the same channel. A single copy
 - **Core-based tree (CBT):** The router serving a receiver requests to join in the direction of the core. When it encounters a router that already participates in the tree, the new branch can attach to it.
 - **Rendezvous point (PIM-SM):** The receivers' routers form a tree toward the rendezvous point (RP). The source's router can encapsulate the initial packets and send them to the RP for distribution. Later, the branch serving a receiver can switch to a lower-cost path to the source.
 
-## 3. Transport Layer:
+## 5. Transport Layer:
 
 ### Service Ports and Simultaneous Connections:
 
@@ -1513,7 +1513,7 @@ In the second situation, if the laptop has already sent **2,000 bytes** that are
 
 3. **Closing - four-way handshake.** The browser sends **FIN** to indicate that it has finished transmitting. The server acknowledges with **ACK** and can still send data in the opposite direction. When it too has finished, it sends its own **FIN**, and the browser acknowledges with **ACK**. With separate transmissions, the sequence is `FIN - ACK - FIN - ACK`. If the server is already ready to close, it can combine its ACK and FIN in the same segment.
 
-## 4. Application Layer:
+## 6. Application Layer:
 
 ### From URL to Page:
 

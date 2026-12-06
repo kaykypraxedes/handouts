@@ -1006,13 +1006,13 @@ $$
 
 # Apêndice A. Deduções Complementares
 
-As deduções abaixo complementam as regras usadas na apostila. Podem ser consultadas separadamente, sem interromper a sequência dos capítulos.
+> As deduções abaixo complementam as regras usadas na apostila. Podem ser consultadas separadamente, sem interromper a sequência dos capítulos.
 
-## Propriedades das Derivadas:
+## 2. Derivadas:
 
-### Soma de Derivadas:
+### Propriedades das Derivadas:
 
-Pela definição de derivada, separamos a variação de cada função:
+- **Soma de Derivadas:** Pela definição de derivada, separamos a variação de cada função:
 
 $$
 \displaystyle \begin{aligned}
@@ -1023,9 +1023,7 @@ $$
 \end{aligned}
 $$
 
-### Produto de Derivada por Escalar:
-
-Como $\displaystyle \alpha$ é constante, podemos colocá-la em evidência:
+- **Produto de Derivada por Escalar:** Como $\displaystyle \alpha$ é constante, podemos colocá-la em evidência:
 
 $$
 \displaystyle \begin{aligned}
@@ -1036,9 +1034,7 @@ $$
 \end{aligned}
 $$
 
-### Regra do Produto:
-
-A noção de aproximação linear, $\displaystyle f\left(x+h\right)\approx f\left(x\right)+hf'\left(x\right)$ para $\displaystyle h$ pequeno, ajuda a visualizar por que surgem duas parcelas. Para acompanhar a conta por igualdades, somamos e subtraímos o termo $\displaystyle f\left(x\right)g\left(x+h\right)$:
+- **Regra do Produto:** A noção de aproximação linear, $\displaystyle f\left(x+h\right)\approx f\left(x\right)+hf'\left(x\right)$ para $\displaystyle h$ pequeno, ajuda a visualizar por que surgem duas parcelas. Para acompanhar a conta por igualdades, somamos e subtraímos o termo $\displaystyle f\left(x\right)g\left(x+h\right)$:
 
 $$
 \displaystyle \begin{aligned}
@@ -1057,9 +1053,7 @@ $$
 \displaystyle \frac{d}{dx}\left[f\left(x\right)g\left(x\right)\right]=f'\left(x\right)g\left(x\right)+f\left(x\right)g'\left(x\right)
 $$
 
-### Regra do Quociente:
-
-Com $\displaystyle g\left(x\right)\ne0$, reunimos as frações e reorganizamos o numerador:
+- **Regra do Quociente:** Com $\displaystyle g\left(x\right)\ne0$, reunimos as frações e reorganizamos o numerador:
 
 $$
 \displaystyle \begin{aligned}
@@ -1073,9 +1067,7 @@ $$
 \end{aligned}
 $$
 
-### Regra da Cadeia:
-
-Na composição $\displaystyle f\left(g\left(x\right)\right)$, uma pequena mudança em $\displaystyle x$ altera primeiro $\displaystyle g$ e, em seguida, $\displaystyle f$. Pela aproximação linear:
+- **Regra da Cadeia:** Na composição $\displaystyle f\left(g\left(x\right)\right)$, uma pequena mudança em $\displaystyle x$ altera primeiro $\displaystyle g$ e, em seguida, $\displaystyle f$. Pela aproximação linear:
 
 $$
 \displaystyle \Delta g=g\left(x+h\right)-g\left(x\right)\approx g'\left(x\right)h\\
@@ -1090,19 +1082,15 @@ $$
 
 > Essa explicação usa aproximações para mostrar a ideia da regra. Quando $\displaystyle f$ e $\displaystyle g$ são diferenciáveis nos pontos envolvidos, os erros dessas aproximações, divididos por $\displaystyle h$, tendem a zero; por isso o limite fornece a igualdade indicada.
 
-## Derivadas Importantes:
+### Derivadas Importantes:
 
-### Constante:
-
-Para qualquer constante real $\displaystyle c$:
+- **Constante:** Para qualquer constante real $\displaystyle c$:
 
 $$
 \displaystyle \frac{d}{dx}c=\lim_{h\to0}\frac{c-c}h=\lim_{h\to0}\frac0h=0
 $$
 
-### Seno:
-
-Usando a fórmula do seno da soma:
+- **Seno:** Usando a fórmula do seno da soma:
 
 $$
 \displaystyle \begin{aligned}
@@ -1114,18 +1102,18 @@ $$
 \end{aligned}
 $$
 
-Para definir esses limites, podemos usar trigonometria. Consideramos um círculo de raio 1, com um ângulo $\displaystyle \theta$ em radianos, e comparamos as áreas de um setor circular e de dois triângulos:
+  Para definir esses limites, podemos usar trigonometria. Consideramos um círculo de raio 1, com um ângulo $\displaystyle \theta$ em radianos, e comparamos as áreas de um setor circular e de dois triângulos:
 
 ![Círculo unitário e comparação de áreas para o limite de sen(θ)/θ](images/screenshot017.png)<br>
 *Fonte: Elaborado pelo autor (2025).*
 
-Para $\displaystyle 0<\theta<\frac{\pi}{2}$, as áreas do triângulo menor, do setor circular e do triângulo maior são, respectivamente, $\displaystyle \frac12\cos\theta\sin\theta$, $\displaystyle \frac12\theta$ e $\displaystyle \frac12\tan\theta$. Assim:
+  Para $\displaystyle 0<\theta<\frac{\pi}{2}$, as áreas do triângulo menor, do setor circular e do triângulo maior são, respectivamente, $\displaystyle \frac12\cos\theta\sin\theta$, $\displaystyle \frac12\theta$ e $\displaystyle \frac12\tan\theta$. Assim:
 
 $$
 \displaystyle \frac12\cos\theta\sin\theta\le\frac12\theta\le\frac12\tan\theta.
 $$
 
-Dividindo e invertendo as razões positivas:
+  Dividindo e invertendo as razões positivas:
 
 $$
 \displaystyle \cos\theta\le\frac{\theta}{\sin\theta}\le\frac1{\cos\theta}
@@ -1133,13 +1121,13 @@ $$
 \cos\theta\le\frac{\sin\theta}{\theta}\le\frac1{\cos\theta}
 $$
 
-As duas funções externas tendem a 1. Pelo teorema do confronto, o limite pela direita é 1; como $\displaystyle \frac{\sin\left(-\theta\right)}{-\theta}=\frac{\sin\theta}{\theta}$, o limite pela esquerda é o mesmo:
+  As duas funções externas tendem a 1. Pelo teorema do confronto, o limite pela direita é 1; como $\displaystyle \frac{\sin\left(-\theta\right)}{-\theta}=\frac{\sin\theta}{\theta}$, o limite pela esquerda é o mesmo:
 
 $$
 \displaystyle \lim_{\theta\to0}\frac{\sin\theta}{\theta}=1.
 $$
 
-Para o outro limite, racionalizamos:
+  Para o outro limite, racionalizamos:
 
 $$
 \displaystyle \begin{aligned}
@@ -1150,22 +1138,20 @@ $$
 \end{aligned}
 $$
 
-Logo:
+  Logo:
 
 $$
 \displaystyle \lim_{\theta\to0}\frac{\cos\theta-1}{\theta}
 =-1\cdot\frac02=0.
 $$
 
-Voltando à derivada:
+  Voltando à derivada:
 
 $$
 \displaystyle \frac{d}{dx}\sin x=\sin x\cdot0+\cos x\cdot1=\cos x.
 $$
 
-### Cosseno:
-
-Usando a fórmula do cosseno da soma e os limites anteriores:
+- **Cosseno:** Usando a fórmula do cosseno da soma e os limites anteriores:
 
 $$
 \displaystyle \begin{aligned}
@@ -1178,9 +1164,7 @@ $$
 \end{aligned}
 $$
 
-### Exponencial:
-
-Para $\displaystyle a>0$, colocamos $\displaystyle a^x$ em evidência:
+- **Exponencial:** Para $\displaystyle a>0$, colocamos $\displaystyle a^x$ em evidência:
 
 $$
 \displaystyle \frac{d}{dx}a^x
@@ -1188,7 +1172,7 @@ $$
 =a^x\lim_{h\to0}\frac{a^h-1}h
 $$
 
-Usamos aqui o limite fundamental da exponencial $\displaystyle \lim_{u\to0}\frac{e^u-1}{u}=1$. Tomando esse limite como conhecido, escrevemos $\displaystyle a^h=e^{h\ln a}$. Para $\displaystyle a\ne1$, com $\displaystyle u=h\ln a$:
+  Usamos aqui o limite fundamental da exponencial $\displaystyle \lim_{u\to0}\frac{e^u-1}{u}=1$. Tomando esse limite como conhecido, escrevemos $\displaystyle a^h=e^{h\ln a}$. Para $\displaystyle a\ne1$, com $\displaystyle u=h\ln a$:
 
 $$
 \displaystyle \begin{aligned}
@@ -1198,19 +1182,17 @@ $$
 \end{aligned}
 $$
 
-Portanto:
+  Portanto:
 
 $$
 \displaystyle \frac{d}{dx}a^x=a^x\ln a
 $$
 
-Se $\displaystyle a=1$, a função é constante e a fórmula também fornece zero.
+  Se $\displaystyle a=1$, a função é constante e a fórmula também fornece zero.
 
-**Muito usada:** $\displaystyle \frac{d}{dx}e^x=e^x\ln e=e^x$.
+> **Muito usada:** $\displaystyle \frac{d}{dx}e^x=e^x\ln e=e^x$.
 
-### Logaritmo:
-
-O logaritmo $\displaystyle \log_a x$ é a função inversa de $\displaystyle f\left(x\right)=a^x$, com $\displaystyle a>0$, $\displaystyle a\ne1$ e $\displaystyle x>0$. Aplicando a derivada da inversa:
+- **Logaritmo:** O logaritmo $\displaystyle \log_a x$ é a função inversa de $\displaystyle f\left(x\right)=a^x$, com $\displaystyle a>0$, $\displaystyle a\ne1$ e $\displaystyle x>0$. Aplicando a derivada da inversa:
 
 $$
 \displaystyle \frac{d}{dx}\log_a x
@@ -1219,17 +1201,15 @@ $$
 =\frac1{x\ln a}
 $$
 
-**Muito usada:** $\displaystyle \frac{d}{dx}\ln x=\frac{1}{x}$.
+> **Muito usada:** $\displaystyle \frac{d}{dx}\ln x=\frac{1}{x}$.
 
-### Regra do Tombo:
-
-A dedução pelo binômio de Newton abaixo considera $\displaystyle n$ inteiro positivo. Começamos com:
+- **Regra do Tombo:** A dedução pelo binômio de Newton abaixo considera $\displaystyle n$ inteiro positivo. Começamos com:
 
 $$
 \displaystyle \frac{d}{dx}x^n=\lim_{h\to0}\frac{\left(x+h\right)^n-x^n}h
 $$
 
-O binômio de Newton permite expandir:
+  O binômio de Newton permite expandir:
 
 $$
 \displaystyle \left(x+h\right)^n=\sum_{k=0}^{n}\binom nk x^{n-k}h^k,
@@ -1237,7 +1217,7 @@ $$
 \binom nk=\frac{n!}{k!\left(n-k\right)!}
 $$
 
-Os coeficientes são:
+  Os coeficientes são:
 
 $$
 \displaystyle \binom n0=\frac{n!}{0!n!}=1,
@@ -1257,7 +1237,7 @@ $$
 \binom nn=1
 $$
 
-Os termos com índice 2 pressupõem $\displaystyle n\ge2$. Aplicando a expansão à derivada:
+  Os termos com índice 2 pressupõem $\displaystyle n\ge2$. Aplicando a expansão à derivada:
 
 $$
 \displaystyle \begin{aligned}
@@ -1270,17 +1250,17 @@ $$
 \end{aligned}
 $$
 
-Para $\displaystyle n=1$, a conta é diretamente $\displaystyle \lim_{h\to0}\frac{h}{h}=1$. Para expoentes reais em $\displaystyle x>0$, podemos usar $\displaystyle x^n=e^{n\ln x}$ e as regras já apresentadas:
+  Para $\displaystyle n=1$, a conta é diretamente $\displaystyle \lim_{h\to0}\frac{h}{h}=1$. Para expoentes reais em $\displaystyle x>0$, podemos usar $\displaystyle x^n=e^{n\ln x}$ e as regras já apresentadas:
 
 $$
 \displaystyle \frac{d}{dx}x^n=e^{n\ln x}\frac nx=nx^{n-1}
 $$
 
-## Teorema Fundamental do Cálculo:
+## 3. Integrais:
 
-### Teorema do Valor Médio para Integrais:
+### Teorema Fundamental do Cálculo:
 
-Dada uma função $\displaystyle f$ contínua em $\displaystyle \left[a,b\right]$, com $\displaystyle a<b$, sua integral pode ser igualada à contribuição de um retângulo de base $\displaystyle b-a$ e altura $\displaystyle f\left(c\right)$, para algum $\displaystyle c\in\left[a,b\right]$:
+- **Teorema do Valor Médio para Integrais:** Dada uma função $\displaystyle f$ contínua em $\displaystyle \left[a,b\right]$, com $\displaystyle a<b$, sua integral pode ser igualada à contribuição de um retângulo de base $\displaystyle b-a$ e altura $\displaystyle f\left(c\right)$, para algum $\displaystyle c\in\left[a,b\right]$:
 
 $$
 \displaystyle \int_a^b f\left(x\right)\,dx=f\left(c\right)\left(b-a\right)
@@ -1291,9 +1271,7 @@ Essa comparação considera a área com sinal: uma altura negativa representa um
 ![Teorema do valor médio para integrais e área com sinal](images/screenshot018.png)<br>
 *Fonte: Elaborado pelo autor (2025).*
 
-### Relação Entre Integrais e Primitivas:
-
-Definindo $\displaystyle G\left(x\right)=\int_a^x f\left(t\right)\,dt$, podemos entender $\displaystyle G\left(x\right)$ como a área com sinal acumulada a partir de $\displaystyle a$. Usamos $\displaystyle t$ dentro da integral para distingui-lo da extremidade variável $\displaystyle x$:
+- **Relação Entre Integrais e Primitivas:** Definindo $\displaystyle G\left(x\right)=\int_a^x f\left(t\right)\,dt$, podemos entender $\displaystyle G\left(x\right)$ como a área com sinal acumulada a partir de $\displaystyle a$. Usamos $\displaystyle t$ dentro da integral para distingui-lo da extremidade variável $\displaystyle x$:
 
 $$
 \displaystyle 
@@ -1305,34 +1283,34 @@ $$
 ![Variação da área acumulada entre x e x + h](images/screenshot019.png)<br>
 *Fonte: Elaborado pelo autor (2025).*
 
-Como visto pela imagem, a diferença corresponde ao trecho entre $\displaystyle x$ e $\displaystyle x+h$:
+  Como visto pela imagem, a diferença corresponde ao trecho entre $\displaystyle x$ e $\displaystyle x+h$:
 
 $$
 \displaystyle \int_a^{x+h}f\left(t\right)\,dt-\int_a^x f\left(t\right)\,dt
 =\int_x^{x+h}f\left(t\right)\,dt
 $$
 
-De acordo com o teorema do valor médio para integrais, existe um ponto $\displaystyle c_h$ entre $\displaystyle x$ e $\displaystyle x+h$ tal que:
+  De acordo com o teorema do valor médio para integrais, existe um ponto $\displaystyle c_h$ entre $\displaystyle x$ e $\displaystyle x+h$ tal que:
 
 $$
 \displaystyle \int_x^{x+h}f\left(t\right)\,dt=f\left(c_h\right)h
 $$
 
-Assim:
+  Assim:
 
 $$
 \displaystyle G'\left(x\right)=\lim_{h\to0}\frac{f\left(c_h\right)h}h=\lim_{h\to0}f\left(c_h\right)
 $$
 
-Quando $\displaystyle h\to0$, o intervalo em que $\displaystyle c_h$ está contido encolhe e $\displaystyle c_h\to x$, tanto para $\displaystyle h>0$ quanto para $\displaystyle h<0$. Pela continuidade de $\displaystyle f$, concluímos que $\displaystyle G'\left(x\right)=f\left(x\right)$.
+  Quando $\displaystyle h\to0$, o intervalo em que $\displaystyle c_h$ está contido encolhe e $\displaystyle c_h\to x$, tanto para $\displaystyle h>0$ quanto para $\displaystyle h<0$. Pela continuidade de $\displaystyle f$, concluímos que $\displaystyle G'\left(x\right)=f\left(x\right)$.
 
-Sendo $\displaystyle F$ uma primitiva de $\displaystyle f$, tem-se:
+  Sendo $\displaystyle F$ uma primitiva de $\displaystyle f$, tem-se:
 
 $$
 \displaystyle \frac{d}{dx}\left[F\left(x\right)-G\left(x\right)\right]=f\left(x\right)-f\left(x\right)=0
 $$
 
-Logo, $\displaystyle F\left(x\right)-G\left(x\right)$ é constante no intervalo. Chamando essa constante de $\displaystyle C$:
+  Logo, $\displaystyle F\left(x\right)-G\left(x\right)$ é constante no intervalo. Chamando essa constante de $\displaystyle C$:
 
 $$
 \displaystyle F\left(x\right)-G\left(x\right)=C
@@ -1340,13 +1318,13 @@ $$
 G\left(x\right)=F\left(x\right)-C
 $$
 
-Como $\displaystyle G\left(a\right)=\int_a^a f\left(t\right)\,dt=0$, temos $\displaystyle C=F\left(a\right)$. Portanto:
+  Como $\displaystyle G\left(a\right)=\int_a^a f\left(t\right)\,dt=0$, temos $\displaystyle C=F\left(a\right)$. Portanto:
 
 $$
 \displaystyle G\left(x\right)=F\left(x\right)-F\left(a\right)
 $$
 
-Definindo uma extremidade $\displaystyle b\ge a$, obtemos:
+  Definindo uma extremidade $\displaystyle b\ge a$, obtemos:
 
 $$
 \displaystyle \int_a^b f\left(x\right)\,dx=F\left(b\right)-F\left(a\right)

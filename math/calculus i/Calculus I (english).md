@@ -1006,13 +1006,13 @@ $$
 
 # Appendix A. Supplementary Derivations
 
-The derivations below complement the rules used in the handout. They can be consulted separately, without interrupting the sequence of chapters.
+> The derivations below complement the rules used in the handout. They can be consulted separately, without interrupting the sequence of chapters.
 
-## Properties of Derivatives:
+## 2. Derivatives:
 
-### Sum of Derivatives:
+### Properties of Derivatives:
 
-By the definition of the derivative, we separate the change in each function:
+- **Sum of Derivatives:** By the definition of the derivative, we separate the change in each function:
 
 $$
 \displaystyle \begin{aligned}
@@ -1023,9 +1023,7 @@ $$
 \end{aligned}
 $$
 
-### Scalar Multiple of a Derivative:
-
-Since $\displaystyle \alpha$ is constant, we can factor it out:
+- **Scalar Multiple of a Derivative:** Since $\displaystyle \alpha$ is constant, we can factor it out:
 
 $$
 \displaystyle \begin{aligned}
@@ -1036,9 +1034,7 @@ $$
 \end{aligned}
 $$
 
-### Product Rule:
-
-The notion of linear approximation, $\displaystyle f\left(x+h\right)\approx f\left(x\right)+hf'\left(x\right)$ for small $\displaystyle h$, helps visualize why two terms arise. To follow the calculation using equalities, we add and subtract the term $\displaystyle f\left(x\right)g\left(x+h\right)$:
+- **Product Rule:** The notion of linear approximation, $\displaystyle f\left(x+h\right)\approx f\left(x\right)+hf'\left(x\right)$ for small $\displaystyle h$, helps visualize why two terms arise. To follow the calculation using equalities, we add and subtract the term $\displaystyle f\left(x\right)g\left(x+h\right)$:
 
 $$
 \displaystyle \begin{aligned}
@@ -1057,9 +1053,7 @@ $$
 \displaystyle \frac{d}{dx}\left[f\left(x\right)g\left(x\right)\right]=f'\left(x\right)g\left(x\right)+f\left(x\right)g'\left(x\right)
 $$
 
-### Quotient Rule:
-
-With $\displaystyle g\left(x\right)\ne0$, we combine the fractions and rearrange the numerator:
+- **Quotient Rule:** With $\displaystyle g\left(x\right)\ne0$, we combine the fractions and rearrange the numerator:
 
 $$
 \displaystyle \begin{aligned}
@@ -1073,9 +1067,7 @@ $$
 \end{aligned}
 $$
 
-### Chain Rule:
-
-In the composition $\displaystyle f\left(g\left(x\right)\right)$, a small change in $\displaystyle x$ first changes $\displaystyle g$ and then $\displaystyle f$. By linear approximation:
+- **Chain Rule:** In the composition $\displaystyle f\left(g\left(x\right)\right)$, a small change in $\displaystyle x$ first changes $\displaystyle g$ and then $\displaystyle f$. By linear approximation:
 
 $$
 \displaystyle \Delta g=g\left(x+h\right)-g\left(x\right)\approx g'\left(x\right)h\\
@@ -1090,19 +1082,15 @@ $$
 
 > This explanation uses approximations to show the idea behind the rule. When $\displaystyle f$ and $\displaystyle g$ are differentiable at the points involved, the errors in these approximations, divided by $\displaystyle h$, tend to zero; therefore, the limit gives the indicated equality.
 
-## Important Derivatives:
+### Important Derivatives:
 
-### Constant:
-
-For any real constant $\displaystyle c$:
+- **Constant:** For any real constant $\displaystyle c$:
 
 $$
 \displaystyle \frac{d}{dx}c=\lim_{h\to0}\frac{c-c}h=\lim_{h\to0}\frac0h=0
 $$
 
-### Sine:
-
-Using the sine addition formula:
+- **Sine:** Using the sine addition formula:
 
 $$
 \displaystyle \begin{aligned}
@@ -1114,18 +1102,18 @@ $$
 \end{aligned}
 $$
 
-To determine these limits, we can use trigonometry. We consider a circle of radius 1, with an angle $\displaystyle \theta$ in radians, and compare the areas of a circular sector and two triangles:
+  To determine these limits, we can use trigonometry. We consider a circle of radius 1, with an angle $\displaystyle \theta$ in radians, and compare the areas of a circular sector and two triangles:
 
 ![Unit circle and area comparison for the limit of sin(θ)/θ](images/screenshot017.png)<br>
 *Source: Created by the author (2025).*
 
-For $\displaystyle 0<\theta<\frac{\pi}{2}$, the areas of the smaller triangle, circular sector, and larger triangle are, respectively, $\displaystyle \frac12\cos\theta\sin\theta$, $\displaystyle \frac12\theta$ and $\displaystyle \frac12\tan\theta$. Thus:
+  For $\displaystyle 0<\theta<\frac{\pi}{2}$, the areas of the smaller triangle, circular sector, and larger triangle are, respectively, $\displaystyle \frac12\cos\theta\sin\theta$, $\displaystyle \frac12\theta$ and $\displaystyle \frac12\tan\theta$. Thus:
 
 $$
 \displaystyle \frac12\cos\theta\sin\theta\le\frac12\theta\le\frac12\tan\theta.
 $$
 
-Dividing and taking reciprocals of the positive ratios:
+  Dividing and taking reciprocals of the positive ratios:
 
 $$
 \displaystyle \cos\theta\le\frac{\theta}{\sin\theta}\le\frac1{\cos\theta}
@@ -1133,13 +1121,13 @@ $$
 \cos\theta\le\frac{\sin\theta}{\theta}\le\frac1{\cos\theta}
 $$
 
-The two outer functions tend to 1. By the squeeze theorem, the right-hand limit is 1; since $\displaystyle \frac{\sin\left(-\theta\right)}{-\theta}=\frac{\sin\theta}{\theta}$, the left-hand limit is the same:
+  The two outer functions tend to 1. By the squeeze theorem, the right-hand limit is 1; since $\displaystyle \frac{\sin\left(-\theta\right)}{-\theta}=\frac{\sin\theta}{\theta}$, the left-hand limit is the same:
 
 $$
 \displaystyle \lim_{\theta\to0}\frac{\sin\theta}{\theta}=1.
 $$
 
-For the other limit, we rationalize:
+  For the other limit, we rationalize:
 
 $$
 \displaystyle \begin{aligned}
@@ -1150,22 +1138,20 @@ $$
 \end{aligned}
 $$
 
-Therefore:
+  Therefore:
 
 $$
 \displaystyle \lim_{\theta\to0}\frac{\cos\theta-1}{\theta}
 =-1\cdot\frac02=0.
 $$
 
-Returning to the derivative:
+  Returning to the derivative:
 
 $$
 \displaystyle \frac{d}{dx}\sin x=\sin x\cdot0+\cos x\cdot1=\cos x.
 $$
 
-### Cosine:
-
-Using the cosine addition formula and the previous limits:
+- **Cosine:** Using the cosine addition formula and the previous limits:
 
 $$
 \displaystyle \begin{aligned}
@@ -1178,9 +1164,7 @@ $$
 \end{aligned}
 $$
 
-### Exponential:
-
-For $\displaystyle a>0$, we factor out $\displaystyle a^x$:
+- **Exponential:** For $\displaystyle a>0$, we factor out $\displaystyle a^x$:
 
 $$
 \displaystyle \frac{d}{dx}a^x
@@ -1188,7 +1172,7 @@ $$
 =a^x\lim_{h\to0}\frac{a^h-1}h
 $$
 
-Here we use the fundamental exponential limit $\displaystyle \lim_{u\to0}\frac{e^u-1}{u}=1$. Taking this limit as known, we write $\displaystyle a^h=e^{h\ln a}$. For $\displaystyle a\ne1$, with $\displaystyle u=h\ln a$:
+  Here we use the fundamental exponential limit $\displaystyle \lim_{u\to0}\frac{e^u-1}{u}=1$. Taking this limit as known, we write $\displaystyle a^h=e^{h\ln a}$. For $\displaystyle a\ne1$, with $\displaystyle u=h\ln a$:
 
 $$
 \displaystyle \begin{aligned}
@@ -1198,19 +1182,17 @@ $$
 \end{aligned}
 $$
 
-Therefore:
+  Therefore:
 
 $$
 \displaystyle \frac{d}{dx}a^x=a^x\ln a
 $$
 
-If $\displaystyle a=1$, the function is constant and the formula also gives zero.
+  If $\displaystyle a=1$, the function is constant and the formula also gives zero.
 
-**Frequently used:** $\displaystyle \frac{d}{dx}e^x=e^x\ln e=e^x$.
+> **Frequently used:** $\displaystyle \frac{d}{dx}e^x=e^x\ln e=e^x$.
 
-### Logarithm:
-
-The logarithm $\displaystyle \log_a x$ is the inverse function of $\displaystyle f\left(x\right)=a^x$, with $\displaystyle a>0$, $\displaystyle a\ne1$ and $\displaystyle x>0$. Applying the derivative of the inverse:
+- **Logarithm:** The logarithm $\displaystyle \log_a x$ is the inverse function of $\displaystyle f\left(x\right)=a^x$, with $\displaystyle a>0$, $\displaystyle a\ne1$ and $\displaystyle x>0$. Applying the derivative of the inverse:
 
 $$
 \displaystyle \frac{d}{dx}\log_a x
@@ -1219,17 +1201,15 @@ $$
 =\frac1{x\ln a}
 $$
 
-**Frequently used:** $\displaystyle \frac{d}{dx}\ln x=\frac{1}{x}$.
+> **Frequently used:** $\displaystyle \frac{d}{dx}\ln x=\frac{1}{x}$.
 
-### Power Rule:
-
-The derivation using the binomial theorem below assumes that $\displaystyle n$ is a positive integer. We begin with:
+- **Power Rule:** The derivation using the binomial theorem below assumes that $\displaystyle n$ is a positive integer. We begin with:
 
 $$
 \displaystyle \frac{d}{dx}x^n=\lim_{h\to0}\frac{\left(x+h\right)^n-x^n}h
 $$
 
-The binomial theorem allows us to expand:
+  The binomial theorem allows us to expand:
 
 $$
 \displaystyle \left(x+h\right)^n=\sum_{k=0}^{n}\binom nk x^{n-k}h^k,
@@ -1237,7 +1217,7 @@ $$
 \binom nk=\frac{n!}{k!\left(n-k\right)!}
 $$
 
-The coefficients are:
+  The coefficients are:
 
 $$
 \displaystyle \binom n0=\frac{n!}{0!n!}=1,
@@ -1257,7 +1237,7 @@ $$
 \binom nn=1
 $$
 
-The terms with index 2 assume $\displaystyle n\ge2$. Applying the expansion to the derivative:
+  The terms with index 2 assume $\displaystyle n\ge2$. Applying the expansion to the derivative:
 
 $$
 \displaystyle \begin{aligned}
@@ -1270,17 +1250,17 @@ $$
 \end{aligned}
 $$
 
-For $\displaystyle n=1$, the calculation is directly $\displaystyle \lim_{h\to0}\frac{h}{h}=1$. For real exponents with $\displaystyle x>0$, we can use $\displaystyle x^n=e^{n\ln x}$ and the rules already presented:
+  For $\displaystyle n=1$, the calculation is directly $\displaystyle \lim_{h\to0}\frac{h}{h}=1$. For real exponents with $\displaystyle x>0$, we can use $\displaystyle x^n=e^{n\ln x}$ and the rules already presented:
 
 $$
 \displaystyle \frac{d}{dx}x^n=e^{n\ln x}\frac nx=nx^{n-1}
 $$
 
-## Fundamental Theorem of Calculus:
+## 3. Integrals:
 
-### Mean Value Theorem for Integrals:
+### Fundamental Theorem of Calculus:
 
-Given a function $\displaystyle f$ continuous on $\displaystyle \left[a,b\right]$, with $\displaystyle a<b$, its integral can be equated to the contribution of a rectangle of base $\displaystyle b-a$ and height $\displaystyle f\left(c\right)$, for some $\displaystyle c\in\left[a,b\right]$:
+- **Mean Value Theorem for Integrals:** Given a function $\displaystyle f$ continuous on $\displaystyle \left[a,b\right]$, with $\displaystyle a<b$, its integral can be equated to the contribution of a rectangle of base $\displaystyle b-a$ and height $\displaystyle f\left(c\right)$, for some $\displaystyle c\in\left[a,b\right]$:
 
 $$
 \displaystyle \int_a^b f\left(x\right)\,dx=f\left(c\right)\left(b-a\right)
@@ -1291,9 +1271,7 @@ This comparison considers signed area: a negative height represents a negative c
 ![Mean value theorem for integrals and signed area](images/screenshot018.png)<br>
 *Source: Created by the author (2025).*
 
-### Relationship Between Integrals and Antiderivatives:
-
-Defining $\displaystyle G\left(x\right)=\int_a^x f\left(t\right)\,dt$, we can understand $\displaystyle G\left(x\right)$ as the signed area accumulated from $\displaystyle a$. We use $\displaystyle t$ inside the integral to distinguish it from the variable endpoint $\displaystyle x$:
+- **Relationship Between Integrals and Antiderivatives:** Defining $\displaystyle G\left(x\right)=\int_a^x f\left(t\right)\,dt$, we can understand $\displaystyle G\left(x\right)$ as the signed area accumulated from $\displaystyle a$. We use $\displaystyle t$ inside the integral to distinguish it from the variable endpoint $\displaystyle x$:
 
 $$
 \displaystyle 
@@ -1305,34 +1283,34 @@ $$
 ![Change in accumulated area between x and x + h](images/screenshot019.png)<br>
 *Source: Created by the author (2025).*
 
-As seen in the image, the difference corresponds to the portion between $\displaystyle x$ and $\displaystyle x+h$:
+  As seen in the image, the difference corresponds to the portion between $\displaystyle x$ and $\displaystyle x+h$:
 
 $$
 \displaystyle \int_a^{x+h}f\left(t\right)\,dt-\int_a^x f\left(t\right)\,dt
 =\int_x^{x+h}f\left(t\right)\,dt
 $$
 
-According to the mean value theorem for integrals, there is a point $\displaystyle c_h$ between $\displaystyle x$ and $\displaystyle x+h$ such that:
+  According to the mean value theorem for integrals, there is a point $\displaystyle c_h$ between $\displaystyle x$ and $\displaystyle x+h$ such that:
 
 $$
 \displaystyle \int_x^{x+h}f\left(t\right)\,dt=f\left(c_h\right)h
 $$
 
-Thus:
+  Thus:
 
 $$
 \displaystyle G'\left(x\right)=\lim_{h\to0}\frac{f\left(c_h\right)h}h=\lim_{h\to0}f\left(c_h\right)
 $$
 
-As $\displaystyle h\to0$, the interval containing $\displaystyle c_h$ shrinks and $\displaystyle c_h\to x$, both for $\displaystyle h>0$ and for $\displaystyle h<0$. By the continuity of $\displaystyle f$, we conclude that $\displaystyle G'\left(x\right)=f\left(x\right)$.
+  As $\displaystyle h\to0$, the interval containing $\displaystyle c_h$ shrinks and $\displaystyle c_h\to x$, both for $\displaystyle h>0$ and for $\displaystyle h<0$. By the continuity of $\displaystyle f$, we conclude that $\displaystyle G'\left(x\right)=f\left(x\right)$.
 
-With $\displaystyle F$ an antiderivative of $\displaystyle f$, we have:
+  With $\displaystyle F$ an antiderivative of $\displaystyle f$, we have:
 
 $$
 \displaystyle \frac{d}{dx}\left[F\left(x\right)-G\left(x\right)\right]=f\left(x\right)-f\left(x\right)=0
 $$
 
-Therefore, $\displaystyle F\left(x\right)-G\left(x\right)$ is constant on the interval. Calling this constant $\displaystyle C$:
+  Therefore, $\displaystyle F\left(x\right)-G\left(x\right)$ is constant on the interval. Calling this constant $\displaystyle C$:
 
 $$
 \displaystyle F\left(x\right)-G\left(x\right)=C
@@ -1340,13 +1318,13 @@ $$
 G\left(x\right)=F\left(x\right)-C
 $$
 
-Since $\displaystyle G\left(a\right)=\int_a^a f\left(t\right)\,dt=0$, we have $\displaystyle C=F\left(a\right)$. Therefore:
+  Since $\displaystyle G\left(a\right)=\int_a^a f\left(t\right)\,dt=0$, we have $\displaystyle C=F\left(a\right)$. Therefore:
 
 $$
 \displaystyle G\left(x\right)=F\left(x\right)-F\left(a\right)
 $$
 
-Defining an endpoint $\displaystyle b\ge a$, we obtain:
+  Defining an endpoint $\displaystyle b\ge a$, we obtain:
 
 $$
 \displaystyle \int_a^b f\left(x\right)\,dx=F\left(b\right)-F\left(a\right)
