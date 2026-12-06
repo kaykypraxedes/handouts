@@ -170,7 +170,7 @@ Reúne a aplicação e os componentes de sistema necessários em uma imagem espe
 
 # 2. Tarefas
 
-## Programa × Tarefa:
+## Programa e Tarefa:
 
 Um **programa** é uma sequência de instruções armazenada, sem uma execução em andamento. Uma **tarefa** é uma atividade em execução, com estado próprio: ela pode ser interrompida e depois continuar do ponto em que parou.
 
