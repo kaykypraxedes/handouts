@@ -54,7 +54,7 @@ For finite limits, the operations below can be performed separately, respecting 
 | Multiplication by a constant | $\displaystyle \lim_{x\to a}\left[\alpha f\left(x\right)\right]=\alpha\lim_{x\to a}f\left(x\right)$ | $\displaystyle \lim_{x\to7}4x=4\cdot7=28$ |
 | Sum | $\displaystyle \lim_{x\to a}\left[f\left(x\right)+g\left(x\right)\right]=\lim_{x\to a}f\left(x\right)+\lim_{x\to a}g\left(x\right)$ | $\displaystyle \lim_{x\to7}\left(x+2\right)=7+2=9$ |
 | Product | $\displaystyle \lim_{x\to a}\left[f\left(x\right)g\left(x\right)\right]=\left(\lim_{x\to a}f\left(x\right)\right)\left(\lim_{x\to a}g\left(x\right)\right)$ | $\displaystyle \lim_{x\to2}\left[x^2\left(2x+1\right)\right]=4\cdot5=20$ |
-| Quotient | $\displaystyle \lim_{x\to a}\frac{f\left(x\right)}{g\left(x\right)}=\frac{\lim_{x\to a}f\left(x\right)}{\lim_{x\to a}g\left(x\right)}$, if the limit of the denominator is not zero. | $\displaystyle \lim_{x\to2}\frac{x^2}{2x+1}=\frac45$ |
+| Quotient | $\displaystyle \lim_{x\to a}\frac{f\left(x\right)}{g\left(x\right)}=\frac{\displaystyle \lim_{x\to a}f\left(x\right)}{ \displaystyle \lim_{x\to a}g\left(x\right)}$, if the limit of the denominator is not zero. | $\displaystyle \lim_{x\to2}\frac{x^2}{2x+1}=\frac45$ |
 
 For a composition, if $\displaystyle g\left(x\right)\to L$ and $\displaystyle f$ is continuous at $\displaystyle L$, we can apply the outer function to the limit of the inner function:
 
@@ -101,7 +101,7 @@ When substituting values or analyzing the parts of an expression separately, we 
 | $\displaystyle \infty-\infty$ | $\displaystyle \lim_{x\to\infty}\left(x^2-x\right)$ |
 | $\displaystyle 0\cdot\infty$ | $\displaystyle \lim_{x\to\infty}\left(\frac1x e^x\right)$ |
 | $\displaystyle 1^\infty$ | $\displaystyle \lim_{x\to\infty}\left(1+\frac1x\right)^x$ |
-| $\displaystyle \infty^0$ | $\displaystyle \lim_{x\to\infty}\left(1+x\right)^{\frac{1}{x}}$ |
+| $\displaystyle \infty^0$ | $\displaystyle \lim_{x\to\infty}\left(1+x\right)^{1/x}$ |
 
 To resolve these indeterminate forms, there are some tools involving both algebraic manipulation and analysis of the relationships between functions.
 
