@@ -37,15 +37,17 @@ A=\begin{bmatrix}
 \end{bmatrix}
 $$
 
-A matriz $A$ tem tamanho $2\times3$. O elemento $a_{21}=4$ está na segunda linha e na primeira coluna. Inverter os índices muda a posição consultada: $a_{12}=2$.
+A matriz $A$ tem tamanho $2\times3$. O elemento $a_{21}=4$ está na segunda linha e na primeira coluna. Inverter os índices muda a posição consultada: $a_{12}=2$. 
 
-Uma **matriz quadrada de ordem $n$** tem $n$ linhas e $n$ colunas. Sua **diagonal principal** é formada pelos elementos $a_{11},a_{22},\ldots,a_{nn}$. Duas matrizes são **iguais** quando têm o mesmo tamanho e são iguais em cada posição.
+> Duas matrizes são **iguais** quando têm o mesmo tamanho e são iguais em cada posição.
+
+Uma **matriz quadrada de ordem $n$** tem $n$ linhas e $n$ colunas. Sua **diagonal principal** é formada pelos elementos $a_{11},a_{22},\ldots,a_{nn}$.
 
 ## Operações com Matrizes:
 
 ### Soma, Subtração e Produto por Escalar:
 
-Para somar ou subtrair duas matrizes de mesmo tamanho, somamos ou subtraímos os elementos que ocupam a mesma posição. Para multiplicar uma matriz por um **escalar** (um número real, nesta apostila), multiplicamos cada elemento por esse número. Por exemplo, sejam
+Para somar ou subtrair duas matrizes de mesmo tamanho, somamos ou subtraímos os elementos que ocupam a mesma posição. Para multiplicar uma matriz por um **escalar** real, multiplicamos cada elemento por esse número. Por exemplo, sejam:
 
 $$
 A=\begin{bmatrix}
@@ -69,28 +71,37 @@ A+B=\begin{bmatrix}
 \end{bmatrix}
 $$
 
-> A **matriz nula** tem todos os elementos iguais a zero. Se $A$ tem tamanho $m\times n$, então $A-A=\mathbf{0}_{m\times n}$.
+Uma **matriz nula** ($\mathbf{0}_{m\times n}$) tem todos os elementos iguais a zero.
 
 ### Produto Matricial:
 
-No produto $AB$, cada elemento resulta de combinar **uma linha de $A$ com uma coluna de $B$**. Multiplicamos os elementos correspondentes e somamos os produtos. Isso exige que o número de colunas de $A$ seja igual ao número de linhas de $B$.
+No produto $AB$, cada elemento resulta de combinar **uma linha de $A$ com uma coluna de $B$**. Multiplicamos os elementos correspondentes e somamos os produtos. 
 
-Se $A$ tem tamanho $m\times n$ e $B$ tem tamanho $n\times p$, o produto $C=AB$ tem tamanho $m\times p$. O elemento da linha $i$ e coluna $j$ é
+> O número de colunas de $A$ tem de ser igual ao número de linhas de $B$.
+
+Se $A$ tem tamanho $m\times n$ e $B$ tem tamanho $n\times p$, o produto $C=AB$ tem tamanho $m\times p$. O elemento da linha $i$ e coluna $j$ é:
 
 $$
 c_{ij}=\sum_{k=1}^{n}a_{ik}b_{kj}
 $$
 
-Com as matrizes do exemplo anterior, o elemento da segunda linha e primeira coluna é $c_{21}=3\cdot2+4\cdot1=10$. Repetindo a conta para as outras posições, obtemos
+Com as matrizes do exemplo anterior, obtemos:
 
 $$
 AB=\begin{bmatrix}
+1&2\\
+3&4
+\end{bmatrix} \cdot \begin{bmatrix}
+2&0\\
+1&3
+\end{bmatrix} = 
+\begin{bmatrix}
 4&6\\
 10&12
 \end{bmatrix}
 $$
 
-A ordem dos fatores importa. Por exemplo, a primeira entrada de $BA$ é $2\cdot1+0\cdot3=2$, enquanto a primeira entrada de $AB$ é $4$.
+> A ordem dos fatores importa. Por exemplo, a primeira entrada de $BA$ é $2\cdot1+0\cdot3=2$, enquanto a primeira entrada de $AB$ é $4$.
 
 A **matriz identidade** $I_n$ tem ordem $n$, diagonal principal formada por uns e os demais elementos iguais a zero. Para uma matriz $A$ de tamanho $m\times n$, vale $I_mA=A=AI_n$.
 
@@ -125,162 +136,219 @@ $$
 
 ## Representação Matricial:
 
-Uma **solução de um sistema linear** é uma escolha de valores para as incógnitas que satisfaz todas as equações ao mesmo tempo. Considere o sistema
+Uma **solução de um sistema linear** é uma escolha de valores para as incógnitas que satisfaz todas as equações ao mesmo tempo. Considere o sistema:
 
 $$
 \begin{cases}
 2x+y-2z=10\\
 3x+2y+2z=1\\
-5x+4y+3z=4
+5x+3z=4
 \end{cases}
 $$
 
-Na forma $AX=B$, cada linha de $A$ contém os coeficientes de uma equação, na ordem das incógnitas. A coluna $X$ reúne as incógnitas e a coluna $B$ reúne os termos independentes. Por exemplo, a primeira linha do produto $AX$ é $2x+y-2z$.
+Esse sistema pode ser escrito como um produto matricial $AX=B$:
 
 $$
-AX=B \quad \Rightarrow \quad \begin{bmatrix}2&1&-2\\
+\begin{cases}
+2x+y-2z=10\\
+3x+2y+2z=1\\
+5x+3z=4
+\end{cases} \quad \Rightarrow \quad \begin{bmatrix}
+2x&1y&-z\\
+2x&2y&2z\\
+5x&0y&3z
+\end{bmatrix} = \begin{bmatrix}
+10\\
+1\\
+4
+\end{bmatrix}\\
+\Rightarrow \quad \begin{bmatrix}
+2&1&-2\\
 2&2&2\\
-5&4&3
-\end{bmatrix} \cdot \begin{bmatrix}x\\
+5&0&3
+\end{bmatrix} \cdot \begin{bmatrix}
+x\\
 y\\
 z
 \end{bmatrix} = \begin{bmatrix}
 10\\
 1\\
 4
-\end{bmatrix}
-$$
-
-Para resolver o sistema, pode-se usar a notação da **matriz aumentada** $[A\mid B]$. A barra separa os coeficientes dos termos independentes. Se uma incógnita estiver ausente em uma equação, seu coeficiente naquela linha é zero.
-
-$$
-\left[\begin{array}{ccc|r}
-2&1&-2&10\\
-3&2&2&1\\
-5&4&3&4
-\end{array}\right]
+\end{bmatrix} \quad \Rightarrow \quad AX=B 
 $$
 
 ## Escalonamento:
 
-Podemos simplificar a matriz aumentada preservando as soluções. Cada **operação elementar** deve ser aplicada à linha inteira, inclusive ao termo independente:
+**Escalonar** é usar operações entre as linhas aos dois lados da equação para eliminar incógnitas. Pode-se:
 
-- Trocar duas linhas de posição.
-- Multiplicar uma linha por um número diferente de zero.
-- Somar a uma linha um múltiplo de outra linha.
+- Trocar duas linhas de lugar.
+- Multiplicar uma linha por um escalar não nulo
+- Somar a uma linha um múltiplo de outra.
 
-Uma matriz está na **forma escalonada** quando as linhas nulas ficam no fim e o primeiro elemento não nulo de cada linha fica à direita do primeiro elemento não nulo da linha anterior. Esses primeiros elementos são os **pivôs**. A posição de cada pivô já garante que todos os elementos abaixo dele sejam zero.
+> Na prática, o que está sendo feito são operações básicas de matrizes (como somas e subtrações) e trocas de linhas.
 
-> Na **forma escalonada reduzida**, cada pivô vale $1$ e é o único elemento não nulo de sua coluna. Essa última condição permite ler diretamente o valor de uma incógnita ou sua relação com as variáveis livres.
-
-### Método de Gauss-Jordan:
-
-O **método de Gauss-Jordan** usa operações elementares até chegar à forma escalonada reduzida. No sistema anterior, $L_i$ indica a linha $i$ e a seta indica qual linha será substituída.
-
-1. **Zerar a primeira coluna abaixo do pivô.** Começamos com $L_1\leftarrow L_1/2$. Usando essa nova linha, fazemos $L_2\leftarrow L_2-3L_1$ e $L_3\leftarrow L_3-5L_1$.
-
-   $$
-   \left[\begin{array}{ccc|r}
-   1&1/2&-1&5\\
-   0&1/2&5&-14\\
-   0&3/2&8&-21
-   \end{array}\right]
-   $$
-
-2. **Reduzir a coluna de $y$.** Fazemos $L_2\leftarrow2L_2$. Em seguida, usando a linha atualizada, fazemos $L_1\leftarrow L_1-L_2/2$ e $L_3\leftarrow L_3-3L_2/2$.
-
-   $$
-   \left[\begin{array}{ccc|r}
-   1&0&-6&19\\
-   0&1&10&-28\\
-   0&0&-7&21
-   \end{array}\right]
-   $$
-
-3. **Reduzir a coluna de $z$.** Fazemos $L_3\leftarrow-L_3/7$. Com o pivô igual a $1$, usamos $L_1\leftarrow L_1+6L_3$ e $L_2\leftarrow L_2-10L_3$.
-
-   $$
-   \left[\begin{array}{ccc|r}
-   1&0&0&1\\
-   0&1&0&2\\
-   0&0&1&-3
-   \end{array}\right]
-   $$
-
-Cada incógnita tem um pivô e as três equações são compatíveis. O sistema tem **solução única**, $(x,y,z)=(1,2,-3)$.
-
-### Variáveis Livres e Sistemas Incompatíveis:
-
-Uma **variável livre** corresponde a uma coluna de incógnita sem pivô. Em um sistema compatível, cada variável livre pode receber qualquer valor real. Por exemplo, considere
+Por exemplo, no sistema:
 
 $$
 \begin{cases}
-2x+2y+2z=6\\
-x-z=1\\
-y+2z=2
-\end{cases}
+x+y=3\\
+2x+3y=7
+\end{cases} \quad \Rightarrow \quad \begin{bmatrix} 
+1&1\\
+2&3
+\end{bmatrix} \begin{bmatrix} 
+x\\
+y
+\end{bmatrix} = \begin{bmatrix} 
+3\\
+7
+\end{bmatrix}
 $$
 
-A primeira equação é o dobro da soma das outras duas. Eliminando essa equação redundante, restam $x-z=1$ e $y+2z=2$. Escolhendo $z=t$, obtemos **infinitas soluções**:
+Se for feito $L_2\leftarrow L_2-2L_1$ de cada lado:
 
 $$
-(x,y,z)=(1+t,\ 2-2t,\ t),\qquad t\in\mathbb R
+\begin{bmatrix} 
+1&1\\
+2&3
+\end{bmatrix} \begin{bmatrix} 
+x\\
+y
+\end{bmatrix} - \begin{bmatrix} 
+0&0\\
+2&2
+\end{bmatrix} \begin{bmatrix} 
+x\\
+y
+\end{bmatrix} = \begin{bmatrix} 
+3\\
+7
+\end{bmatrix} - \begin{bmatrix} 
+0\\
+6
+\end{bmatrix}\\
+\Rightarrow \quad \left( \begin{bmatrix} 
+1&1\\
+2&3
+\end{bmatrix} - \begin{bmatrix} 
+0&0\\
+2&2
+\end{bmatrix} \right) \begin{bmatrix} 
+x\\
+y
+\end{bmatrix} = \begin{bmatrix} 
+3\\
+7
+\end{bmatrix} - \begin{bmatrix} 
+0\\
+6
+\end{bmatrix} \\ \Rightarrow \quad \begin{bmatrix} 
+1&1\\
+0&1
+\end{bmatrix} \begin{bmatrix} 
+x\\
+y
+\end{bmatrix} = \begin{bmatrix} 
+3\\
+1
+\end{bmatrix}
 $$
 
-Um **sistema incompatível** contém uma contradição. Considere agora
+Nisso, tem-se que $x+y=3$ e $y=1$. Substituindo $y$ na primeira, $x=2$.
+
+### Tipos de Escalonamento:
+
+- **Matriz escalonada:** Na convenção (escada invertida), o primeiro elemento não nulo de cada linha é seu **pivô**. Abaixo de cada pivô há apenas zeros, e as linhas nulas ficam no fim.
+- **Matriz escalonada reduzida:** Na forma conveção, cada pivô vale $1$ e é o único elemento não nulo de sua coluna. O **método de Gauss-Jordan** leva a matriz até essa forma.
+
+### Matriz Aumentada:
+
+A **matriz aumentada** $[A\mid B]$ é uma forma compacta de registrar as mesmas contas (as operações matriciais são omitidas). No exemplo anterior:
 
 $$
-\begin{cases}
-x+2y-3z=-1\\
-3x-y+2z=7\\
-5x+3y-4z=2
-\end{cases}
+\left[\begin{array}{cc|c}
+1&1&3\\
+2&3&7
+\end{array}\right]
+\xrightarrow{L_2\leftarrow L_2-2L_1}
+\left[\begin{array}{cc|c}
+1&1&3\\
+0&1&1
+\end{array}\right]
 $$
 
-O dobro da primeira equação somado à segunda dá $5x+3y-4z=5$. A terceira exige que a mesma expressão valha $2$. Ao subtrair essas equações, sobra $0=3$. Na matriz escalonada, isso corresponde a uma linha com todos os coeficientes nulos e termo independente diferente de zero. O sistema **não tem solução**.
+> Trata-se apenas de um recurso visual.
+
+### Variáveis Livres:
+
+Uma **variável livre** corresponde a uma coluna de incógnita sem pivô. Se o sistema é compatível, podemos atribuir qualquer valor real a essa variável e calcular as demais.
+
+Por exemplo, se após o escalonamento restam $x-z=1$ e $y+2z=2$, a variável $z$ é livre. Tomando $z=t$, obtemos **infinitas soluções**:
+
+$$
+(x,y,z)=(1+t,\ 2-2t,\ t)
+\qquad t\in\mathbb R
+$$
+
+### Sistemas Incompatíveis:
+
+Um **sistema incompatível** não tem solução. No escalonamento, isso aparece como uma linha com todos os coeficientes nulos e termo independente diferente de zero:
+
+$$
+\left[\begin{array}{ccc|c}0&0&0&3\end{array}\right]
+\quad\Longleftrightarrow\quad 0=3
+$$
+
+Uma linha inteiramente nula, inclusive à direita da barra, representa $0=0$: a equação é redundante e pode ser descartada.
 
 ### Sistemas Homogêneos:
 
-Um **sistema homogêneo** tem a forma $AX=\mathbf{0}$. Como todos os termos independentes são zero, $X=\mathbf{0}$ sempre satisfaz o sistema. Essa é a **solução trivial**. Se houver uma variável livre, haverá também soluções não triviais. Por exemplo, o sistema formado pela equação $x-y=0$ tem soluções $(t,t)$ para todo $t\in\mathbb R$.
+Um **sistema homogêneo** tem a forma $AX=\mathbf{0}$. Como todos os termos independentes são zero, $X=\mathbf{0}$ sempre satisfaz o sistema. Essa é a **solução trivial**. 
+
+> Se houver uma variável livre, haverá também soluções não triviais. Por exemplo, o sistema formado pela equação $x-y=0$ tem soluções $(t,t)$ para todo $t\in\mathbb R$.
 
 ## Matriz Inversa:
 
 Uma matriz quadrada $A$ de ordem $n$ é **inversível** quando existe uma matriz $A^{-1}$ tal que $AA^{-1}=A^{-1}A=I_n$. Uma matriz quadrada sem inversa é **singular**.
 
-Para encontrar a inversa, uma maneira é montando a matriz aumentada $[A\mid I_n]$ e depois aplicar operações de linha aos dois blocos. Quando o bloco esquerdo se transforma em $I_n$, o direito passa a ser $A^{-1}$. Se o bloco esquerdo tiver menos de $n$ pivôs, $A$ é singular.
-
-Por exemplo, para: 
+Para encontrar a inversa, pode-se uitilizar o escalonamento. Por exemplo, para: 
 
 $$
 A=\begin{bmatrix} 
 1&2 \\ 3&4 \end{bmatrix}
 $$
 
-Começamos com
+Tem-se que:
 
 $$
+AA^{-1}=I_n \quad \Rightarrow \quad \begin{bmatrix}
+1&2\\
+3&4
+\end{bmatrix}A^{-1}=\begin{bmatrix}
+1&0\\
+0&1
+\end{bmatrix}
+$$
+Pode-se montar a matriz aumentada $[A\mid I_n]$ e realizar o escalonamento até que se obtenha $[I_n\mid A^{-1}]$, que na prática representa $I_n\,A^{-1}=A^{-1}$ .
+
+$$
+\begin{aligned}
 \left[\begin{array}{cc|cc}
 1&2&1&0\\
 3&4&0&1
-\end{array}\right]
-$$
-
-Fazendo $L_2\leftarrow L_2-3L_1$, a segunda linha se torna $(0,-2\mid-3,1)$. Dividimos essa linha por $-2$ e usamos $L_1\leftarrow L_1-2L_2$ para zerar a entrada acima do pivô:
-
-$$
-\left[\begin{array}{cc|cc}
+\end{array}\right] \quad
+&\Rightarrow \quad \left[\begin{array}{cc|cc}
 1&0&-2&1\\
 0&1&3/2&-1/2
-\end{array}\right]
-$$
-
-A inversa pode ser lida nas duas últimas colunas:
-
-$$
+\end{array}\right] \\
+&\Rightarrow \quad 
 A^{-1}=\begin{bmatrix}-2&1 \\ 3/2&-1/2\end{bmatrix}
+\end{aligned}
 $$
 
-Se $A$ é inversível, multiplicar os dois lados de $AX=B$ por $A^{-1}$ dá $X=A^{-1}B$. Assim, para cada coluna $B$, o sistema tem exatamente uma solução.
+Se o bloco esquerdo tiver menos de $n$ pivôs, $A$ é singular.
+
+> Se $A$ é inversível, multiplicar os dois lados de $AX=B$ por $A^{-1}$ dá $X=A^{-1}B$. Assim, para cada coluna $B$, o sistema tem exatamente uma solução.
 
 | Operação | Propriedade para matrizes inversíveis |
 | --- | --- |
@@ -292,7 +360,9 @@ Se $A$ é inversível, multiplicar os dois lados de $AX=B$ por $A^{-1}$ dá $X=A
 
 ## Determinantes:
 
-O **determinante** associa um número a cada matriz quadrada. Seu valor permite testar a invertibilidade: $A$ é inversível exatamente quando $\det(A)\ne0$. Para uma matriz de ordem $1$, o determinante é seu único elemento. Para ordem $2$, usamos
+O **determinante** associa um número a uma matriz quadrada. Seu valor permite testar a invertibilidade: $A$ é inversível exatamente quando $\det(A)\ne0$. 
+
+Para uma matriz de ordem $1$, o determinante é seu único elemento. Para ordem $2$, usamos
 
 $$
 \det\begin{bmatrix}a&b\\
@@ -300,11 +370,11 @@ c&d
 \end{bmatrix}=ad-bc
 $$
 
-Para a matriz da seção anterior, $\det(A)=1\cdot4-2\cdot3=-2$. O resultado é diferente de zero, como esperávamos de uma matriz cuja inversa acabamos de calcular.
+Para a matriz da seção anterior, $\det(A)=1\cdot4-2\cdot3=-2$ (inversível).
 
 ### Expansão por Cofatores:
 
-A **expansão por cofatores** reduz um determinante a determinantes de ordem menor. É uma das maneiras mais simples de entender o cálculo inicial: cada termo vem de um elemento e da submatriz que sobra ao retirar sua linha e sua coluna. 
+A **expansão por cofatores** reduz um determinante a determinantes de ordem menor. Cada termo vem de um elemento e da submatriz que sobra ao retirar sua linha e sua coluna. 
 
 > Existem outros métodos. Para matrizes grandes, a expansão pode exigir muitas contas, e técnicas mais eficientes são estudadas em Métodos Numéricos.
 
@@ -314,7 +384,9 @@ $$
 C_{ij}=(-1)^{i+j}\det(M_{ij})
 $$
 
-O determinante é a soma dos produtos dos elementos da linha por seus cofatores, $\det(A)=\sum_{j=1}^{n}a_{ij}C_{ij}$. Também podemos expandir por qualquer coluna. Escolher uma linha ou coluna com vários zeros reduz a conta, pois cada entrada nula elimina um termo.
+O determinante é a soma dos produtos dos elementos da linha por seus cofatores, $\det(A)=\sum_{j=1}^{n}a_{ij}C_{ij}$. 
+
+> Também pode-se expandir por qualquer coluna. Escolher uma linha ou coluna com vários zeros reduz a conta, pois cada entrada nula elimina um termo.
 
 Por exemplo, na matriz abaixo, a primeira linha tem apenas um elemento diferente de zero:
 
@@ -336,7 +408,7 @@ C_{12} &= -(-7)=7,\\
 \end{aligned}
 $$
 
-Transpor a matriz preserva o determinante: $\det(A^t)=\det(A)$. Assim, expandir por uma coluna de $A$ equivale a expandir pela linha correspondente de $A^t$.
+> Transpor a matriz preserva o determinante: $\det(A^t)=\det(A)$. Assim, expandir por uma coluna de $A$ equivale a expandir pela linha correspondente de $A^t$.
 
 ---
 
@@ -344,18 +416,20 @@ Transpor a matriz preserva o determinante: $\det(A^t)=\det(A)$. Assim, expandir 
 
 ## Deslocamento e Coordenadas:
 
-O **vetor** $\overrightarrow{AB}$ descreve o deslocamento do ponto $A$ ao ponto $B$. O comprimento da seta indica o **módulo**, a reta que a contém indica a **direção** e a ponta da seta indica o **sentido**. Duas setas representam o mesmo vetor quando têm o mesmo módulo, a mesma direção e o mesmo sentido, mesmo que partam de pontos diferentes.
+O **vetor** $\overrightarrow{AB}$ descreve o deslocamento do ponto $A$ ao ponto $B$. O comprimento da seta indica o **módulo**, a reta que a contém indica a **direção** e a ponta da seta indica o **sentido**. 
+
+> Duas setas representam o mesmo vetor quando têm o mesmo módulo, a mesma direção e o mesmo sentido, **mesmo que partam de pontos diferentes**.
 
 ![Deslocamento de A até B, com indicação de módulo, direção e sentido](images/screenshot001.png)<br>
 *Fonte: Elaborado pelo autor (2025).*
 
-Para obter as coordenadas de $\overrightarrow{AB}$, subtraímos as coordenadas do ponto inicial das do ponto final. Por exemplo, se $A=(1,2)$ e $B=(4,6)$, o deslocamento é de três unidades para a direita e quatro para cima:
+Para obter as coordenadas de $\overrightarrow{AB}$, subtraímos as coordenadas do ponto inicial das do ponto final. Por exemplo, se $A=(1,2)$ e $B=(4,6)$, o deslocamento é:
 
 $$
 \overrightarrow{AB}=(4-1,6-2)=(3,4)
 $$
 
-Inverter o percurso troca o sinal de cada componente. Quando o ponto final coincide com o inicial, o deslocamento é o **vetor nulo** $\vec 0$.
+Inverter o percurso troca o sinal de cada componente. Quando o ponto final coincide com o inicial, o deslocamento é o **vetor nulo** ($\vec 0$).
 
 ### Operações com Vetores:
 
@@ -369,17 +443,23 @@ $$
 \end{aligned}
 $$
 
-No último caso, o módulo dobra e o sentido se inverte. As mesmas operações valem em $\mathbb R^n$, componente a componente.
+> As mesmas operações valem em $\mathbb R^n$, componente a componente.
 
 ### Ponto Médio de um Segmento:
 
-O **ponto médio** $M$ fica a meio caminho de $A$ até $B$. Para encontrá-lo, partimos de $A$ e percorremos metade de $\overrightarrow{AB}$. Isso equivale a tirar a média de cada par de coordenadas:
+O **ponto médio** $M$ fica a meio caminho de $A$ até $B$. Para encontrá-lo, pode-se a tirar a média de cada par de coordenadas:
 
 $$
-M=\left(\frac{x_A+x_B}{2},\frac{y_A+y_B}{2},\frac{z_A+z_B}{2}\right)
+M=\left(\frac{x_A+x_B}{2},\frac{y_A+y_B}{2},\frac{z_A+z_B}{2},\dots,\frac{w_A+w_B}{2}\right)
 $$
 
 No exemplo do plano, usamos apenas as duas primeiras coordenadas:
+
+$$
+M=\left(\frac{1+4}{2},\frac{2+6}{2}\right)=\left(\frac{5}{2},4\right)
+$$
+
+Percorrer metade do deslocamento a partir do ponto inicial tem o mesmo resultado:
 
 $$
 M=(1,2)+\dfrac12(3,4)=\left(\dfrac52,4\right)
@@ -401,7 +481,7 @@ No espaço, aplicamos Pitágoras uma segunda vez. Os catetos agora são o compri
 ![Relação entre o módulo de um vetor no espaço e sua projeção no plano](images/screenshot003.png)<br>
 *Fonte: **Adaptado** de SANTOS, Reginaldo J. Um Curso de Geometria Analítica e Álgebra Linear, 2009, p. 168.*
 
-A fórmula se estende a qualquer número de componentes. A distância entre dois pontos é o módulo do deslocamento entre eles:
+A distância entre dois pontos em um espaço $\mathbb R^n$ é o módulo do deslocamento entre eles:
 
 $$
 \|\vec v\|=\sqrt{v_1^2+\cdots+v_n^2}
@@ -460,7 +540,9 @@ Por exemplo, para $\vec v=(3,4)$ e $\vec w=(1,0)$, a projeção é $(3,0)$. Subt
 
 ## Produto Vetorial:
 
-Em $\mathbb R^3$, o **produto vetorial** $\vec v\times\vec w$ de dois vetores não paralelos é um vetor perpendicular a ambos. Seu sentido segue a **regra da mão direita**: ao curvar os dedos de $\vec v$ para $\vec w$ pelo menor ângulo, o polegar aponta no sentido do produto. Inverter a ordem dos fatores inverte esse sentido.
+Em $\mathbb R^3$, o **produto vetorial** $\vec v\times\vec w$ de dois vetores não paralelos é um vetor perpendicular a ambos. Seu sentido segue a **regra da mão direita**: ao curvar os dedos de $\vec v$ para $\vec w$ pelo menor ângulo, o polegar aponta no sentido do produto. 
+
+> Inverter a ordem dos fatores inverte esse sentido.
 
 ![Paralelogramo gerado por dois vetores e produto vetorial apontando para fora da página](images/screenshot006.png)<br>
 *Fonte: Elaborado pelo autor (2025).*
@@ -475,12 +557,14 @@ Vetores paralelos geram área zero e têm produto vetorial nulo. Para calcular o
 
 $$
 \vec v\times\vec w=
-\begin{bmatrix}
+\det\begin{bmatrix}
 \hat i&\hat j&\hat k\\
 v_1&v_2&v_3\\
 w_1&w_2&w_3
 \end{bmatrix}
 $$
+
+> A dedução para essa relação está no Apêndice A.
 
 Por exemplo, para $\vec v=(1,1,0)$ e $\vec w=(0,1,1)$:
 
@@ -499,12 +583,14 @@ O **produto misto** combina o produto vetorial de dois vetores com o produto esc
 
 $$
 (\vec v\times\vec w)\cdot\vec u=
-\begin{bmatrix}
+\det \begin{bmatrix}
 v_1&v_2&v_3\\
 w_1&w_2&w_3\\
 u_1&u_2&u_3
 \end{bmatrix}
 $$
+
+> A dedução para essa relação está no Apêndice A.
 
 Seu **valor absoluto** é o volume do paralelepípedo gerado pelos três vetores. O módulo de $\vec v\times\vec w$ fornece a área da base, e a componente de $\vec u$ perpendicular à base determina a altura.
 
@@ -555,7 +641,7 @@ $$
 \frac{x-x_0}{a}=\frac{y-y_0}{b}=\frac{z-z_0}{c}
 $$
 
-Se uma componente do vetor diretor for zero, conservamos a equação da coordenada constante. No exemplo, as condições $x-1=y$ e $z=1$ descrevem juntas a reta.
+> Se uma componente do vetor diretor for zero, conservamos a equação da coordenada constante. No exemplo, as condições $x-1=y$ e $z=1$ descrevem juntas a reta.
 
 ## Equações do Plano:
 
@@ -643,7 +729,7 @@ Escolhemos um ponto $P_i$ e um vetor diretor $\vec v_i$ de cada reta. O produto 
 | $\vec n\ne\vec 0$ | $\overrightarrow{P_1P_2}\cdot\vec n=0$ | Concorrentes |
 | $\vec n\ne\vec 0$ | $\overrightarrow{P_1P_2}\cdot\vec n\ne0$ | Reversas |
 
-**Retas reversas** têm direções não paralelas e não estão em um mesmo plano. Para encontrar o ponto comum de duas **retas concorrentes**, igualamos as coordenadas usando um parâmetro para cada reta. O mesmo ponto pode ser alcançado com valores diferentes dos dois parâmetros.
+> **Retas reversas** têm direções não paralelas e não estão em um mesmo plano. Para encontrar o ponto comum de duas **retas concorrentes**, igualamos as coordenadas usando um parâmetro para cada reta. O mesmo ponto pode ser alcançado com valores diferentes dos dois parâmetros.
 
 ## Ângulos entre Retas ou entre Planos:
 
@@ -1105,40 +1191,64 @@ $$
 =\|\vec v\|\,\|\vec w\|\cos\theta
 $$
 
-### Produto Vetorial e Produto Misto:
+### Produto Vetorial:
 
-Na base canônica, $\hat i\times\hat j=\hat k$, $\hat j\times\hat k=\hat i$ e $\hat k\times\hat i=\hat j$. Inverter a ordem troca o sinal, e o produto de um vetor por ele mesmo é nulo.
+Na base canônica, $\hat i\times\hat j=\hat k$, $\hat j\times\hat k=\hat i$ e $\hat k\times\hat i=\hat j$ (vetor resultante perpendicular, e de comprimento igual à área do paralelogramo), e $\hat i\times\hat i=\hat j\times\hat j=\hat k\times\hat k=0$. 
 
-Ao distribuir o produto de $\vec v=v_1\hat i+v_2\hat j+v_3\hat k$ por $\vec w=w_1\hat i+w_2\hat j+w_3\hat k$, surgem nove termos. Três se anulam. Os outros seis formam pares. Por exemplo, a componente em $\hat i$ recebe $v_2w_3$ de $\hat j\times\hat k$ e $-v_3w_2$ de $\hat k\times\hat j$. Agrupando os três pares:
+> Inverter a ordem troca o sinal, e o produto de um vetor por ele mesmo é nulo.
+
+Ao distribuir o produto de $\vec v=v_1\hat i+v_2\hat j+v_3\hat k$ por $\vec w=w_1\hat i+w_2\hat j+w_3\hat k$:
 
 $$
 \begin{aligned}
-\vec v\times\vec w
-={}&(v_2w_3-v_3w_2)\hat i\\
- &+(v_3w_1-v_1w_3)\hat j\\
- &+(v_1w_2-v_2w_1)\hat k
+\vec v\times\vec w &=(v_1\hat i+v_2\hat j+v_3\hat k) \times (w_1\hat i+w_2\hat j+w_3\hat k)\\
+&=v_1w_1(\hat i \times \hat i)+v_1w_2(\hat i \times \hat j)+v_1w_3(\hat i \times \hat k)+\\
+&+v_2w_1(\hat j \times \hat i)+v_2w_2(\hat j \times \hat j)+v_2w_3(\hat j \times \hat k)\\
+&+v_3w_1(\hat k \times \hat i)+v_3w_2(\hat k \times \hat j)+v_3w_3(\hat k \times \hat k)\\
 \end{aligned}
 $$
 
-No **produto misto**, multiplicamos essas componentes por $u_1,u_2,u_3$ e somamos. O resultado coincide com a expansão pela última linha do determinante
+Nisso, tem-se que:
 
 $$
-(\vec v\times\vec w)\cdot\vec u=
-\begin{bmatrix}
+\begin{aligned}
+&v_1w_1(\vec 0)+v_1w_2(\hat k)+v_1w_3(-\hat j)\\
+&+v_2w_1(-\hat k)+v_2w_2(\vec 0)+v_2w_3(\hat i)\\
+&+v_3w_1(\hat j)+v_3w_2(-\hat i)+v_3w_3(\vec 0)\\
+&=(v_2w_3-v_3w_2)\hat i+(v_3w_1-v_1w_3)\hat j+(v_1w_2-v_2w_1)\hat k
+\end{aligned}
+$$
+
+Esse resultado é exatamente igual ao determinante da matriz apresentada:
+
+$$
+\begin{aligned}
+\vec v\times\vec w &=
+\det\begin{bmatrix}
+\hat i&\hat j&\hat k\\
+v_1&v_2&v_3\\
+w_1&w_2&w_3
+\end{bmatrix}\\
+&=(v_2w_3-v_3w_2)\hat i+(v_3w_1-v_1w_3)\hat j+(v_1w_2-v_2w_1)\hat k
+\end{aligned}
+$$
+
+### Produto Misto:
+
+No **produto misto**, multiplicamos essas componentes por $\vec u = u_1,u_2,u_3$ e somamos. De maneira análoga, o resultado coincide com a expansão pela última linha do determinante
+
+$$
+(\vec v\times\vec w)\cdot\vec u \\
+\begin{aligned}
+&= ((v_2w_3-v_3w_2)\hat i+(v_3w_1-v_1w_3)\hat j+(v_1w_2-v_2w_1)\hat k) \cdot (u_1\hat i+u_2\hat j+u_3\hat k)\\
+&= v_1w_2u_3+v_2w_3u_1+v_3w_1u_2-(v_3w_2u_1+v_1w_3u_2+v_2w_1u_3)\\
+&= \det\begin{bmatrix}
 v_1&v_2&v_3\\
 w_1&w_2&w_3\\
 u_1&u_2&u_3
 \end{bmatrix}
+\end{aligned}
 $$
-
-Para interpretar seu módulo, tome $\vec n=\vec v\times\vec w$. Quando $\vec n\ne\vec 0$, a base do paralelepípedo tem área $\|\vec n\|$ e sua altura é o comprimento da projeção de $\vec u$ na direção normal. Assim,
-
-$$
-V=\|\vec n\|\frac{|\vec u\cdot\vec n|}{\|\vec n\|}
-=|\vec u\cdot\vec n|
-$$
-
-Se $\vec n=\vec 0$, a base já tem área zero. Tanto o volume quanto o produto misto se anulam.
 
 ## 4. Retas e Planos:
 
