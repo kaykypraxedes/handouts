@@ -48,17 +48,25 @@ Uma **matriz quadrada de ordem $n$** tem $n$ linhas e $n$ colunas. Sua **diagona
 Para somar ou subtrair duas matrizes de mesmo tamanho, somamos ou subtraímos os elementos que ocupam a mesma posição. Para multiplicar uma matriz por um **escalar** (um número real, nesta apostila), multiplicamos cada elemento por esse número. Por exemplo, sejam
 
 $$
-A=\begin{bmatrix}1&2\\3&4\end{bmatrix},
-\qquad
-B=\begin{bmatrix}2&0\\1&3\end{bmatrix}
+A=\begin{bmatrix}
+1&2\\
+3&4
+\end{bmatrix}, \qquad B=\begin{bmatrix}
+2&0\\
+1&3
+\end{bmatrix}
 $$
 
-Então,
+Então:
 
 $$
-A+B=\begin{bmatrix}3&2\\4&7\end{bmatrix},
-\qquad
-2A=\begin{bmatrix}2&4\\6&8\end{bmatrix}
+A+B=\begin{bmatrix}
+3&2\\
+4&7
+\end{bmatrix}, \qquad 2A=\begin{bmatrix}
+2&4\\
+6&8
+\end{bmatrix}
 $$
 
 > A **matriz nula** tem todos os elementos iguais a zero. Se $A$ tem tamanho $m\times n$, então $A-A=\mathbf{0}_{m\times n}$.
@@ -76,7 +84,10 @@ $$
 Com as matrizes do exemplo anterior, o elemento da segunda linha e primeira coluna é $c_{21}=3\cdot2+4\cdot1=10$. Repetindo a conta para as outras posições, obtemos
 
 $$
-AB=\begin{bmatrix}4&6\\10&12\end{bmatrix}
+AB=\begin{bmatrix}
+4&6\\
+10&12
+\end{bmatrix}
 $$
 
 A ordem dos fatores importa. Por exemplo, a primeira entrada de $BA$ é $2\cdot1+0\cdot3=2$, enquanto a primeira entrada de $AB$ é $4$.
@@ -88,9 +99,15 @@ A **matriz identidade** $I_n$ tem ordem $n$, diagonal principal formada por uns 
 A **transposta** $A^t$ transforma cada linha de $A$ em uma coluna, mantendo a ordem dos elementos. Se $A$ tem tamanho $m\times n$, sua transposta tem tamanho $n\times m$.
 
 $$
-A=\begin{bmatrix}1&2&3\\4&5&6\end{bmatrix},
+A=\begin{bmatrix}
+1&2&3\\
+4&5&6
+\end{bmatrix},
 \qquad
-A^t=\begin{bmatrix}1&4\\2&5\\3&6\end{bmatrix}
+A^t=\begin{bmatrix}1&4\\
+2&5\\
+3&6
+\end{bmatrix}
 $$
 
 | Operação | Propriedade |
@@ -121,7 +138,17 @@ $$
 Na forma $AX=B$, cada linha de $A$ contém os coeficientes de uma equação, na ordem das incógnitas. A coluna $X$ reúne as incógnitas e a coluna $B$ reúne os termos independentes. Por exemplo, a primeira linha do produto $AX$ é $2x+y-2z$.
 
 $$
-AX=B \quad \Rightarrow \quad \begin{bmatrix}2&1&-2\\2&2&2\\5&4&3\end{bmatrix} \cdot \begin{bmatrix}x\\y\\z\end{bmatrix} = \begin{bmatrix}10\\1\\4\end{bmatrix}
+AX=B \quad \Rightarrow \quad \begin{bmatrix}2&1&-2\\
+2&2&2\\
+5&4&3
+\end{bmatrix} \cdot \begin{bmatrix}x\\
+y\\
+z
+\end{bmatrix} = \begin{bmatrix}
+10\\
+1\\
+4
+\end{bmatrix}
 $$
 
 Para resolver o sistema, pode-se usar a notação da **matriz aumentada** $[A\mid B]$. A barra separa os coeficientes dos termos independentes. Se uma incógnita estiver ausente em uma equação, seu coeficiente naquela linha é zero.
@@ -222,7 +249,14 @@ Uma matriz quadrada $A$ de ordem $n$ é **inversível** quando existe uma matriz
 
 Para encontrar a inversa, uma maneira é montando a matriz aumentada $[A\mid I_n]$ e depois aplicar operações de linha aos dois blocos. Quando o bloco esquerdo se transforma em $I_n$, o direito passa a ser $A^{-1}$. Se o bloco esquerdo tiver menos de $n$ pivôs, $A$ é singular.
 
-Por exemplo, para $A=\begin{bmatrix}1&2\\3&4\end{bmatrix}$, começamos com
+Por exemplo, para: 
+
+$$
+A=\begin{bmatrix} 
+1&2 \\ 3&4 \end{bmatrix}
+$$
+
+Começamos com
 
 $$
 \left[\begin{array}{cc|cc}
@@ -243,7 +277,7 @@ $$
 A inversa pode ser lida nas duas últimas colunas:
 
 $$
-A^{-1}=\begin{bmatrix}-2&1\\3/2&-1/2\end{bmatrix}
+A^{-1}=\begin{bmatrix}-2&1 \\ 3/2&-1/2\end{bmatrix}
 $$
 
 Se $A$ é inversível, multiplicar os dois lados de $AX=B$ por $A^{-1}$ dá $X=A^{-1}B$. Assim, para cada coluna $B$, o sistema tem exatamente uma solução.
@@ -261,7 +295,9 @@ Se $A$ é inversível, multiplicar os dois lados de $AX=B$ por $A^{-1}$ dá $X=A
 O **determinante** associa um número a cada matriz quadrada. Seu valor permite testar a invertibilidade: $A$ é inversível exatamente quando $\det(A)\ne0$. Para uma matriz de ordem $1$, o determinante é seu único elemento. Para ordem $2$, usamos
 
 $$
-\det\begin{bmatrix}a&b\\c&d\end{bmatrix}=ad-bc
+\det\begin{bmatrix}a&b\\
+c&d
+\end{bmatrix}=ad-bc
 $$
 
 Para a matriz da seção anterior, $\det(A)=1\cdot4-2\cdot3=-2$. O resultado é diferente de zero, como esperávamos de uma matriz cuja inversa acabamos de calcular.
@@ -413,7 +449,7 @@ O sinal permite distinguir três casos. O produto é positivo para um ângulo me
 A **projeção ortogonal** de $\vec v$ sobre um vetor não nulo $\vec w$ é a parte de $\vec v$ na direção de $\vec w$. É a “sombra” de $\vec v$ sobre a reta de direção $\vec w$ quando a projetamos perpendicularmente a essa reta:
 
 $$
-\operatorname{proj}_{\vec w}\vec v
+\text{proj}_{\vec w}\vec v
 =\frac{\vec v\cdot\vec w}{\|\vec w\|^2}\,\vec w
 $$
 
@@ -439,11 +475,11 @@ Vetores paralelos geram área zero e têm produto vetorial nulo. Para calcular o
 
 $$
 \vec v\times\vec w=
-\begin{vmatrix}
+\begin{bmatrix}
 \hat i&\hat j&\hat k\\
 v_1&v_2&v_3\\
 w_1&w_2&w_3
-\end{vmatrix}
+\end{bmatrix}
 $$
 
 Por exemplo, para $\vec v=(1,1,0)$ e $\vec w=(0,1,1)$:
@@ -463,11 +499,11 @@ O **produto misto** combina o produto vetorial de dois vetores com o produto esc
 
 $$
 (\vec v\times\vec w)\cdot\vec u=
-\begin{vmatrix}
+\begin{bmatrix}
 v_1&v_2&v_3\\
 w_1&w_2&w_3\\
 u_1&u_2&u_3
-\end{vmatrix}
+\end{bmatrix}
 $$
 
 Seu **valor absoluto** é o volume do paralelepípedo gerado pelos três vetores. O módulo de $\vec v\times\vec w$ fornece a área da base, e a componente de $\vec u$ perpendicular à base determina a altura.
@@ -759,7 +795,7 @@ O **processo de Gram-Schmidt** transforma uma base em uma base ortogonal do mesm
 No plano $W$, conservamos $\vec v=(1,1,0)$. Para retirar de $\vec w=(0,1,1)$ a componente paralela a $\vec v$, calculamos
 
 $$
-\operatorname{proj}_{\vec v}\vec w
+\text{proj}_{\vec v}\vec w
 =\frac{\vec w\cdot\vec v}{\vec v\cdot\vec v}\,\vec v
 =\tfrac12(1,1,0)
 $$
@@ -792,15 +828,25 @@ Um autovalor negativo inverte o sentido do vetor. O autovalor zero também é po
 Considere a matriz
 
 $$
-A=\begin{bmatrix}-3&4\\-1&2\end{bmatrix}
+A=\begin{bmatrix}
+-3&4\\
+-1&2
+\end{bmatrix}
 $$
 
 O vetor $(1,1)$ é um autovetor de autovalor $1$, pois a multiplicação o preserva:
 
 $$
-A\begin{bmatrix}1\\1\end{bmatrix}
-=\begin{bmatrix}-3+4\\-1+2\end{bmatrix}
-=\begin{bmatrix}1\\1\end{bmatrix}
+A\begin{bmatrix}
+1\\
+1
+\end{bmatrix} =\begin{bmatrix}
+-3+4\\
+-1+2
+\end{bmatrix} =\begin{bmatrix}
+1\\
+1
+\end{bmatrix}
 $$
 
 ## Polinômio Característico:
@@ -835,25 +881,44 @@ O **autoespaço** $E_\lambda$ é o conjunto de todas as soluções de $(A-\lambd
 Para $\lambda=1$, procuramos as soluções de
 
 $$
-\begin{bmatrix}-4&4\\-1&1\end{bmatrix}
-\begin{bmatrix}x\\y\end{bmatrix}
-=\begin{bmatrix}0\\0\end{bmatrix}
+\begin{bmatrix}
+-4&4\\
+-1&1
+\end{bmatrix} \begin{bmatrix}
+x\\
+y
+\end{bmatrix} =\begin{bmatrix}
+0\\
+0\end{bmatrix}
 $$
 
 As duas linhas dão $x=y$. Portanto, $E_1$ é a reta gerada por $(1,1)$. Para $\lambda=-2$, o sistema usa $A+2I$:
 
 $$
-\begin{bmatrix}-1&4\\-1&4\end{bmatrix}
-\begin{bmatrix}x\\y\end{bmatrix}
-=\begin{bmatrix}0\\0\end{bmatrix}
+\begin{bmatrix}
+-1&4\\
+-1&4
+\end{bmatrix} \begin{bmatrix}x\\
+y
+\end{bmatrix} =\begin{bmatrix}
+0\\
+0
+\end{bmatrix}
 $$
 
 Agora a relação é $x=4y$, e $E_{-2}$ é a reta gerada por $(4,1)$. Escolhendo esse gerador, podemos verificar o efeito do autovalor negativo:
 
 $$
-A\begin{bmatrix}4\\1\end{bmatrix}
-=\begin{bmatrix}-8\\-2\end{bmatrix}
-=-2\begin{bmatrix}4\\1\end{bmatrix}
+A\begin{bmatrix}
+4\\
+1
+\end{bmatrix} =\begin{bmatrix}
+-8\\
+-2
+\end{bmatrix} =-2\begin{bmatrix}
+4\\
+1
+\end{bmatrix}
 $$
 
 ## Diagonalização:
@@ -863,15 +928,24 @@ Uma **matriz diagonal** tem todas as entradas fora da diagonal principal iguais 
 Para diagonalizar uma matriz de ordem $n$, precisamos de $n$ autovetores linearmente independentes. Colocamos esses vetores nas colunas de uma matriz $P$ e seus autovalores, **na mesma ordem**, na diagonal de $D$. No exemplo, os vetores $(1,1)$ e $(4,1)$ são independentes e formam uma base de $\mathbb R^2$. Escolhendo essa ordem:
 
 $$
-P=\begin{bmatrix}1&4\\1&1\end{bmatrix}
+P=\begin{bmatrix}
+1&4\\
+1&1
+\end{bmatrix}
 \qquad
-D=\begin{bmatrix}1&0\\0&-2\end{bmatrix}
+D=\begin{bmatrix}
+1&0\\
+0&-2
+\end{bmatrix}
 $$
 
 A primeira coluna de $AP$ é o resultado de aplicar $A$ a $(1,1)$. A segunda é o resultado de aplicar $A$ a $(4,1)$. No produto $PD$, cada coluna de $P$ é multiplicada pelo autovalor que lhe corresponde. Assim, os dois produtos dão a mesma matriz:
 
 $$
-AP=PD=\begin{bmatrix}1&-8\\1&-2\end{bmatrix}
+AP=PD=\begin{bmatrix}
+1&-8\\
+1&-2
+\end{bmatrix}
 $$
 
 Como $P$ é inversível, multiplicar essa igualdade à esquerda por $P^{-1}$ dá $P^{-1}AP=D$. Nessa base, um vetor com coordenadas $(a,b)$ passa a ter coordenadas $(a,-2b)$ depois da aplicação de $A$.
@@ -885,9 +959,13 @@ Uma matriz real de ordem $n$ é diagonalizável sobre $\mathbb R$ exatamente qua
 Para ver o que acontece com uma raiz repetida, compare as duas matrizes:
 
 $$
-B=\begin{bmatrix}2&0\\0&2\end{bmatrix}
-\qquad
-C=\begin{bmatrix}2&1\\0&2\end{bmatrix}
+B=\begin{bmatrix}
+2&0\\
+0&2
+\end{bmatrix} \qquad C=\begin{bmatrix}
+2&1\\
+0&2
+\end{bmatrix}
 $$
 
 Ambas têm polinômio característico $(2-\lambda)^2$. A diferença aparece ao procurar os autovetores:
@@ -974,7 +1052,10 @@ Logo, $(A^{-1})^t$ é a inversa de $A^t$.
 Na expansão pela primeira linha, os sinais começam em $+$ e alternam a cada coluna. Em ordem $2$, retirar uma linha e uma coluna deixa um único elemento. Por isso, a expansão já resulta em
 
 $$
-\begin{vmatrix}a&b\\c&d\end{vmatrix}
+\det\begin{bmatrix}
+a&b\\
+c&d
+\end{bmatrix}
 =a\,d-b\,c
 $$
 
@@ -1043,11 +1124,11 @@ No **produto misto**, multiplicamos essas componentes por $u_1,u_2,u_3$ e somamo
 
 $$
 (\vec v\times\vec w)\cdot\vec u=
-\begin{vmatrix}
+\begin{bmatrix}
 v_1&v_2&v_3\\
 w_1&w_2&w_3\\
 u_1&u_2&u_3
-\end{vmatrix}
+\end{bmatrix}
 $$
 
 Para interpretar seu módulo, tome $\vec n=\vec v\times\vec w$. Quando $\vec n\ne\vec 0$, a base do paralelepípedo tem área $\|\vec n\|$ e sua altura é o comprimento da projeção de $\vec u$ na direção normal. Assim,
@@ -1063,14 +1144,14 @@ Se $\vec n=\vec 0$, a base já tem área zero. Tanto o volume quanto o produto m
 
 ### Distância de um Ponto a uma Reta por Projeção:
 
-Considere uma reta que passa por $P_0$ com vetor diretor $\vec v\ne\vec 0$. Para medir a distância de $Q$ à reta, decompomos $\vec w=\overrightarrow{P_0Q}$ em uma parte paralela e outra perpendicular a $\vec v$. A parte perpendicular é $\vec w-\operatorname{proj}_{\vec v}\vec w$, e seu comprimento é a distância procurada.
+Considere uma reta que passa por $P_0$ com vetor diretor $\vec v\ne\vec 0$. Para medir a distância de $Q$ à reta, decompomos $\vec w=\overrightarrow{P_0Q}$ em uma parte paralela e outra perpendicular a $\vec v$. A parte perpendicular é $\vec w-\text{proj}_{\vec v}\vec w$, e seu comprimento é a distância procurada.
 
 Para $Q\ne P_0$, seja $\theta$ o ângulo entre $\vec w$ e $\vec v$. Pelo teorema de Pitágoras,
 
 $$
 \begin{aligned}
 d(Q,r)^2
-&=\|\vec w\|^2-\|\operatorname{proj}_{\vec v}\vec w\|^2\\
+&=\|\vec w\|^2-\|\text{proj}_{\vec v}\vec w\|^2\\
 &=\|\vec w\|^2(1-\cos^2\theta)\\
 &=\|\vec w\|^2\sin^2\theta
 \end{aligned}
@@ -1095,7 +1176,15 @@ PD&=\begin{bmatrix}\lambda_1\vec p_1&\lambda_2\vec p_2\end{bmatrix}
 \end{aligned}
 $$
 
-Para ver a primeira igualdade por entradas, escreva $\vec p_1=(x_1,y_1)$ como vetor coluna e $A=\begin{bmatrix}a&b\\c&d\end{bmatrix}$. A igualdade das primeiras colunas equivale ao sistema
+Para ver a primeira igualdade por entradas, escreva $\vec p_1=(x_1,y_1)$ como vetor coluna e:
+
+$$
+A=\begin{bmatrix}a&b\\
+c&d
+\end{bmatrix}
+$$
+
+A igualdade das primeiras colunas equivale ao sistema:
 
 $$
 \begin{cases}
