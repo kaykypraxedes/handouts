@@ -15,6 +15,8 @@
 
 **Autor: Kayky Moreira Praxedes**
 
+---
+
 # Sumário
 
 - [0. Conceitos Básicos](#0-conceitos-básicos)
@@ -29,6 +31,8 @@
 - [9. Ferramentas Administrativas](#9-ferramentas-administrativas)
 - [Apêndice A. Tabelas dos Exemplos](#apêndice-a-tabelas-dos-exemplos)
 - [Fontes](#fontes)
+
+---
 
 # 0. Conceitos Básicos
 

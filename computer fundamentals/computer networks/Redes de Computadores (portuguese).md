@@ -17,6 +17,8 @@ ______            _                   _
 
 **Autor: Kayky Moreira Praxedes**
 
+---
+
 # Sumário
 
 - [0. Conceitos Básicos](#0-conceitos-básicos)
@@ -30,6 +32,8 @@ ______            _                   _
 - [Apêndice B. Modelo OSI](#apêndice-b-modelo-osi)
 - [Apêndice C. Comandos Importantes](#apêndice-c-comandos-importantes)
 - [Fontes](#fontes)
+
+---
 
 # 0. Conceitos Básicos
 

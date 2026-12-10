@@ -9,6 +9,8 @@
 
 **Author: Kayky Moreira Praxedes**
 
+---
+
 # Contents
 
 - [0. Introduction](#0-introduction)
@@ -18,6 +20,8 @@
 - [4. Operation](#4-operation)
 - [Appendix A. Development and Simulation](#appendix-a-development-and-simulation)
 - [Sources](#sources)
+
+---
 
 # 0. Introduction
 

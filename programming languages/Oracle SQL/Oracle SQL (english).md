@@ -15,6 +15,8 @@
 
 **Author: Kayky Moreira Praxedes**
 
+---
+
 # Contents
 
 - [0. Basic Concepts](#0-basic-concepts)
@@ -29,6 +31,8 @@
 - [9. Administrative Tools](#9-administrative-tools)
 - [Appendix A. Example Tables](#appendix-a-example-tables)
 - [Sources](#sources)
+
+---
 
 # 0. Basic Concepts
 

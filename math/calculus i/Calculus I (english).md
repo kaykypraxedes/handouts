@@ -9,6 +9,8 @@
 
 **Author: Kayky Moreira Praxedes**
 
+---
+
 # Contents
 
 - [1. Limits and Continuity](#1-limits-and-continuity)
@@ -16,6 +18,8 @@
 - [3. Integrals](#3-integrals)
 - [Appendix A. Supplementary Derivations](#appendix-a-supplementary-derivations)
 - [Sources](#sources)
+
+---
 
 # 1. Limits and Continuity
 

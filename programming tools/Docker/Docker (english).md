@@ -9,6 +9,8 @@ ______               _
 
 **Author: Kayky Moreira Praxedes**
 
+---
+
 # Contents
 
 - [0. Basic Concepts](#0-basic-concepts)
@@ -21,6 +23,8 @@ ______               _
 - [7. Docker Compose](#7-docker-compose)
 - [8. Maintenance and Security](#8-maintenance-and-security)
 - [Sources](#sources)
+
+---
 
 # 0. Basic Concepts
 

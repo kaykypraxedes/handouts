@@ -9,6 +9,8 @@
 
 **Autor: Kayky Moreira Praxedes**
 
+---
+
 # Sumário
 
 - [1. Limites e Continuidade](#1-limites-e-continuidade)
@@ -16,6 +18,8 @@
 - [3. Integrais](#3-integrais)
 - [Apêndice A. Deduções Complementares](#apêndice-a-deduções-complementares)
 - [Fontes](#fontes)
+
+---
 
 # 1. Limites e Continuidade
 

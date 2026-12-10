@@ -17,6 +17,8 @@
 
 **Autor: Kayky Moreira Praxedes**
 
+---
+
 # Sumário
 
 - [0. Conceitos Básicos](#0-conceitos-básicos)
@@ -32,6 +34,8 @@
 - [10. `sed`](#10-sed)
 - [11. AWK](#11-awk)
 - [Fontes](#fontes)
+
+---
 
 # 0. Conceitos Básicos
 

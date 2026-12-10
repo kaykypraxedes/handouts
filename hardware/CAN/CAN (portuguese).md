@@ -9,6 +9,8 @@
 
 **Autor: Kayky Moreira Praxedes**
 
+---
+
 # Sumário
 
 - [0. Introdução](#0-introdução)
@@ -18,6 +20,8 @@
 - [4. Funcionamento](#4-funcionamento)
 - [Apêndice A. Desenvolvimento e Simulação](#apêndice-a-desenvolvimento-e-simulação)
 - [Fontes](#fontes)
+
+---
 
 # 0. Introdução
 

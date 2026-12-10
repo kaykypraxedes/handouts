@@ -17,6 +17,8 @@
 
 **Author: Kayky Moreira Praxedes**
 
+---
+
 # Contents
 
 - [0. Basic Concepts](#0-basic-concepts)
@@ -30,6 +32,8 @@
 - [Appendix B. OSI Model](#appendix-b-osi-model)
 - [Appendix C. Important Commands](#appendix-c-important-commands)
 - [Sources](#sources)
+
+---
 
 # 0. Basic Concepts
 

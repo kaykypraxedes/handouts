@@ -10,11 +10,15 @@
 
 **Autor: Kayky Moreira Praxedes**
 
+---
+
 # Sumário
 
 - [0. Características Básicas da Linguagem](#0-características-básicas-da-linguagem)
 - [1. Fundamentos da Linguagem](#1-fundamentos-da-linguagem)
 - [Fontes](#fontes)
+
+---
 
 # 0. Características Básicas da Linguagem
 

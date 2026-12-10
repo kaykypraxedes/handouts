@@ -7,7 +7,10 @@
 \     ‾‾‾‾‾|
  `.______.´
 ```
+
 **Author: Kayky Moreira Praxedes**
+
+---
 
 # Contents
 
@@ -21,6 +24,8 @@
 - [7. Variable Arguments - `<stdarg.h>`](#7-variable-arguments---stdargh)
 - [8. Boolean Values - `<stdbool.h>`](#8-boolean-values---stdboolh)
 - [Sources](#sources)
+
+---
 
 # 0. Introduction
 

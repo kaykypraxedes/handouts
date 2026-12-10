@@ -19,6 +19,8 @@
 
 **Author: Kayky Moreira Praxedes**
 
+---
+
 # Contents
 
 - [0. Basic Concepts](#0-basic-concepts)
@@ -30,6 +32,8 @@
 - [6. Files](#6-files)
 - [7. Security](#7-security)
 - [Sources](#sources)
+
+---
 
 # 0. Basic Concepts
 

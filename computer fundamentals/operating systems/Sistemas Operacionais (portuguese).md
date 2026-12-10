@@ -17,6 +17,8 @@
 
 **Autor: Kayky Moreira Praxedes**
 
+---
+
 # Sumário
 
 - [0. Conceitos Básicos](#0-conceitos-básicos)
@@ -28,6 +30,8 @@
 - [6. Arquivos](#6-arquivos)
 - [7. Segurança](#7-segurança)
 - [Fontes](#fontes)
+
+---
 
 # 0. Conceitos Básicos
 

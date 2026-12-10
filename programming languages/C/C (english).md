@@ -10,6 +10,8 @@
 
 **Author: Kayky Moreira Praxedes**
 
+---
+
 # Contents
 
 - [0. Basic Characteristics of the Language](#0-basic-characteristics-of-the-language)
@@ -19,6 +21,8 @@
 - [4. Preprocessing, Compilation, and Linking](#4-preprocessing-compilation-and-linking)
 - [Appendix A. Data Structures](#appendix-a-data-structures)
 - [Sources](#sources)
+
+---
 
 # 0. Basic Characteristics of the Language
 
