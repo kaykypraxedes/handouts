@@ -611,7 +611,7 @@ $$
 
 ## Equações da Reta:
 
-Uma reta fica determinada por um ponto $P_0$ e um **vetor diretor** $\vec v\ne\vec 0$. Partindo de $P_0$, alcançamos qualquer ponto da reta somando um múltiplo de $\vec v$. Essa é a **equação vetorial da reta**:
+Uma reta fica determinada por um ponto $P_0$ e um **vetor diretor** $\vec v\ne\vec 0$. Seus pontos são obtidos somando a $P_0$ os múltiplos de $\vec v$. Essa é a **equação vetorial da reta**:
 
 $$
 P=P_0+t\vec v
@@ -621,165 +621,106 @@ $$
 ![Ponto da reta e vetor diretor que determina os deslocamentos ao longo dela](images/screenshot008.png)<br>
 *Fonte: SANTOS, Reginaldo J. Um Curso de Geometria Analítica e Álgebra Linear, 2009, p. 230.*
 
-Por exemplo, tome $P_0=(1,0,1)$ e $\vec v=(1,1,0)$. Escrever a equação vetorial por coordenadas dá as **equações paramétricas**:
+Para $P_0=(x_0,y_0,z_0)$ e $\vec v=(a,b,c)$, escrever uma equação por coordenada dá a **forma paramétrica**. Isolar $t$ em cada equação dá a **forma simétrica**:
 
 $$
-r:\quad
 \begin{cases}
-x=1+t\\
-y=t\\
-z=1
+x=x_0+at\\
+y=y_0+bt\\
+z=z_0+ct
 \end{cases}
-\qquad t\in\mathbb R
-$$
-
-Quando $t=2$, chegamos ao ponto $(3,2,1)$. A coordenada $z$ permanece constante porque a terceira componente do vetor diretor é zero.
-
-A **forma simétrica** resulta de isolar o mesmo parâmetro nas equações. Para $P_0=(x_0,y_0,z_0)$ e $\vec v=(a,b,c)$, quando as três componentes são diferentes de zero:
-
-$$
+\qquad\Rightarrow\qquad
 \frac{x-x_0}{a}=\frac{y-y_0}{b}=\frac{z-z_0}{c}
 $$
 
-> Se uma componente do vetor diretor for zero, conservamos a equação da coordenada constante. No exemplo, as condições $x-1=y$ e $z=1$ descrevem juntas a reta.
+> A igualdade entre as três frações vale quando $a$, $b$ e $c$ são diferentes de zero. Se $c=0$, por exemplo, conservamos $z=z_0$ e isolamos $t$ apenas nas coordenadas que variam.
 
 ## Equações do Plano:
 
 ### Ponto e Vetor Normal:
 
-Um plano fica determinado por um ponto $P_0$ e um **vetor normal** $\vec n\ne\vec 0$, perpendicular ao plano. Um ponto $P$ pertence ao plano quando o deslocamento $\overrightarrow{P_0P}$ é ortogonal a $\vec n$:
+Um plano fica determinado por um ponto $P_0$ e um **vetor normal** $\vec n=(a,b,c)\ne\vec 0$. Para qualquer ponto $P$ do plano, o deslocamento $\overrightarrow{P_0P}$ é perpendicular à normal. Desenvolver esse produto escalar dá a **equação geral do plano**:
 
 $$
 \vec n\cdot\overrightarrow{P_0P}=0
+\quad\Longleftrightarrow\quad
+ax+by+cz+d=0
 $$
+
+Os coeficientes de $x$, $y$ e $z$ são as componentes da normal. Para encontrar $d$, substituímos as coordenadas de $P_0$ na equação.
 
 ![Vetor normal ao plano e deslocamento entre dois pontos do plano](images/screenshot009.png)<br>
 *Fonte: SANTOS, Reginaldo J. Um Curso de Geometria Analítica e Álgebra Linear, 2009, p. 215.*
 
-Para $\vec n=(a,b,c)$, desenvolver o produto escalar dá a **equação geral do plano**:
-
-$$
-ax+by+cz+d=0
-$$
-
-Os coeficientes de $x$, $y$ e $z$ são as componentes de uma normal. Para encontrar $d$, substituímos as coordenadas de um ponto conhecido.
-
-Por exemplo, o plano de normal $(1,-1,1)$ que passa por $P_0=(1,0,1)$ tem equação
-
-$$
-\pi:\quad x-y+z=2
-$$
-
 ### Ponto e Duas Direções:
 
-Também podemos descrever um plano por um ponto $P_0$ e dois vetores diretores não nulos e não paralelos, $\vec v$ e $\vec w$. Cada vetor permite variar a posição em uma direção independente. Por isso, a **equação vetorial do plano** usa dois parâmetros:
+Um ponto $P_0$ e dois **vetores diretores** não paralelos, $\vec v$ e $\vec w$, também determinam um plano. Cada direção recebe um parâmetro independente:
 
 $$
 P=P_0+s\vec v+t\vec w
 \qquad s,t\in\mathbb R
 $$
 
-Retomando $\vec v=(1,1,0)$ e $\vec w=(0,1,1)$, o produto vetorial é $(1,-1,1)$, precisamente a normal do plano anterior. Com o mesmo ponto $P_0=(1,0,1)$, suas **equações paramétricas** são
-
-$$
-\begin{cases}
-x=1+s\\
-y=s+t\\
-z=1+t
-\end{cases}
-$$
-
-Substituindo essas expressões em $x-y+z$, obtemos $2$ para quaisquer $s$ e $t$. Fixando $t=0$, recuperamos a reta $r$ do exemplo anterior, que está contida no plano.
+Por exemplo, para $P_0=(1,0,1)$, $\vec v=(1,1,0)$ e $\vec w=(0,1,1)$, as **equações paramétricas** são $x=1+s$, $y=s+t$ e $z=1+t$. O produto $\vec v\times\vec w=(1,-1,1)$ fornece uma normal, e a equação geral desse mesmo plano é $x-y+z=2$.
 
 ## Posições Relativas e Interseções:
 
 ### Dois Planos:
 
-Se as normais de dois planos são paralelas, os planos podem ser **coincidentes** ou **paralelos distintos**. Basta testar um ponto do primeiro na equação do segundo. Se o ponto satisfizer a equação, os planos coincidem. Caso contrário, não há ponto comum.
-
-Se as normais não são paralelas, os planos se intersectam em uma **reta**. O produto vetorial das normais fornece um vetor diretor dessa reta. Para obter um de seus pontos, resolvemos as duas equações simultaneamente.
-
-Por exemplo, substituir $z=1$ em $x-y+z=2$ deixa $x-y=1$ como única condição sobre $x$ e $y$. Tomando $y=t$, obtemos a reta inteira:
-
-$$
-P=(1,0,1)+t(1,1,0)
-$$
+- **Normais paralelas:** teste um ponto do primeiro plano na equação do segundo. Se satisfizer a equação, os planos são coincidentes. Caso contrário, são paralelos distintos.
+- **Normais não paralelas:** os planos se intersectam em uma reta de vetor diretor $\vec n_1\times\vec n_2$. Uma solução comum às duas equações fornece um ponto dessa reta.
 
 ### Reta e Plano:
 
-Para uma reta de vetor diretor $\vec v$ e um plano de normal $\vec n$, o produto escalar indica se a reta atravessa o plano:
+Sejam $\vec v$ o vetor diretor da reta e $\vec n$ a normal do plano.
 
-- Se $\vec v\cdot\vec n=0$, testamos um ponto da reta na equação do plano. Se pertencer ao plano, a **reta está contida** nele. Caso contrário, a reta é **paralela e disjunta** do plano.
-- Se $\vec v\cdot\vec n\ne0$, a reta é **secante** ao plano. Substituímos suas equações paramétricas na equação do plano e resolvemos para o parâmetro.
-
-Por exemplo, os pontos da reta $P=(1,0,0)+t(0,0,1)$ têm coordenadas $(1,0,t)$. Substituindo essas coordenadas em $x-y+z=2$, encontramos o parâmetro e o ponto de interseção:
-
-$$
-1+t=2 \quad\Rightarrow\quad t=1 \quad\Rightarrow\quad P=(1,0,1)
-$$
+- Se $\vec v\cdot\vec n=0$, basta testar um ponto da reta. Se ele pertencer ao plano, a reta está **contida** nele. Caso contrário, a reta é **paralela e disjunta** do plano.
+- Se $\vec v\cdot\vec n\ne0$, a reta é **secante** ao plano. Para encontrar o ponto de interseção, substitua as equações paramétricas da reta na equação do plano e resolva para $t$.
 
 ### Duas Retas:
 
-Escolhemos um ponto $P_i$ e um vetor diretor $\vec v_i$ de cada reta. O produto $\vec n=\vec v_1\times\vec v_2$ distingue as direções paralelas das não paralelas.
+Escolha $P_1$ na primeira reta e $P_2$ na segunda. Sejam $\vec v_1$ e $\vec v_2$ seus vetores diretores e $\vec n=\vec v_1\times\vec v_2$.
 
-| Condição | Teste | Posição relativa |
+| Direções | Teste | Posição relativa |
 | --- | --- | --- |
-| $\vec n=\vec 0$ | $P_2$ pertence à primeira reta | Coincidentes |
-| $\vec n=\vec 0$ | $P_2$ está fora da primeira reta | Paralelas distintas |
-| $\vec n\ne\vec 0$ | $\overrightarrow{P_1P_2}\cdot\vec n=0$ | Concorrentes |
-| $\vec n\ne\vec 0$ | $\overrightarrow{P_1P_2}\cdot\vec n\ne0$ | Reversas |
+| Paralelas ($\vec n=\vec 0$) | $P_2$ pertence à primeira reta | Coincidentes |
+| Paralelas ($\vec n=\vec 0$) | $P_2$ está fora da primeira reta | Paralelas distintas |
+| Não paralelas ($\vec n\ne\vec 0$) | $\overrightarrow{P_1P_2}\cdot\vec n=0$ | Concorrentes |
+| Não paralelas ($\vec n\ne\vec 0$) | $\overrightarrow{P_1P_2}\cdot\vec n\ne0$ | Reversas |
 
-> **Retas reversas** têm direções não paralelas e não estão em um mesmo plano. Para encontrar o ponto comum de duas **retas concorrentes**, igualamos as coordenadas usando um parâmetro para cada reta. O mesmo ponto pode ser alcançado com valores diferentes dos dois parâmetros.
+Retas **reversas** não pertencem a um mesmo plano. Para encontrar a interseção de retas **concorrentes**, iguale suas coordenadas usando um parâmetro próprio para cada reta.
 
 ## Ângulos entre Retas ou entre Planos:
 
-Para duas retas, calculamos o menor ângulo entre as direções usando os vetores diretores. Para dois planos, usamos os vetores normais. Nos dois casos, o valor absoluto garante um ângulo entre $0^\circ$ e $90^\circ$, independentemente do sentido escolhido para cada vetor:
+Para calcular o menor ângulo entre duas **retas**, use seus vetores diretores. Para dois **planos**, use seus vetores normais. Em ambos os casos, o valor absoluto dá o ângulo entre $0^\circ$ e $90^\circ$:
 
 $$
-\cos\theta=
-\frac{|\vec u\cdot\vec v|}
-{\|\vec u\|\,\|\vec v\|}
+\cos\theta=\frac{|\vec u\cdot\vec v|}{\|\vec u\|\,\|\vec v\|}
 $$
 
 ![Relação entre o ângulo de dois planos e o ângulo de seus vetores normais](images/screenshot010.png)<br>
 *Fonte: SANTOS, Reginaldo J. Um Curso de Geometria Analítica e Álgebra Linear, 2009, p. 255.*
 
-Por exemplo, os planos $x-y+z=2$ e $z=1$ têm normais $(1,-1,1)$ e $(0,0,1)$. O produto escalar vale $1$ e os módulos são $\sqrt3$ e $1$. O ângulo pode ser obtido de
-
-$$
-\cos\theta=\frac{1}{\sqrt3}
-$$
-
 ## Distâncias:
 
 ### De um Ponto a um Plano:
 
-A menor distância de um ponto $Q$ a um plano é medida na direção normal. Escolhendo um ponto $P_0$ no plano, basta tomar o comprimento da projeção de $\overrightarrow{P_0Q}$ nessa direção:
+A distância de $Q$ ao plano $\pi$ é o comprimento da projeção de $\overrightarrow{P_0Q}$ sobre a normal $\vec n$, com $P_0$ no plano. Para $Q=(x_Q,y_Q,z_Q)$ e $\pi$ de equação $ax+by+cz+d=0$:
 
 $$
-d(Q,\pi)=\frac{|\overrightarrow{P_0Q}\cdot\vec n|}{\|\vec n\|}
+d(Q,\pi)
+=\frac{|\overrightarrow{P_0Q}\cdot\vec n|}{\|\vec n\|}
+=\frac{|ax_Q+by_Q+cz_Q+d|}{\sqrt{a^2+b^2+c^2}}
 $$
 
 ![Distância de um ponto ao plano medida na direção normal](images/screenshot011.png)<br>
 *Fonte: SANTOS, Reginaldo J. Um Curso de Geometria Analítica e Álgebra Linear, 2009, p. 258.*
 
-Se já conhecemos a equação $ax+by+cz+d=0$ e as coordenadas $Q=(x_Q,y_Q,z_Q)$, podemos calcular a distância diretamente:
-
-$$
-d(Q,\pi)=\frac{|ax_Q+by_Q+cz_Q+d|}{\sqrt{a^2+b^2+c^2}}
-$$
-
-Por exemplo, para $Q=(2,-1,2)$ e $\pi$ dado por $x-y+z=2$, a distância é
-
-$$
-d(Q,\pi)=\frac{|2-(-1)+2-2|}{\sqrt3}=\sqrt3
-$$
-
-Para obter a **distância entre planos paralelos**, escolhemos qualquer ponto de um deles e calculamos sua distância ao outro.
+> Para obter a **distância entre planos paralelos**, escolha um ponto de um deles e calcule sua distância ao outro.
 
 ### De um Ponto a uma Reta:
 
-Escolhemos um ponto $P_0$ da reta e um vetor diretor $\vec v$. Os vetores $\vec v$ e $\overrightarrow{P_0Q}$ formam um paralelogramo cuja altura é a distância procurada. Dividir a área pela base fornece essa altura:
+Se $P_0$ pertence à reta $r$ e $\vec v$ é seu vetor diretor, a distância de $Q$ à reta é a altura do paralelogramo formado por $\vec v$ e $\overrightarrow{P_0Q}$. Dividindo a área pela base:
 
 $$
 d(Q,r)=\frac{\|\vec v\times\overrightarrow{P_0Q}\|}{\|\vec v\|}
@@ -790,105 +731,179 @@ $$
 
 ### Entre Duas Retas:
 
-Para **retas paralelas**, escolhemos um ponto de uma e calculamos sua distância à outra pela fórmula de ponto a reta. Para **retas concorrentes** ou **coincidentes**, a distância é zero porque há pontos em comum.
-
-Para **retas reversas**, o vetor $\vec n=\vec v_1\times\vec v_2$ é perpendicular às duas direções. A distância é o comprimento da projeção do deslocamento entre um ponto de cada reta nessa direção comum:
+- **Concorrentes ou coincidentes:** a distância é zero.
+- **Paralelas distintas:** escolha um ponto de uma reta e calcule sua distância à outra.
+- **Reversas:** escolha um ponto em cada reta e projete $\overrightarrow{P_1P_2}$ na direção perpendicular a ambas, dada por $\vec n=\vec v_1\times\vec v_2$. A distância é o comprimento dessa projeção:
 
 $$
 d(r_1,r_2)=\frac{|\overrightarrow{P_1P_2}\cdot\vec n|}{\|\vec n\|}
 $$
 
-Por exemplo, considere a reta $r_1$ que passa por $(1,0,1)$ com direção $(1,1,0)$ e a reta $r_2$ que passa por $(1,0,3)$ com direção $(0,1,0)$. O produto vetorial dos diretores é $(0,0,1)$. O deslocamento entre os pontos escolhidos é $(0,0,2)$, já na direção perpendicular a ambas. A distância entre as retas é de duas unidades.
-
-> A distância também permite descrever curvas. Os pontos de uma parábola, por exemplo, estão à mesma distância de um ponto fixo e de uma reta fixa. Essa construção é desenvolvida no Apêndice B, *Seções Cônicas*.
+> O Apêndice B, *Seções Cônicas*, retoma a distância de ponto a reta para definir a parábola a partir de seu foco e de sua diretriz.
 
 ---
 
 # 5. Espaços e Subespaços
 
-## Combinação Linear e Conjunto Gerador:
+## Combinação Linear:
 
-No capítulo anterior, partimos de $P_0=(1,0,1)$ e usamos os vetores $\vec v=(1,1,0)$ e $\vec w=(0,1,1)$ para percorrer o plano $x-y+z=2$. Consideremos agora apenas os **deslocamentos** a partir de $P_0$. Cada um deles tem a forma
-
-$$
-s\vec v+t\vec w=(s,s+t,t)
-\qquad s,t\in\mathbb R
-$$
-
-Uma **combinação linear** é uma soma de vetores multiplicados por escalares. Por exemplo, $(2,5,3)$ é combinação linear de $\vec v$ e $\vec w$, pois $2\vec v+3\vec w=(2,5,3)$. Já o vetor $(2,0,3)$ fica fora desse conjunto: a primeira e a terceira coordenadas exigiriam $s=2$ e $t=3$, o que daria $5$ na segunda coordenada.
-
-O **espaço gerado** por uma família de vetores é o conjunto de todas as suas combinações lineares. No exemplo, a segunda coordenada é sempre a soma da primeira com a terceira. Reciprocamente, qualquer vetor com essa propriedade pode ser escrito como $(s,s+t,t)$. Portanto, $\{\vec v,\vec w\}$ é um **conjunto gerador** do plano
+No capítulo anterior, usamos os vetores $\vec v=(1,1,0)$ e $\vec w=(0,1,1)$ como direções de um plano. Tomar duas vezes o primeiro vetor e três vezes o segundo produz o seguinte deslocamento:
 
 $$
-W=\{(x,y,z)\in\mathbb R^3:x-y+z=0\}
+2\vec v+3\vec w=(2,2,0)+(0,3,3)=(2,5,3)
 $$
 
-O plano $W$ passa pela origem. Ao somar $P_0$ a cada deslocamento de $W$, recuperamos os pontos do plano $x-y+z=2$ do capítulo anterior.
+Essa soma é uma **combinação linear** de $\vec v$ e $\vec w$. Os números $2$ e $3$ são os **coeficientes** da combinação. Eles podem ser quaisquer números reais, inclusive negativos ou zero.
 
-## Independência Linear:
+### Quando um Vetor é Combinação Linear de Outros:
 
-Uma família de vetores é **linearmente independente** (LI) quando a única maneira de obter o vetor nulo por combinação linear é escolher todos os coeficientes iguais a zero. Se existir uma combinação que produza o vetor nulo com algum coeficiente diferente de zero, a família é **linearmente dependente** (LD).
-
-Para testar os dois geradores do plano $W$, igualamos sua combinação ao vetor nulo:
+Dados os vetores e o resultado desejado, podemos procurar os coeficientes. Para os mesmos $\vec v$ e $\vec w$, uma combinação com coeficientes $s$ e $t$ tem a forma:
 
 $$
-s\vec v+t\vec w=\vec 0
-\quad\Longleftrightarrow\quad
-(s,s+t,t)=(0,0,0)
+s\vec v+t\vec w=(s,\ s+t,\ t)
 $$
 
-A primeira coordenada exige $s=0$ e a terceira exige $t=0$. Logo, os dois vetores são LI. Se acrescentarmos $\vec u=\vec v+\vec w$, a nova família continuará gerando o mesmo plano, mas será LD. Basta observar a relação $\vec v+\vec w-\vec u=\vec 0$.
+Podemos obter $(2,0,3)$? A primeira coordenada exige $s=2$ e a terceira exige $t=3$. Com esses valores, a segunda coordenada vale $5$, embora o vetor pedido tenha $0$ nessa posição. Logo, $(2,0,3)$ não é combinação linear de $\vec v$ e $\vec w$.
 
-Para testar uma família em $\mathbb R^n$, colocamos os vetores nas colunas de uma matriz $M$ e resolvemos o sistema homogêneo $MX=\mathbf 0$. Um pivô em cada coluna indica independência. Uma variável livre permite construir uma solução não trivial e indica dependência.
+## Espaço Gerado:
 
-Quando $M$ é quadrada, o teste também pode ser feito pelo determinante: as colunas são LI exatamente quando $\det(M)\ne0$. Para três vetores de $\mathbb R^3$, isso tem uma interpretação geométrica. O valor absoluto do produto misto é o volume do paralelepípedo que eles geram. Um volume diferente de zero indica que os três vetores são LI.
+Fixando os vetores e variando os coeficientes, obtemos o **espaço gerado** por eles. No exemplo, todo resultado tem a forma $(s,s+t,t)$. Isso permite descrever o conjunto inteiro por uma condição sobre as coordenadas: $y=x+z$.
 
-## Subespaços:
+$$
+W=\{(x,y,z)\in\mathbb R^3:y=x+z\}
+$$
 
-Um **subespaço** de $\mathbb R^n$ é um subconjunto $W$ que contém o vetor nulo e é fechado em relação à soma e à multiplicação por escalar. Isso exige que
+Os vetores $\vec v$ e $\vec w$ formam um **conjunto gerador** de $W$: qualquer vetor de $W$ pode ser obtido escolhendo $s=x$ e $t=z$.
 
-- $\vec u+\vec v\in W$ para quaisquer $\vec u,\vec v\in W$
-- $\alpha\vec v\in W$ para qualquer $\vec v\in W$ e qualquer $\alpha\in\mathbb R$
+### Retas e Planos Gerados por Vetores:
 
-O plano $x-y+z=0$ satisfaz as condições. A origem pertence a ele, somar duas soluções preserva a igualdade e multiplicar uma solução por um escalar também a preserva. O mesmo argumento vale para o conjunto de soluções de qualquer sistema homogêneo $AX=\mathbf 0$.
+- **Um vetor não nulo** gera uma reta pela origem. Seus múltiplos percorrem a reta nos dois sentidos.
+- **Dois vetores não paralelos** geram um plano pela origem. Se forem paralelos e ao menos um deles for não nulo, suas combinações continuam na mesma reta.
 
-O plano $x-y+z=2$ já falha no teste da origem. Outro exemplo é o primeiro quadrante do plano, incluindo os eixos. Ele contém a origem e o vetor $(1,0)$, mas multiplicar esse vetor por $-1$ dá $(-1,0)$, que fica fora do quadrante.
+No capítulo anterior, somávamos o ponto $P_0=(1,0,1)$ aos deslocamentos de $W$. O espaço gerado descreve os deslocamentos possíveis; escolher $P_0$ como ponto de partida posiciona o plano no espaço.
 
-## Base e Dimensão:
+## Subespaços de $\mathbb R^n$:
 
-Uma **base** de um subespaço $W$ é um conjunto de vetores que gera $W$ e é linearmente independente. Gerar o subespaço garante que todo vetor de $W$ admite uma representação. A independência garante que, fixada a ordem dos vetores da base, os coeficientes dessa representação são únicos.
+### Vetor Nulo e Fechamento das Operações:
 
-Os vetores $\vec v=(1,1,0)$ e $\vec w=(0,1,1)$ formam uma base do plano $x-y+z=0$. Na base ordenada $(\vec v,\vec w)$, as coordenadas do vetor $(2,5,3)$ são $(2,3)$: esses são os coeficientes que multiplicam os dois vetores da base.
+Um conjunto $W\subseteq\mathbb R^n$ é um **subespaço** quando satisfaz três condições:
 
-A **dimensão** de $W$ é o número de vetores de qualquer uma de suas bases. O plano do exemplo tem dimensão $2$, embora seus vetores sejam escritos com três coordenadas na base canônica de $\mathbb R^3$.
+- **Contém o vetor nulo:** $\vec 0\in W$
+- **É fechado para a soma:** se $\vec u,\vec v\in W$, então $\vec u+\vec v\in W$
+- **É fechado para a multiplicação por escalar:** se $\vec v\in W$, então $\alpha\vec v\in W$ para todo $\alpha\in\mathbb R$
+
+> **Fechado** significa que o resultado da operação continua no conjunto. Por exemplo, o primeiro quadrante, incluindo os eixos, contém a origem e é fechado para a soma. Porém, contém $(1,0)$ e deixa de fora $(-1,0)$. A multiplicação por $-1$ já mostra que ele não é um subespaço.
+
+Todo espaço gerado por vetores satisfaz as três condições. Escolher todos os coeficientes iguais a zero produz $\vec 0$. Somar duas combinações ou multiplicar uma delas por um escalar produz outra combinação dos mesmos vetores.
+
+### Subespaços e Soluções de Sistemas Homogêneos:
+
+O plano $W$ do exemplo também pode ser descrito pela equação homogênea $x-y+z=0$. Isso vale de forma mais geral: **o conjunto das soluções de $AX=\mathbf 0$ é um subespaço**. A coluna nula é solução e, se $X$ e $Y$ são soluções, então
+
+$$
+\begin{aligned}
+A(X+Y)&=AX+AY=\mathbf 0\\
+A(\alpha X)&=\alpha AX=\mathbf 0
+\end{aligned}
+$$
+
+Já o plano $x-y+z=2$ do capítulo anterior não contém a origem. Ele é uma translação do subespaço $W$.
+
+## Dependência e Independência Linear:
+
+### Redundância em um Conjunto Gerador:
+
+Se acrescentarmos $\vec u=\vec v+\vec w$ aos geradores de $W$, o espaço gerado continua o mesmo. Qualquer uso de $\vec u$ pode ser substituído por $\vec v+\vec w$. Essa redundância aparece na relação
+
+$$
+\vec v+\vec w-\vec u=\vec 0
+$$
+
+Uma família é **linearmente independente** (LI) quando a única maneira de obter zero é usar todos os coeficientes iguais a zero. Se for possível, a família é **linearmente independente** (LD).
+
+### Teste de Independência por Escalonamento:
+
+Colocamos os vetores nas **colunas** de uma matriz $M$ e resolvemos $MX=\mathbf 0$. As incógnitas de $X$ são os coeficientes da combinação. Para $\vec v=(1,1,0)$ e $\vec w=(0,1,1)$, o teste fica
+
+$$
+\begin{bmatrix}1&0\\1&1\\0&1\end{bmatrix}
+\begin{bmatrix}s\\t\end{bmatrix}
+=\begin{bmatrix}0\\0\\0\end{bmatrix}
+$$
+
+A primeira linha exige $s=0$ e a última exige $t=0$. Logo, os dois vetores são LI. Em geral, basta observar a forma escalonada de $M$:
+
+- **Pivô em cada coluna:** a única solução é a trivial, e os vetores são LI.
+- **Alguma coluna sem pivô:** há uma variável livre e, portanto, uma solução não trivial. Os vetores são LD.
+
+### Determinante e Interpretação Geométrica:
+
+Para $n$ vetores de $\mathbb R^n$, a matriz das colunas é quadrada. Nesse caso, $\det(M)\ne0$ indica que os vetores são LI. Para três vetores de $\mathbb R^3$, $|\det(M)|$ é o volume do paralelepípedo que eles formam. Se o volume for zero, os vetores são coplanares e, portanto, LD.
+
+## Bases:
+
+### Conjunto Gerador Linearmente Independente:
+
+Uma **base** de $W$ é um conjunto de vetores que satisfaz duas condições: **gera** todo o subespaço e é **linearmente independente**. No exemplo, $\vec v$ e $\vec w$ formam uma base. Retirar um deles deixa apenas uma reta. Acrescentar $\vec u=\vec v+\vec w$ mantém o plano, mas introduz redundância.
+
+### Coordenadas de um Vetor em uma Base:
+
+Fixada a ordem dos vetores de uma base, cada vetor de $W$ tem uma única lista de coeficientes. Esses coeficientes são suas **coordenadas na base**. Por exemplo, na base ordenada $\mathcal B=(\vec v,\vec w)$:
+
+$$
+\vec p=(2,5,3)=2\vec v+3\vec w
+\qquad\Rightarrow\qquad
+[\vec p]_{\mathcal B}=(2,3)
+$$
+
+As três coordenadas $(2,5,3)$ descrevem $\vec p$ nos eixos do espaço. As duas coordenadas $(2,3)$ descrevem o mesmo vetor nas direções escolhidas para o plano.
+
+## Dimensão:
+
+### Número de Vetores de uma Base:
+
+A **dimensão** de um subespaço é o número de vetores de uma base sua. Podemos escolher bases diferentes para $W$, mas todas terão dois vetores. Por isso, $\dim(W)=2$, embora $W$ esteja contido em $\mathbb R^3$.
+
+### Dimensões dos Subespaços de $\mathbb R^2$ e $\mathbb R^3$:
 
 | Dimensão | Subespaços de $\mathbb R^2$ | Subespaços de $\mathbb R^3$ |
 | --- | --- | --- |
 | $0$ | Apenas a origem | Apenas a origem |
 | $1$ | Retas pela origem | Retas pela origem |
 | $2$ | Todo o plano $\mathbb R^2$ | Planos pela origem |
-| $3$ | — | Todo o espaço $\mathbb R^3$ |
+| $3$ | - | Todo o espaço $\mathbb R^3$ |
 
-### Bases Ortogonais e Ortonormais:
+## Bases Ortogonais e Ortonormais:
 
-Uma **base ortogonal** tem vetores dois a dois ortogonais. Se cada vetor da base também tem módulo igual a $1$, a base é **ortonormal**.
+### Base Ortogonal:
 
-O **processo de Gram-Schmidt** transforma uma base em uma base ortogonal do mesmo subespaço. Conservamos o primeiro vetor. De cada vetor seguinte, subtraímos suas projeções sobre os vetores ortogonais já obtidos.
+Uma **base ortogonal** é uma base cujos vetores são perpendiculares dois a dois. Para verificar a ortogonalidade, calculamos os produtos escalares. No exemplo, $\vec v\cdot\vec w=1$, então a base que escolhemos para $W$ não é ortogonal.
+
+### Ortogonalização:
+
+Para construir uma base ortogonal do mesmo plano, conservamos $\vec v$ e retiramos de $\vec w$ sua projeção sobre $\vec v$. O que sobra em $\vec w$ é perpendicular a $\vec v$:
+
+$$
+\begin{aligned}
+\text{proj}_{\vec v}\vec w
+&=\frac{\vec w\cdot\vec v}{\vec v\cdot\vec v}\,\vec v
+=\tfrac12(1,1,0)\\
+\vec w-\text{proj}_{\vec v}\vec w
+&=(0,1,1)-\dfrac12(1,1,0)
+=\left(-\dfrac12,\dfrac12,1\right)
+\end{aligned}
+$$
 
 ![Ortogonalização de uma base por subtração de projeções](images/screenshot013.png)<br>
 *Fonte: SANTOS, Reginaldo J. Um Curso de Geometria Analítica e Álgebra Linear, 2009, p. 352.*
 
-No plano $W$, conservamos $\vec v=(1,1,0)$. Para retirar de $\vec w=(0,1,1)$ a componente paralela a $\vec v$, calculamos
+> Dobrar o novo vetor elimina as frações. Obtemos $\vec q=(-1,1,2)$, com $\vec v\cdot\vec q=0$. Como $\vec q=2\vec w-\vec v$, podemos recuperar $\vec w$ a partir de $\vec v$ e $\vec q$. Assim, os dois continuam gerando o mesmo plano.
 
-$$
-\text{proj}_{\vec v}\vec w
-=\frac{\vec w\cdot\vec v}{\vec v\cdot\vec v}\,\vec v
-=\tfrac12(1,1,0)
-$$
+Se a base tiver mais vetores, de cada vetor seguinte subtraímos suas projeções sobre **todos** os vetores ortogonais já obtidos.
 
-A diferença é $(-1/2,1/2,1)$. Podemos multiplicá-la por $2$ para trabalhar com $\vec q=(-1,1,2)$. O produto $\vec v\cdot\vec q=-1+1+0=0$ confirma a ortogonalidade. Como $\vec q=2\vec w-\vec v$, podemos recuperar $\vec w$ a partir de $\vec v$ e $\vec q$. Assim, a nova base continua gerando $W$.
+### Normalização da Base:
 
-Para obter uma base ortonormal, dividimos cada vetor pelo próprio módulo:
+Uma **base ortonormal** é uma base ortogonal em que cada vetor tem módulo $1$. Basta dividir cada vetor pelo próprio módulo. Como $\|\vec v\|=\sqrt2$ e $\|\vec q\|=\sqrt6$, uma base ortonormal de $W$ é formada por
 
 $$
 \vec e_1=\frac{(1,1,0)}{\sqrt2}
