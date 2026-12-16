@@ -68,7 +68,7 @@ Essas associações podem mudar por redirecionamento. Assim, `printf` escreve em
 | `%p` | Ponteiro convertido para `void *` |
 | `%%` | Símbolo `%`, sem consumir argumento |
 
-A **largura** define um campo mínimo; `-` alinha à esquerda e `0` permite preenchimento numérico com zeros. A **precisão**, em `%f`, indica casas decimais; em `%s`, limita os bytes escritos. `#` solicita formas alternativas, como `0x` em hexadecimal não nulo.
+A **largura** define um campo mínimo; `-` alinha à esquerda e `0` permite preenchimento numérico com zeros. A **precisão**, em `%f`, indica casas decimais; em `%s`, limita os *bytes* escritos. `#` solicita formas alternativas, como `0x` em hexadecimal não nulo.
 
 ```c
 const char *produto = "Resistor";
@@ -193,7 +193,7 @@ A capacidade deve corresponder à memória disponível. `sizeof etiqueta` funcio
 
 `FILE` representa o controle de um fluxo: modo de acesso, posição, armazenamento temporário e indicadores de estado.
 
-> Um `FILE *` referencia esse controle, não diretamente os bytes do arquivo.
+> Um `FILE *` referencia esse controle, não diretamente os *bytes* do arquivo.
 
 `fopen(nome, modo)` abre o arquivo e retorna `NULL` na falha. `fclose(arquivo)` encerra o fluxo, libera seus recursos e tenta encaminhar a saída pendente; retorna `0` no sucesso ou `EOF` na falha.
 
@@ -225,7 +225,7 @@ A sequência de trabalho é comum: **abrir, transferir dados, verificar os resul
 
 `fputs(texto, arquivo)` não acrescenta quebra de linha. `fgets` funciona como nos exemplos com `stdin`, substituindo-o pelo fluxo aberto. `fgetc(arquivo)` e `fputc(c, arquivo)` permitem escolher o fluxo das operações de caracteres.
 
-Em texto, o inteiro `10` pode ocupar os caracteres `'1'` e `'0'`. Com `fwrite`, são gravados os bytes de sua representação em memória. **O binário não identifica tipos automaticamente:** a leitura precisa conhecer a organização dos dados.
+Em texto, o inteiro `10` pode ocupar os caracteres `'1'` e `'0'`. Com `fwrite`, são gravados os *bytes* de sua representação em memória. **O binário não identifica tipos automaticamente:** a leitura precisa conhecer a organização dos dados.
 
 ### Exemplo Comparativo:
 
@@ -271,9 +271,9 @@ int main(void) {
 }
 ```
 
-`fwrite(origem, tamanho, quantidade, arquivo)` e `fread(destino, tamanho, quantidade, arquivo)` contam **elementos completos**, não necessariamente bytes. O exemplo transfere um registro por operação e só utiliza o resultado após confirmar o sucesso.
+`fwrite(origem, tamanho, quantidade, arquivo)` e `fread(destino, tamanho, quantidade, arquivo)` contam **elementos completos**, não necessariamente *bytes*. O exemplo transfere um registro por operação e só utiliza o resultado após confirmar o sucesso.
 
-A gravação direta depende de tamanhos, ordem dos bytes, representação numérica e possíveis preenchimentos da estrutura. Ela atende a ambientes compatíveis; um formato portável precisa definir esses detalhes. Gravar um ponteiro também não grava seu destino.
+A gravação direta depende de tamanhos, ordem dos *bytes*, representação numérica e possíveis preenchimentos da estrutura. Ela atende a ambientes compatíveis; um formato portável precisa definir esses detalhes. Gravar um ponteiro também não grava seu destino.
 
 > Binário preserva a representação do objeto sem conversão textual; texto permite inspeção direta e formatação, que pode reduzir a precisão - como `%.2f`. Modo de abertura e função são escolhas distintas: abrir com `b` não transforma a saída de `fprintf` em números binários.
 
@@ -298,7 +298,7 @@ if (posicao == -1L || fseek(arquivo, posicao, SEEK_SET) != 0) {
 }
 ```
 
-Em texto, `ftell` não fornece uma contagem geral de bytes: a posição pode ser guardada e restaurada com `SEEK_SET`. De forma portável, `fseek` em texto utiliza deslocamento zero ou uma posição obtida por `ftell` no mesmo arquivo, com `SEEK_SET`.
+Em texto, `ftell` não fornece uma contagem geral de *bytes*: a posição pode ser guardada e restaurada com `SEEK_SET`. De forma portável, `fseek` em texto utiliza deslocamento zero ou uma posição obtida por `ftell` no mesmo arquivo, com `SEEK_SET`.
 
 Em modos com `+`, **escrita seguida de leitura** exige `fflush` adequado ou posicionamento. **Leitura seguida de escrita** exige posicionamento, exceto quando a leitura encontrou o fim do arquivo. O exemplo comparativo utiliza `fseek` para essa transição.
 
@@ -401,7 +401,7 @@ As funções abaixo administram blocos de memória cujo tempo de vida é control
 | Função | Operação |
 | --- | --- |
 | `malloc(bytes)` | Aloca um bloco sem inicializar seu conteúdo |
-| `calloc(quantidade, tamanho)` | Aloca espaço para os elementos e zera todos os bits |
+| `calloc(quantidade, tamanho)` | Aloca espaço para os elementos e zera todos os *bits* |
 | `realloc(ponteiro, bytes)` | Redimensiona um bloco, podendo movê-lo |
 | `free(ponteiro)` | Libera o bloco; não retorna valor |
 
@@ -445,7 +445,7 @@ int main(void) {
 
 Após o sucesso, o acesso deve utilizar o ponteiro retornado: o ponteiro anterior e eventuais referências para dentro do bloco deixam de ser válidos, mesmo se o endereço numérico não mudar.
 
-`malloc(quantidade * sizeof *contadores)` seria uma alternativa à alocação inicial, mas exigiria inicializar os contadores antes de lê-los. `calloc` zera os bits; isso produz zero nos inteiros, mas não garante universalmente ponteiros nulos ou zero de ponto flutuante.
+`malloc(quantidade * sizeof *contadores)` seria uma alternativa à alocação inicial, mas exigiria inicializar os contadores antes de lê-los. `calloc` zera os *bits*; isso produz zero nos inteiros, mas não garante universalmente ponteiros nulos ou zero de ponto flutuante.
 
 > Para quantidades variáveis, a multiplicação precisa caber em `size_t`: antes de `quantidade * sizeof *ponteiro`, a condição é `quantidade <= SIZE_MAX / sizeof *ponteiro`, com `SIZE_MAX` de `<stdint.h>`. Quantidades zero podem ser tratadas separadamente; em C17, `realloc(p, 0)` não substitui `free(p)` de maneira portável.
 
@@ -641,21 +641,21 @@ O *array* `texto` é modificável. Alterar diretamente uma *string* literal, com
 
 A classificação e a conversão podem depender da configuração regional (*locale*). Os exemplos utilizam caracteres básicos, compatíveis com a configuração inicial `"C"`.
 
-Essas funções não processam automaticamente caracteres Unicode compostos por vários bytes. Em UTF-8, uma letra acentuada pode ocupar mais de um byte; aplicar `toupper` separadamente a cada byte não realiza a conversão completa dessa letra.
+Essas funções não processam automaticamente caracteres Unicode compostos por vários *bytes*. Em UTF-8, uma letra acentuada pode ocupar mais de um *byte*; aplicar `toupper` separadamente a cada *byte* não realiza a conversão completa dessa letra.
 
-> Para resultados de `getchar` ou `fgetc`, o valor permanece em `int` até a verificação de `EOF`. Convertê-lo antes para `unsigned char` elimina a distinção entre esse indicador e um byte válido.
+> Para resultados de `getchar` ou `fgetc`, o valor permanece em `int` até a verificação de `EOF`. Convertê-lo antes para `unsigned char` elimina a distinção entre esse indicador e um *byte* válido.
 
 ---
 
 # 4. *Strings* e Blocos de Memória - `<string.h>`
 
-O cabeçalho `<string.h>` reúne operações de cópia, concatenação, comparação e busca. As funções para *strings* reconhecem `'\0'` como terminador; as operações `mem...` trabalham com uma quantidade explícita de bytes, inclusive bytes de valor zero.
+O cabeçalho `<string.h>` reúne operações de cópia, concatenação, comparação e busca. As funções para *strings* reconhecem `'\0'` como terminador; as operações `mem...` trabalham com uma quantidade explícita de *bytes*, inclusive *bytes* de valor zero.
 
 Essas funções não alocam automaticamente o destino. O espaço disponível, a validade dos ponteiros e os limites de acesso permanecem sob responsabilidade do programa. Os exemplos utilizam `<string.h>` e `<stdio.h>`.
 
 ## Comprimento - `strlen`:
 
-`strlen(texto)` retorna um `size_t` com a quantidade de bytes anteriores ao primeiro `'\0'`. Não inclui o terminador nem informa a capacidade do *buffer*.
+`strlen(texto)` retorna um `size_t` com a quantidade de *bytes* anteriores ao primeiro `'\0'`. Não inclui o terminador nem informa a capacidade do *buffer*.
 
 ```c
 char texto[20] = "Feliz";
@@ -665,7 +665,7 @@ printf("Comprimento: %zu; capacidade: %zu\n", strlen(texto), sizeof texto);
 
 `sizeof` fornece a capacidade nesse caso porque `texto` é um *array*; aplicado a um ponteiro, fornece o tamanho do ponteiro. `strlen` exige uma *string* terminada dentro da memória acessível.
 
-> Em UTF-8, uma letra pode ocupar vários bytes. Portanto, o resultado de `strlen` não representa necessariamente a quantidade de caracteres percebidos na leitura.
+> Em UTF-8, uma letra pode ocupar vários *bytes*. Portanto, o resultado de `strlen` não representa necessariamente a quantidade de caracteres percebidos na leitura.
 
 ## Cópia e Concatenação:
 
@@ -674,9 +674,9 @@ Os argumentos seguem a ordem **destino, origem**. As funções abaixo retornam o
 | Função | Operação | Terminador |
 | --- | --- | --- |
 | `strcpy(destino, origem)` | Copia toda a *string* | Copia também `'\0'` |
-| `strncpy(destino, origem, n)` | Escreve `n` posições, copiando até o fim da origem e completando com zeros | Pode não acrescentar `'\0'` se a origem tiver pelo menos `n` bytes antes do terminador |
+| `strncpy(destino, origem, n)` | Escreve `n` posições, copiando até o fim da origem e completando com zeros | Pode não acrescentar `'\0'` se a origem tiver pelo menos `n` *bytes* antes do terminador |
 | `strcat(destino, origem)` | Acrescenta a origem ao final do destino | Inclui `'\0'` ao final |
-| `strncat(destino, origem, n)` | Acrescenta até `n` bytes da origem | Acrescenta também `'\0'` |
+| `strncat(destino, origem, n)` | Acrescenta até `n` *bytes* da origem | Acrescenta também `'\0'` |
 
 Para concatenar, o destino já precisa conter uma *string* válida, mesmo que vazia: `char texto[32] = "";`. A cópia e a concatenação exigem regiões de origem e destino sem sobreposição.
 
@@ -695,17 +695,17 @@ printf("%s | %s\n", mensagem, inicio);
 
 Em `strncat`, `n` limita o conteúdo acrescentado, **não a capacidade total do destino**. A expressão `capacidade - strlen(destino) - 1` calcula o espaço restante, desde que o destino já seja uma *string* válida dentro desse *buffer*.
 
-Limitar a cópia pode produzir truncamento. Quando o texto completo for necessário, a capacidade deve ser verificada antes da operação; para `strcat`, ela precisa comportar `strlen(destino) + strlen(origem) + 1` bytes.
+Limitar a cópia pode produzir truncamento. Quando o texto completo for necessário, a capacidade deve ser verificada antes da operação; para `strcat`, ela precisa comportar `strlen(destino) + strlen(origem) + 1` *bytes*.
 
 ## Comparação - `strcmp` e `strncmp`:
 
-`strcmp(a, b)` compara *strings* até a primeira diferença ou o terminador. `strncmp(a, b, n)` compara no máximo `n` bytes, também respeitando o fim das *strings*.
+`strcmp(a, b)` compara *strings* até a primeira diferença ou o terminador. `strncmp(a, b, n)` compara no máximo `n` *bytes*, também respeitando o fim das *strings*.
 
 | Retorno | Significado |
 | --- | --- |
-| Negativo | `a` vem antes de `b` pela ordem dos bytes |
+| Negativo | `a` vem antes de `b` pela ordem dos *bytes* |
 | Zero | Conteúdo equivalente na parte comparada |
-| Positivo | `a` vem depois de `b` pela ordem dos bytes |
+| Positivo | `a` vem depois de `b` pela ordem dos *bytes* |
 
 ```c
 printf("Iguais: %d\n", strcmp("Abc", "Abc") == 0); // Iguais: 1
@@ -713,7 +713,7 @@ printf("Prefixo igual: %d\n", strncmp("Abc", "Abd", 2) == 0); // Prefixo igual: 
 printf("Diferentes: %d\n", strcmp("Casa", "casa") != 0); // Diferentes: 1
 ```
 
-A comparação distingue maiúsculas de minúsculas e interpreta os bytes como `unsigned char`. O resultado não precisa ser exatamente `-1` ou `1`, e essa ordem não equivale necessariamente à ordem alfabética de um idioma.
+A comparação distingue maiúsculas de minúsculas e interpreta os *bytes* como `unsigned char`. O resultado não precisa ser exatamente `-1` ou `1`, e essa ordem não equivale necessariamente à ordem alfabética de um idioma.
 
 > `a == b`, quando ambos são ponteiros, compara endereços. Para verificar o conteúdo das *strings*, a condição é `strcmp(a, b) == 0`. Um prefixo igual com `strncmp` não garante igualdade completa.
 
@@ -741,14 +741,14 @@ A impressão continua até o terminador original. Se a intenção for modificar 
 
 ## Operações Sobre Blocos de Memória:
 
-As funções `mem...` não interpretam *strings* nem param em `'\0'`. Seus limites são expressos em **bytes**, permitindo trabalhar com *arrays* e outras representações em memória.
+As funções `mem...` não interpretam *strings* nem param em `'\0'`. Seus limites são expressos em ***bytes***, permitindo trabalhar com *arrays* e outras representações em memória.
 
 | Função | Operação |
 | --- | --- |
-| `memcpy(destino, origem, n)` | Copia `n` bytes; as regiões não podem se sobrepor |
-| `memmove(destino, origem, n)` | Copia `n` bytes, permitindo sobreposição |
-| `memset(destino, valor, n)` | Preenche `n` bytes com o valor convertido para `unsigned char` |
-| `memcmp(a, b, n)` | Compara `n` bytes e retorna negativo, zero ou positivo |
+| `memcpy(destino, origem, n)` | Copia `n` *bytes*; as regiões não podem se sobrepor |
+| `memmove(destino, origem, n)` | Copia `n` *bytes*, permitindo sobreposição |
+| `memset(destino, valor, n)` | Preenche `n` *bytes* com o valor convertido para `unsigned char` |
+| `memcmp(a, b, n)` | Compara `n` *bytes* e retorna negativo, zero ou positivo |
 
 `memcpy`, `memmove` e `memset` retornam o endereço do destino. Origem e destino precisam permitir os acessos indicados pelo tamanho; `memmove` trata a sobreposição, mas não amplia o *buffer*.
 
@@ -765,17 +765,17 @@ memmove(texto, texto + 2, strlen(texto + 2) + 1); // Inclui o terminador.
 puts(texto); // CDE
 ```
 
-Na última operação, origem e destino pertencem ao mesmo *array* e se sobrepõem. `memmove` preserva os bytes necessários durante a cópia; substituir essa chamada por `memcpy` causaria comportamento indefinido.
+Na última operação, origem e destino pertencem ao mesmo *array* e se sobrepõem. `memmove` preserva os *bytes* necessários durante a cópia; substituir essa chamada por `memcpy` causaria comportamento indefinido.
 
-`memset` repete um **byte**, não um valor do tipo dos elementos. Portanto, `memset(vetor, 1, sizeof vetor)` não preenche um *array* de `int` com o número `1`. Zerar os bits também não garante universalmente ponteiros nulos ou zero de ponto flutuante.
+`memset` repete um ***byte***, não um valor do tipo dos elementos. Portanto, `memset(vetor, 1, sizeof vetor)` não preenche um *array* de `int` com o número `1`. Zerar os *bits* também não garante universalmente ponteiros nulos ou zero de ponto flutuante.
 
-> `memcmp` compara representações, não valores abstratos. Estruturas com campos iguais podem ter bytes de preenchimento diferentes; para comparar seus dados, a comparação dos campos é mais adequada.
+> `memcmp` compara representações, não valores abstratos. Estruturas com campos iguais podem ter *bytes* de preenchimento diferentes; para comparar seus dados, a comparação dos campos é mais adequada.
 
 ---
 
 # 5. Tipos Inteiros Padronizados - `<stdint.h>`
 
-O cabeçalho `<stdint.h>` fornece nomes de tipos inteiros com requisitos explícitos de largura e faixa. Isso permite definir interfaces e estruturas sem presumir, por exemplo, que `int` sempre possui 32 bits.
+O cabeçalho `<stdint.h>` fornece nomes de tipos inteiros com requisitos explícitos de largura e faixa. Isso permite definir interfaces e estruturas sem presumir, por exemplo, que `int` sempre possui 32 *bits*.
 
 Os nomes são definidos por `typedef`: correspondem a tipos inteiros oferecidos pela implementação, mantendo as regras de operações e conversões de C.
 
@@ -783,12 +783,12 @@ Os nomes são definidos por `typedef`: correspondem a tipos inteiros oferecidos 
 
 | Com Sinal | Sem Sinal | Largura |
 | --- | --- | --- |
-| `int8_t` | `uint8_t` | 8 bits |
-| `int16_t` | `uint16_t` | 16 bits |
-| `int32_t` | `uint32_t` | 32 bits |
-| `int64_t` | `uint64_t` | 64 bits |
+| `int8_t` | `uint8_t` | 8 *bits* |
+| `int16_t` | `uint16_t` | 16 *bits* |
+| `int32_t` | `uint32_t` | 32 *bits* |
+| `int64_t` | `uint64_t` | 64 *bits* |
 
-Por exemplo, `int8_t` representa valores de `-128` a `127`, enquanto `uint8_t` representa de `0` a `255`. Esses tipos não possuem bits de preenchimento; os de largura exata com sinal usam complemento de dois em C17.
+Por exemplo, `int8_t` representa valores de `-128` a `127`, enquanto `uint8_t` representa de `0` a `255`. Esses tipos não possuem *bits* de preenchimento; os de largura exata com sinal usam complemento de dois em C17.
 
 > Os tipos de largura exata são opcionais: existem quando a implementação oferece os tipos correspondentes. Os exemplos deste capítulo pressupõem sua disponibilidade. A largura fixa não elimina promoções de inteiros nem protege contra estouro.
 
@@ -796,12 +796,12 @@ Por exemplo, `int8_t` representa valores de `-128` a `127`, enquanto `uint8_t` r
 
 | Família | Finalidade | Exemplo |
 | --- | --- | --- |
-| `int_leastN_t` / `uint_leastN_t` | Menor tamanho disponível com pelo menos `N` bits | `uint_least16_t` |
-| `int_fastN_t` / `uint_fastN_t` | Tipo escolhido pela implementação para favorecer operações com pelo menos `N` bits | `int_fast32_t` |
+| `int_leastN_t` / `uint_leastN_t` | Menor tamanho disponível com pelo menos `N` *bits* | `uint_least16_t` |
+| `int_fastN_t` / `uint_fastN_t` | Tipo escolhido pela implementação para favorecer operações com pelo menos `N` *bits* | `int_fast32_t` |
 | `intmax_t` / `uintmax_t` | Representar qualquer valor dos tipos inteiros com sinal / sem sinal | `uintmax_t` |
 | `intptr_t` / `uintptr_t` | Permitir converter um `void *` para inteiro e de volta, preservando a igualdade do ponteiro | `uintptr_t` |
 
-As famílias `least` e `fast` existem para `8`, `16`, `32` e `64` bits. `fast` não garante o melhor desempenho em toda operação, e seu tamanho pode superar o mínimo indicado. `intptr_t` e `uintptr_t` também são opcionais.
+As famílias `least` e `fast` existem para `8`, `16`, `32` e `64` *bits*. `fast` não garante o melhor desempenho em toda operação, e seu tamanho pode superar o mínimo indicado. `intptr_t` e `uintptr_t` também são opcionais.
 
 ## Limites e Constantes:
 
@@ -832,7 +832,7 @@ int main(void) {
 
 Em `"%" PRIu32`, a *macro* fornece parte do formato, e os literais adjacentes são unidos durante a tradução. Para leitura, existem *macros* como `SCNd32` e `SCNu64`: `scanf("%" SCNu64, &total)`. Permanecem os cuidados de retorno e faixa apresentados em `<stdio.h>`.
 
-> Largura fixa ajuda a definir os dados, mas não padroniza a ordem dos bytes nem os preenchimentos entre campos de uma `struct`. Um formato binário portável ainda precisa especificar como os valores serão gravados.
+> Largura fixa ajuda a definir os dados, mas não padroniza a ordem dos *bytes* nem os preenchimentos entre campos de uma `struct`. Um formato binário portável ainda precisa especificar como os valores serão gravados.
 
 ---
 
@@ -995,7 +995,7 @@ Os argumentos da parte `...` sofrem as **promoções padrão**:
 
 Assim, `media(2, 10.0, 20.0)` corresponde ao tipo esperado. Já `media(2, 10, 20)` passa inteiros: `va_arg(argumentos, double)` não converte esses valores e causa comportamento indefinido.
 
-Ler além dos argumentos fornecidos também causa comportamento indefinido. O tipo solicitado deve corresponder ao argumento após as promoções, não apenas possuir o mesmo tamanho em bytes.
+Ler além dos argumentos fornecidos também causa comportamento indefinido. O tipo solicitado deve corresponder ao argumento após as promoções, não apenas possuir o mesmo tamanho em *bytes*.
 
 Cada inicialização com `va_start` ou `va_copy` exige um `va_end` correspondente na mesma função. Para percorrer os argumentos por uma segunda lista, utiliza-se `va_copy`; uma atribuição direta entre objetos `va_list` não é portável.
 
@@ -1037,7 +1037,7 @@ Os operadores `!`, `&&` e `||` mantêm seu funcionamento habitual. A contribuiç
 
 `printf` pode utilizar `%d` porque `bool` é promovido a `int`. Para leitura, `%d` não pode receber um `bool *`: a entrada deve ser lida em um `int` e depois convertida, com validação quando apenas `0` e `1` forem aceitos.
 
-> Um objeto `bool` não ocupa necessariamente um único bit; seu tamanho depende da implementação. O cabeçalho também não altera as regras das condições de C, que já interpretam zero como falso e valores não zero como verdadeiros.
+> Um objeto `bool` não ocupa necessariamente um único *bit*; seu tamanho depende da implementação. O cabeçalho também não altera as regras das condições de C, que já interpretam zero como falso e valores não zero como verdadeiros.
 
 ---
 

@@ -56,7 +56,7 @@ Na multiplicação, o valor de `quantidade` é convertido para `double` (a vari�
 
 ## Nível de Abstração:
 
-Funções e variáveis permitem programar sem descrever cada instrução da CPU. Ao mesmo tempo, C oferece acesso a endereços, bits e organização da memória. O nome de uma variável identifica um espaço de armazenamento; ponteiros permitem trabalhar também com seu endereço.
+Funções e variáveis permitem programar sem descrever cada instrução da CPU. Ao mesmo tempo, C oferece acesso a endereços, *bits* e organização da memória. O nome de uma variável identifica um espaço de armazenamento; ponteiros permitem trabalhar também com seu endereço.
 
 > Proximidade com o *hardware* não significa acesso irrestrito à memória: em sistemas operacionais, o programa continua sujeito às permissões e aos limites de seu processo.
 
@@ -90,7 +90,7 @@ C combina gerenciamento **automático**, como o de variáveis locais comuns, e *
 ## Características Marcantes:
 
 - **Ponteiros:** acesso indireto a objetos e funções.
-- **Operações sobre bits:** manipulação da representação binária de inteiros.
+- **Operações sobre *bits*:** manipulação da representação binária de inteiros.
 - **Organização dos dados:** agrupamentos com *arrays* e estruturas.
 - **Alocação dinâmica:** solicitação e liberação de memória durante a execução.
 - **Biblioteca padrão:** entrada e saída, *strings*, matemática e outras operações comuns.
@@ -162,9 +162,9 @@ double distancia = 1234.56789;  // Sem sufixo: constante double.
 char letra = 'A';
 ```
 
-Ponto flutuante possui precisão limitada: muitos decimais são aproximados, como uma divisão interrompida após certo número de casas. `char` ocupa um byte de C, normalmente de oito bits. Tamanhos como quatro bytes para `int` e `float` e oito para `double` são comuns, mas dependem da implementação.
+Ponto flutuante possui precisão limitada: muitos decimais são aproximados, como uma divisão interrompida após certo número de casas. `char` ocupa um *byte* de C, normalmente de oito *bits*. Tamanhos como quatro *bytes* para `int` e `float` e oito para `double` são comuns, mas dependem da implementação.
 
-> C não exige ASCII. Um caractere visual pode ocupar vários bytes em codificações como UTF-8.
+> C não exige ASCII. Um caractere visual pode ocupar vários *bytes* em codificações como UTF-8.
 
 ### Inteiros com e sem Sinal:
 
@@ -233,7 +233,7 @@ Uma variável local comum sem inicialização possui **valor indeterminado** (su
 
 > Zero só representa “ausência de informação” quando o programa adota essa convenção.
 
-### Constantes com `const`:
+### Constantes:
 
 `const` impede a alteração por uma expressão que trate o objeto como constante. Para uma variável simples, o valor normalmente é fornecido na inicialização.
 
@@ -248,9 +248,9 @@ double acrescimo = preco * taxa;
 
 `volatile` caracteriza acessos sujeitos às regras da implementação para objetos voláteis, como em determinadas interações com dispositivos. Será retomado junto de memória e otimizações (não garante atomicidade nem sincronização entre *threads*).
 
-### Tamanho com `sizeof`:
+### `sizeof`:
 
-`sizeof` informa o tamanho de um tipo ou objeto em bytes. Seu resultado possui tipo `size_t`, apresentado por `%zu`.
+`sizeof` informa o tamanho de um tipo ou objeto em *bytes*. Seu resultado possui tipo `size_t`, apresentado por `%zu`.
 
 ```c
 int numero = 10;
@@ -337,16 +337,16 @@ int resultado = divisor != 0 && 20 / divisor > 2;  // Não executa a divisão.
 
 > Intervalos exigem relações separadas: `valor >= 0 && valor <= 10`. `0 <= valor <= 10` não representa esse intervalo.
 
-### Operações sobre Bits:
+### Operações sobre *Bits*:
 
-Cada bit pode ser visualizado como um interruptor. Os operadores atuam sobre as posições da representação de valores inteiros.
+Cada *bit* pode ser visualizado como um interruptor. Os operadores atuam sobre as posições da representação de valores inteiros.
 
 | Operador | Operação |
 | --- | --- |
-| `&` | AND: bits presentes em ambos. |
-| <code>\|</code> | OR: bits presentes em pelo menos um. |
-| `^` | XOR: bits diferentes. |
-| `~` | Inversão de todos os bits do tipo utilizado. |
+| `&` | AND: *bits* presentes em ambos. |
+| <code>\|</code> | OR: *bits* presentes em pelo menos um. |
+| `^` | XOR: *bits* diferentes. |
+| `~` | Inversão de todos os *bits* do tipo utilizado. |
 | `<<`, `>>` | Deslocamento para esquerda e direita. |
 
 ```c
@@ -358,7 +358,7 @@ unsigned int dobro = a << 1;      // 1100 -> 12.
 unsigned int metade = a >> 1;     // 0011 -> 3.
 ```
 
-> `&` e `|` não oferecem curto-circuito. Deslocamentos exigem quantidade não negativa e menor que a largura do operando promovido. Tipos sem sinal tornam essas operações mais previsíveis; `~` inverte também os bits omitidos na representação abreviada.
+> `&` e `|` não oferecem curto-circuito. Deslocamentos exigem quantidade não negativa e menor que a largura do operando promovido. Tipos sem sinal tornam essas operações mais previsíveis; `~` inverte também os *bits* omitidos na representação abreviada.
 
 ### Operador Condicional:
 
@@ -383,9 +383,9 @@ A precedência determina o agrupamento: `2 + 3 * 4` resulta em `14`; `(2 + 3) * 
 | Deslocamentos | `<<`, `>>`. |
 | Relacionais | `<`, `<=`, `>`, `>=`. |
 | Igualdade | `==`, `!=`. |
-| AND bit a bit | `&`. |
-| XOR bit a bit | `^`. |
-| OR bit a bit | <code>\|</code> . |
+| AND *bit* a *bit* | `&`. |
+| XOR *bit* a *bit* | `^`. |
+| OR *bit* a *bit* | <code>\|</code>. |
 | AND lógico | `&&`. |
 | OR lógico | <code>\|\|</code>. |
 | Condicional | `?:`. |
@@ -471,7 +471,7 @@ if (nota >= 6) {
 
 > Sem chaves, apenas a instrução seguinte pertence ao ramo. As chaves tornam o agrupamento explícito.
 
-### `switch` e `case`:
+### `switch case`:
 
 `switch` seleciona um ponto de entrada identificado por uma constante inteira. `default`, opcional, atende a valores sem correspondência. `break` encerra o `switch` (sem interrupção, a execução continua nas instruções seguintes - *fall-through*).
 
@@ -741,7 +741,7 @@ O nome do *array* fornece acesso ao destino, sem `&nome`. `%s` para no espaço e
 
 > A ausência de `'\0'` pode fazer funções ultrapassarem o *array*. `=` não copia integralmente *arrays* e `==` não compara o conteúdo de *strings* (as operações correspondentes serão apresentadas com `string.h`).
 
-### Estruturas (`struct`):
+### `struct`:
 
 Uma `struct` reúne membros de tipos diferentes, cada um com armazenamento próprio, como uma ficha com código, nome e preço. A definição descreve o formato; a declaração da variável cria o objeto; `.` seleciona um membro.
 
@@ -763,7 +763,7 @@ A inicialização pode seguir a ordem dos membros ou indicá-los por nome. A atr
 
 > O tamanho de uma `struct` pode incluir preenchimento de alinhamento. Membros ponteiros, estudados adiante, copiam endereços, não os objetos apontados.
 
-### Enumerações com `enum`:
+### `enum`:
 
 Enumerações nomeiam constantes inteiras. Sem valor explícito, a primeira recebe zero e as seguintes recebem o valor anterior mais um.
 
@@ -778,7 +778,7 @@ if (estado == LIGADO) {
 
 > Uma variável de enumeração não valida automaticamente se o valor corresponde a um dos nomes declarados. Esses nomes também podem ser usados em `switch`.
 
-### Uniões com `union`:
+### `union`:
 
 Os membros de uma `union` compartilham armazenamento, como um compartimento que admite formatos diferentes de conteúdo, usados um de cada vez.
 
@@ -982,7 +982,7 @@ Um *array* **contém elementos**; uma variável ponteiro **armazena um endereço
 
 ### Indexação e Aritmética:
 
-`p[i]` equivale a `*(p + i)`, para acessos válidos. Somar uma unidade avança um elemento do tipo apontado, não necessariamente um byte.
+`p[i]` equivale a `*(p + i)`, para acessos válidos. Somar uma unidade avança um elemento do tipo apontado, não necessariamente um *byte*.
 
 ```c
 int valores[] = {10, 20, 30};
@@ -999,7 +999,7 @@ for (int *atual = valores; atual != fim; atual++) {
 printf("\n");  // 11 20 30.
 ```
 
-Se `int` ocupa quatro bytes, um avanço corresponde a quatro bytes. Como compartimentos iguais, o tipo determina a distância entre posições. `(*p)++` altera o dado; `p++` altera o ponteiro.
+Se `int` ocupa quatro *bytes*, um avanço corresponde a quatro *bytes*. Como compartimentos iguais, o tipo determina a distância entre posições. `(*p)++` altera o dado; `p++` altera o ponteiro.
 
 > A aritmética deve permanecer no mesmo *array* ou na posição imediatamente posterior. Essa última posição pode servir de limite, mas não pode ser desreferenciada. Não é válido deslocar ponteiros livremente pela memória.
 
@@ -1032,7 +1032,7 @@ elemento = outros;    // Reatribui o ponteiro.
 // valores++;         // Inválido.
 ```
 
-Se `int` ocupa quatro bytes, `sizeof valores` é dezesseis (o tamanho do ponteiro depende da implementação). `elemento` aponta para um inteiro, enquanto `conjunto` aponta para quatro inteiros agrupados: os tipos e os avanços são diferentes.
+Se `int` ocupa quatro *bytes*, `sizeof valores` é dezesseis (o tamanho do ponteiro depende da implementação). `elemento` aponta para um inteiro, enquanto `conjunto` aponta para quatro inteiros agrupados: os tipos e os avanços são diferentes.
 
 > `sizeof` e `&` são contextos importantes sem decaimento. Um *array* não é um “ponteiro constante”: seus elementos podem ser modificáveis, mas ele possui tipo e armazenamento próprios.
 
@@ -1364,7 +1364,7 @@ As funções básicas estão declaradas em `stdlib.h`. Seus tamanhos utilizam `s
 | Função | Operação |
 | --- | --- |
 | `malloc(bytes)` | Reserva uma região sem inicializar seus valores. |
-| `calloc(quantidade, tamanho)` | Reserva espaço para os elementos e preenche todos os bits com zero. |
+| `calloc(quantidade, tamanho)` | Reserva espaço para os elementos e preenche todos os *bits* com zero. |
 | `realloc(ponteiro, bytes)` | Solicita outro tamanho para uma alocação, preservando o conteúdo que cabe em ambos os tamanhos. |
 | `free(ponteiro)` | Libera uma alocação válida; `free(NULL)` não realiza operação. |
 
@@ -1419,7 +1419,7 @@ int main(void) {
 
 `dados` e `zeros` são variáveis locais automáticas; os blocos apontados têm duração alocada. O fim de `main` encerra a existência dessas variáveis, enquanto as chamadas de `free` demonstram a liberação explícita das regiões.
 
-> `calloc` zera bits. Isso produz zero para os inteiros do exemplo, mas não garante, em toda implementação, ponteiros nulos ou zero de ponto flutuante. Não equivale à inicialização por tipo feita pela linguagem em todos os casos.
+> `calloc` zera *bits*. Isso produz zero para os inteiros do exemplo, mas não garante, em toda implementação, ponteiros nulos ou zero de ponto flutuante. Não equivale à inicialização por tipo feita pela linguagem em todos os casos.
 
 ### Comportamento de `realloc`:
 

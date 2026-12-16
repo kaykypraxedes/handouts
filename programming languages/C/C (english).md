@@ -233,7 +233,7 @@ An ordinary local variable without initialization has an **indeterminate value**
 
 > Zero represents “no information” only when the program adopts this convention.
 
-### Constants with `const`:
+### Constants:
 
 `const` prevents modification through an expression that treats the object as constant. For a simple variable, the value is usually supplied during initialization.
 
@@ -248,7 +248,7 @@ double acrescimo = preco * taxa;
 
 `volatile` characterizes accesses subject to the implementation's rules for volatile objects, as in certain interactions with devices. It will be revisited alongside memory and optimizations (it does not guarantee atomicity or synchronization between threads).
 
-### Size with `sizeof`:
+### `sizeof`:
 
 `sizeof` reports the size of a type or object in bytes. Its result has type `size_t`, displayed with `%zu`.
 
@@ -471,7 +471,7 @@ if (nota >= 6) {
 
 > Without braces, only the next statement belongs to the branch. Braces make grouping explicit.
 
-### `switch` and `case`:
+### `switch case`:
 
 `switch` selects an entry point identified by an integer constant. The optional `default` handles values with no match. `break` ends the `switch` (without an interruption, execution continues into the following statements - fall-through).
 
@@ -741,7 +741,7 @@ The array's name provides access to the destination without `&nome`. `%s` stops 
 
 > The absence of `'\0'` can cause functions to go beyond the array. `=` does not copy entire arrays, and `==` does not compare string contents (the corresponding operations will be introduced with `string.h`).
 
-### Structures (`struct`):
+### `struct`:
 
 A `struct` groups members of different types, each with its own storage, like a record with a code, name, and price. The definition describes the format; the variable declaration creates the object; `.` selects a member.
 
@@ -763,7 +763,7 @@ Initialization can follow the order of members or specify them by name. Assignme
 
 > A `struct`'s size can include alignment padding. Pointer members, studied later, copy addresses, not the objects pointed to.
 
-### Enumerations with `enum`:
+### `enum`:
 
 Enumerations name integer constants. Without an explicit value, the first receives zero, and the following ones receive the previous value plus one.
 
@@ -778,7 +778,7 @@ if (estado == LIGADO) {
 
 > An enumeration variable does not automatically validate whether the value corresponds to one of the declared names. These names can also be used in `switch`.
 
-### Unions with `union`:
+### `union`:
 
 The members of a `union` share storage, like a compartment that accepts different content formats, used one at a time.
 
