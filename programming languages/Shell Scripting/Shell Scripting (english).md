@@ -31,8 +31,8 @@
 - [7. Conditional Structures](#7-conditional-structures)
 - [8. Repetition Structures](#8-repetition-structures)
 - [9. Regular Expressions](#9-regular-expressions)
-- [10. `sed`](#10-sed)
-- [11. AWK](#11-awk)
+- [Appendix A. `sed`](#appendix-a-sed)
+- [Appendix B. AWK](#appendix-b-awk)
 - [Sources](#sources)
 
 ---
@@ -1255,7 +1255,7 @@ The quotes in the assignment preserve the regex as text. In the test, **`$patter
 
 ---
 
-# 10. `sed`
+# Appendix A. `sed`
 
 `sed` (stream editor) applies editing instructions to the text of a file or standard input (via pipe, for example). By default, it reads one line at a time and sends the result to standard output.
 
@@ -1447,7 +1447,7 @@ In the table, `\n` represents the internal line break. The two substitutions sha
 
 ---
 
-# 11. AWK
+# Appendix B. AWK
 
 > This chapter uses **GNU AWK (`gawk`)**. Other implementations (such as those used in BSD systems) may present feature differences. On systems where `awk` calls `gawk`, it works, in practice, as an alias of that program.
 

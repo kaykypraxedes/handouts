@@ -31,8 +31,8 @@
 - [7. Estruturas Condicionais](#7-estruturas-condicionais)
 - [8. Estruturas de Repetição](#8-estruturas-de-repetição)
 - [9. Expressões Regulares](#9-expressões-regulares)
-- [10. `sed`](#10-sed)
-- [11. AWK](#11-awk)
+- [Apêndice A. `sed`](#apêndice-a-sed)
+- [Apêndice B. AWK](#apêndice-b-awk)
 - [Fontes](#fontes)
 
 ---
@@ -1255,7 +1255,7 @@ As aspas na atribuição preservam a regex como texto. No teste, **`$padrao` fic
 
 ---
 
-# 10. `sed`
+# Apêndice A. `sed`
 
 O `sed` (*stream editor*) aplica instruções de edição ao texto de um arquivo ou da entrada padrão (via *pipe*, por exemplo). Por padrão, lê uma linha por vez e envia o resultado para a saída padrão.
 
@@ -1447,7 +1447,7 @@ Na tabela, `\n` representa a quebra de linha interna. As duas substituições d�
 
 ---
 
-# 11. AWK
+# Apêndice B. AWK
 
 > Este capítulo utiliza o **GNU AWK (`gawk`)**. Outras implementações (como as utilizadas em sistemas BSD), podem apresentar diferenças de recursos. Em sistemas nos quais `awk` chama o `gawk`, ele funciona, na prática, como um *alias* desse programa.
 
