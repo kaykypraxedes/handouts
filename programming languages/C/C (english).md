@@ -147,7 +147,7 @@ The **type** determines representable values and permitted operations. A **varia
 ### Basic Types:
 
 | Type | Use |
-|---|---|
+| --- | --- |
 | `char` | Integer type frequently used for characters. |
 | `int` | Integers. |
 | `float` | Floating-point numbers. |
@@ -205,7 +205,7 @@ printf("Nome:\tAna\nCaminho: pasta\\arquivo\nMensagem: \"Ola\"\n");
 ```
 
 | Escape | Meaning |
-|---|---|
+| --- | --- |
 | `\n` | Newline. |
 | `\t` | Horizontal tab. |
 | `\\` | Backslash. |
@@ -264,7 +264,7 @@ An **expression** combines values and operators to produce a result. Assignments
 ### Arithmetic and Conversions:
 
 | Operator | Operation | Example |
-|---|---|---|
+| --- | --- | --- |
 | `+` | Addition. | `7 + 2` -> `9`. |
 | `-` | Subtraction. | `7 - 2` -> `5`. |
 | `*` | Multiplication. | `7 * 2` -> `14`. |
@@ -315,13 +315,13 @@ int atual = ++contador;     // atual = 7; contador = 7.
 
 Comparisons produce `1` for true and `0` for false. In numeric conditions, zero is false and any other value is true.
 
-| Operators            | Relation or operation                                                     |
-| -------------------- | ------------------------------------------------------------------------- |
-| `==`, `!=`           | Equality and inequality.                                                  |
+| Operators | Relation or operation |
+| --- | --- |
+| `==`, `!=` | Equality and inequality. |
 | `<`, `<=`, `>`, `>=` | Less than, less than or equal to, greater than, greater than or equal to. |
-| `&&`                 | True when both conditions are true.                                       |
-| <code>\|\|</code>    | True when at least one condition is true.                                 |
-| `!`                  | Reverses the logical result.                                              |
+| `&&` | True when both conditions are true. |
+| <code>\|\|</code> | True when at least one condition is true. |
+| `!` | Reverses the logical result. |
 
 ```c
 int idade = 20, possui_documento = 1;
@@ -341,13 +341,13 @@ int resultado = divisor != 0 && 20 / divisor > 2;  // Does not execute the divis
 
 Each bit can be visualized as a switch. The operators act on positions in the representation of integer values.
 
-| Operator        | Operation                               |
-| --------------- | --------------------------------------- |
-| `&`             | AND: bits present in both.              |
-| <code>\|</code> | OR: bits present in at least one.       |
-| `^`             | XOR: differing bits.                    |
-| `~`             | Inversion of all bits of the type used. |
-| `<<`, `>>`      | Left and right shifts.                  |
+| Operator | Operation |
+| --- | --- |
+| `&` | AND: bits present in both. |
+| <code>\|</code> | OR: bits present in at least one. |
+| `^` | XOR: differing bits. |
+| `~` | Inversion of all bits of the type used. |
+| `<<`, `>>` | Left and right shifts. |
 
 ```c
 unsigned int a = 6, b = 3;  // Final bits: 0110 and 0011.
@@ -373,24 +373,24 @@ int maior = a > b ? a : b;  // 20.
 
 Precedence determines grouping: `2 + 3 * 4` produces `14`; `(2 + 3) * 4` produces `20`. The table runs from highest to lowest precedence; some operators will be explored later.
 
-| Group               | Operators                                                                      |
-| ------------------- | ------------------------------------------------------------------------------ |
-| Postfix             | Call `()`, index `[]`, members `.` and `->`, `x++`, `x--`.                     |
-| Unary               | `++x`, `--x`, `+`, `-`, `!`, `~`, `&`, `*`, `sizeof`, `_Alignof`.              |
-| Explicit conversion | `(tipo)`.                                                                      |
-| Multiplicative      | `*`, `/`, `%`.                                                                 |
-| Additive            | `+`, `-`.                                                                      |
-| Shifts              | `<<`, `>>`.                                                                    |
-| Relational          | `<`, `<=`, `>`, `>=`.                                                          |
-| Equality            | `==`, `!=`.                                                                    |
-| Bitwise AND         | `&`.                                                                           |
-| Bitwise XOR         | `^`.                                                                           |
-| Bitwise OR          | <code>\|</code>.                                                               |
-| Logical AND         | `&&`.                                                                          |
-| Logical OR          | <code>\|\|</code>.                                                             |
-| Conditional         | `?:`.                                                                          |
-| Assignment          | `=`, `+=`, `-=`, `*=`, `/=`, `%=`, `&=`, `^=`, <code>\|=</code>, `<<=`, `>>=`. |
-| Comma               | `,`.                                                                           |
+| Group | Operators |
+| --- | --- |
+| Postfix | Call `()`, index `[]`, members `.` and `->`, `x++`, `x--`. |
+| Unary | `++x`, `--x`, `+`, `-`, `!`, `~`, `&`, `*`, `sizeof`, `_Alignof`. |
+| Explicit conversion | `(tipo)`. |
+| Multiplicative | `*`, `/`, `%`. |
+| Additive | `+`, `-`. |
+| Shifts | `<<`, `>>`. |
+| Relational | `<`, `<=`, `>`, `>=`. |
+| Equality | `==`, `!=`. |
+| Bitwise AND | `&`. |
+| Bitwise XOR | `^`. |
+| Bitwise OR | <code>\|</code>. |
+| Logical AND | `&&`. |
+| Logical OR | <code>\|\|</code>. |
+| Conditional | `?:`. |
+| Assignment | `=`, `+=`, `-=`, `*=`, `/=`, `%=`, `&=`, `^=`, <code>\|=</code>, `<<=`, `>>=`. |
+| Comma | `,`. |
 
 Associativity resolves operators with the same precedence: `a - b - c` corresponds to `(a - b) - c`; `a = b = 0` corresponds to `a = (b = 0)`.
 
@@ -413,7 +413,7 @@ printf("Quantidade: %d; preco: %.2f; categoria: %c; desconto: 10%%\n",
 ```
 
 | Data | `printf` | `scanf` |
-|---|---|---|
+| --- | --- | --- |
 | `int` | `%d` | `%d` |
 | `unsigned int` | `%u` | `%u` |
 | `long int` | `%ld` | `%ld` |
@@ -855,7 +855,7 @@ int main(void) {
 `%p` expects `void *`, which explains the conversion in the `printf` call. The displayed format and address depend on the implementation and execution.
 
 | Expression | Meaning |
-|---|---|
+| --- | --- |
 | `numero` | Integer object. |
 | `&numero` | Address of this object. |
 | `ponteiro` | Variable storing an address. |
@@ -924,7 +924,7 @@ printf("%d\n", *ambos);  // 50.
 ```
 
 | Declaration | Reassign the pointer | Modify the data through it |
-|---|---|---|
+| --- | --- | --- |
 | `int *p` | Yes. | Yes, if the object is modifiable. |
 | `const int *p` | Yes. | No. |
 | `int *const p` | No. | Yes, if the object is modifiable. |
@@ -1092,7 +1092,7 @@ int main(void) {
 The `int matriz[][3]` parameter is adjusted to `int (*matriz)[3]`. The column count is part of the type and allows offsets to be calculated.
 
 | Declaration | Meaning |
-|---|---|
+| --- | --- |
 | `int (*p)[3]` | Pointer to an array of three integers. |
 | `int *p[3]` | Array of three pointers to integers. |
 
@@ -1247,7 +1247,7 @@ The pointer acts as an access address, while allocation provides the storage. Cr
 The examples in this summary mainly use three forms of storage duration:
 
 | Duration | Examples | Lifetime | Control over release |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | Automatic | Parameters and ordinary local variables. | Usually until leaving the corresponding block. | Managed automatically. |
 | Static | Variables outside functions and locals with `static`. | The entire execution of the program. | Does not depend on `free`. |
 | Allocated, or dynamic | Space obtained through `malloc` and `calloc`. | From allocation to deallocation. | Controlled by the program with the appropriate functions. |
@@ -1317,7 +1317,7 @@ In simple use across files, the definition `int compartilhado = 0;` appears once
 In typical implementations, a program's memory can be visualized in regions. This representation helps explain how it works, but **C does not require a single physical layout**.
 
 | Usual region | Role |
-|---|---|
+| --- | --- |
 | Code | Executable instructions of functions. |
 | Data with static storage duration | Global variables and `static` objects, often separated into initialized data and zero-initialized data areas. |
 | Read-only data | Constants and literals that the implementation chooses to place in a region protected against writing. |
@@ -1344,7 +1344,7 @@ Large automatic objects and deep recursion can exhaust the available stack. Dyna
 Automatic allocation usually serves temporary data of manageable size. Static storage duration serves data that needs to persist throughout execution. Dynamic allocation allows adjusting the reserved space to the needs and keeping data beyond the function that created it.
 
 | Situation | Usual choice |
-|---|---|
+| --- | --- |
 | A few temporary values in a function. | Automatic variables. |
 | Counter preserving state between calls. | Local `static` variable. |
 | Element count known only during execution. | Dynamic allocation, especially when the size can be large or needs to change. |
@@ -1362,7 +1362,7 @@ Fragmentation occurs when memory utilization is impaired by the division of avai
 The basic functions are declared in `stdlib.h`. Their sizes use `size_t`, and allocation functions return `void *`, automatically converted to object pointers in C.
 
 | Function | Operation |
-|---|---|
+| --- | --- |
 | `malloc(bytes)` | Reserves a region without initializing its values. |
 | `calloc(quantidade, tamanho)` | Reserves space for the elements and fills all bits with zero. |
 | `realloc(ponteiro, bytes)` | Requests another size for an allocation, preserving the content that fits within both sizes. |
@@ -1505,7 +1505,7 @@ if (dono != NULL) {
 ## Common Problems:
 
 | Problem | Cause and consequence |
-|---|---|
+| --- | --- |
 | Memory leak | Reserved space is no longer needed but is not released; losing its last address prevents recovering it through the program's normal accesses. |
 | Use-after-free | Access to an object whose lifetime has ended; undefined behavior. |
 | Double free | Two releases of the same allocation without a new valid reservation; undefined behavior. |
@@ -1529,7 +1529,7 @@ Preprocessing can be compared to preparing a document: it brings parts together,
 ## Build Stages:
 
 | Stage | Function |
-|---|---|
+| --- | --- |
 | Preprocessing | Processes directives, includes headers, and expands macros. |
 | Compilation proper | Analyzes the code and produces a target representation, usually with optimizations. |
 | Assembly | Converts assembly code into object files. |
@@ -1591,7 +1591,7 @@ Macros also do not follow the scope of C blocks. A definition remains active fro
 Conditional directives select sections while building the program. An ordinary `if` expresses a program decision; `#if` decides which code will be passed to compilation.
 
 | Directive | Role |
-|---|---|
+| --- | --- |
 | `#if expressao` | Tests a preprocessor integer expression. |
 | `#ifdef NOME` | Tests whether the macro is defined. |
 | `#ifndef NOME` | Tests whether the macro is not defined. |
@@ -1639,7 +1639,7 @@ In this case, the output contains the diagnostic and `Modo simples`. Without the
 ### Predefined Macros:
 
 | Macro | Information |
-|---|---|
+| --- | --- |
 | `__FILE__` | Source file name, as a string. |
 | `__LINE__` | Line number, as an integer constant. |
 | `__DATE__` | Date of file processing, as a string. |
@@ -1727,7 +1727,7 @@ gcc -std=c17 -Wall -Wextra -Wpedantic main.c calculos.c -o programa
 GCC also allows stopping the process at intermediate stages:
 
 | Option | Result |
-|---|---|
+| --- | --- |
 | `-E` | Preprocessed code. |
 | `-S` | Assembly code. |
 | `-c` | Object file, without linking. |
@@ -1749,7 +1749,7 @@ The compiler can calculate known values in advance, eliminate operations with no
 In GCC, options such as `-O2` enable sets of optimizations. They can increase compilation time and make step-by-step tracing harder, without guaranteeing improved performance in every program.
 
 | Stage | Examples of problems |
-|---|---|
+| --- | --- |
 | Preprocessing | Header not found or configuration rejected by `#error`. |
 | Compilation | Invalid syntax or certain type incompatibilities. |
 | Linking | Missing external definition or duplicate definition. |
@@ -1770,7 +1770,7 @@ In C, these organizations can be built by combining arrays, `structs`, pointers,
 An array keeps its elements in consecutive positions. A linked structure uses references to connect elements that can be in different regions of memory.
 
 | Organization | Advantages | Limitations |
-|---|---|---|
+| --- | --- | --- |
 | Contiguous | Direct access by index, little auxiliary data, and good proximity between elements in memory. | Insertions and removals in the middle can require shifting elements (growing a dynamic region can require reallocation). |
 | Linked | Allows connecting and disconnecting nodes without shifting the other elements. | Requires space for pointers and usually requires traversing nodes to locate a position. |
 
@@ -1820,7 +1820,7 @@ A **doubly linked** list also stores the predecessor's address, making traversal
 These structures, such as **stacks** and **queues**, primarily define an **access rule**. Both can be implemented with arrays or linked nodes.
 
 | Structure | Removal rule | Inputs: `10`, `20`, `30` | Analogy |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | Stack | Last in, first out - LIFO. | Removal: `30`, `20`, `10`. | Stack of plates: the last one placed is on top. |
 | Queue | First in, first out - FIFO. | Removal: `10`, `20`, `30`. | Waiting line: whoever arrived first is served first. |
 
@@ -1886,7 +1886,7 @@ When the tree maintains a height proportional to the logarithm of the node count
 ## Choosing the Structure:
 
 | Main need | Usual option |
-|---|---|
+| --- | --- |
 | Directly access a known position. | Array. |
 | Connect or remove elements without shifting the entire group. | Linked list, considering the cost of locating the point of change. |
 | Retrieve first what was added last. | Stack. |

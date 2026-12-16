@@ -147,7 +147,7 @@ O **tipo** determina valores representáveis e operações permitidas. Uma **var
 ### Tipos Básicos:
 
 | Tipo | Utilização |
-|---|---|
+| --- | --- |
 | `char` | Tipo inteiro utilizado frequentemente para caracteres. |
 | `int` | Números inteiros. |
 | `float` | Números em ponto flutuante. |
@@ -205,7 +205,7 @@ printf("Nome:\tAna\nCaminho: pasta\\arquivo\nMensagem: \"Ola\"\n");
 ```
 
 | Escape | Significado |
-|---|---|
+| --- | --- |
 | `\n` | Nova linha. |
 | `\t` | Tabulação horizontal. |
 | `\\` | Barra invertida. |
@@ -264,7 +264,7 @@ Uma **expressão** combina valores e operadores para produzir um resultado. Atri
 ### Aritmética e Conversões:
 
 | Operador | Operação | Exemplo |
-|---|---|---|
+| --- | --- | --- |
 | `+` | Adição. | `7 + 2` -> `9`. |
 | `-` | Subtração. | `7 - 2` -> `5`. |
 | `*` | Multiplicação. | `7 * 2` -> `14`. |
@@ -315,13 +315,13 @@ int atual = ++contador;     // atual = 7; contador = 7.
 
 Comparações produzem `1` para verdadeiro e `0` para falso. Em condições numéricas, zero é falso e qualquer outro valor é verdadeiro.
 
-| Operadores           | Relação ou operação                                     |
-| -------------------- | ------------------------------------------------------- |
-| `==`, `!=`           | Igualdade e diferença.                                  |
+| Operadores | Relação ou operação |
+| --- | --- |
+| `==`, `!=` | Igualdade e diferença. |
 | `<`, `<=`, `>`, `>=` | Menor, menor ou igual, maior, maior ou igual.           |
-| `&&`                 | Verdadeiro quando ambas as condições são verdadeiras.   |
-| <code>\|\|</code>    | Verdadeiro quando pelo menos uma condição é verdadeira. |
-| `!`                  | Inverte o resultado lógico.                             |
+| `&&` | Verdadeiro quando ambas as condições são verdadeiras. |
+| <code>\|\|</code> | Verdadeiro quando pelo menos uma condição é verdadeira. |
+| `!` | Inverte o resultado lógico. |
 
 ```c
 int idade = 20, possui_documento = 1;
@@ -341,13 +341,13 @@ int resultado = divisor != 0 && 20 / divisor > 2;  // Não executa a divisão.
 
 Cada bit pode ser visualizado como um interruptor. Os operadores atuam sobre as posições da representação de valores inteiros.
 
-| Operador        | Operação                                     |
-| --------------- | -------------------------------------------- |
-| `&`             | AND: bits presentes em ambos.                |
-| <code>\|</code> | OR: bits presentes em pelo menos um.         |
-| `^`             | XOR: bits diferentes.                        |
-| `~`             | Inversão de todos os bits do tipo utilizado. |
-| `<<`, `>>`      | Deslocamento para esquerda e direita.        |
+| Operador | Operação |
+| --- | --- |
+| `&` | AND: bits presentes em ambos. |
+| <code>\|</code> | OR: bits presentes em pelo menos um. |
+| `^` | XOR: bits diferentes. |
+| `~` | Inversão de todos os bits do tipo utilizado. |
+| `<<`, `>>` | Deslocamento para esquerda e direita. |
 
 ```c
 unsigned int a = 6, b = 3;  // Bits finais: 0110 e 0011.
@@ -373,24 +373,24 @@ int maior = a > b ? a : b;  // 20.
 
 A precedência determina o agrupamento: `2 + 3 * 4` resulta em `14`; `(2 + 3) * 4`, em `20`. A tabela segue da maior para a menor precedência; alguns operadores serão aprofundados adiante.
 
-| Grupo               | Operadores                                                                     |
-| ------------------- | ------------------------------------------------------------------------------ |
-| Pós-fixados         | Chamada `()`, índice `[]`, membros `.` e `->`, `x++`, `x--`.                   |
-| Unários             | `++x`, `--x`, `+`, `-`, `!`, `~`, `&`, `*`, `sizeof`, `_Alignof`.              |
-| Conversão explícita | `(tipo)`.                                                                      |
-| Multiplicativos     | `*`, `/`, `%`.                                                                 |
-| Aditivos            | `+`, `-`.                                                                      |
-| Deslocamentos       | `<<`, `>>`.                                                                    |
-| Relacionais         | `<`, `<=`, `>`, `>=`.                                                          |
-| Igualdade           | `==`, `!=`.                                                                    |
-| AND bit a bit       | `&`.                                                                           |
-| XOR bit a bit       | `^`.                                                                           |
-| OR bit a bit        | <code>\|</code> .                                                              |
-| AND lógico          | `&&`.                                                                          |
-| OR lógico           | <code>\|\|</code>.                                                             |
-| Condicional         | `?:`.                                                                          |
-| Atribuição          | `=`, `+=`, `-=`, `*=`, `/=`, `%=`, `&=`, `^=`, <code>\|=</code>, `<<=`, `>>=`. |
-| Vírgula             | `,`.                                                                           |
+| Grupo | Operadores |
+| --- | --- |
+| Pós-fixados | Chamada `()`, índice `[]`, membros `.` e `->`, `x++`, `x--`. |
+| Unários | `++x`, `--x`, `+`, `-`, `!`, `~`, `&`, `*`, `sizeof`, `_Alignof`. |
+| Conversão explícita | `(tipo)`. |
+| Multiplicativos | `*`, `/`, `%`. |
+| Aditivos | `+`, `-`. |
+| Deslocamentos | `<<`, `>>`. |
+| Relacionais | `<`, `<=`, `>`, `>=`. |
+| Igualdade | `==`, `!=`. |
+| AND bit a bit | `&`. |
+| XOR bit a bit | `^`. |
+| OR bit a bit | <code>\|</code> . |
+| AND lógico | `&&`. |
+| OR lógico | <code>\|\|</code>. |
+| Condicional | `?:`. |
+| Atribuição | `=`, `+=`, `-=`, `*=`, `/=`, `%=`, `&=`, `^=`, <code>\|=</code>, `<<=`, `>>=`. |
+| Vírgula | `,`. |
 
 A associatividade resolve operadores de mesma precedência: `a - b - c` corresponde a `(a - b) - c`; `a = b = 0`, a `a = (b = 0)`.
 
@@ -413,7 +413,7 @@ printf("Quantidade: %d; preco: %.2f; categoria: %c; desconto: 10%%\n",
 ```
 
 | Dado | `printf` | `scanf` |
-|---|---|---|
+| --- | --- | --- |
 | `int` | `%d` | `%d` |
 | `unsigned int` | `%u` | `%u` |
 | `long int` | `%ld` | `%ld` |
@@ -855,7 +855,7 @@ int main(void) {
 `%p` espera `void *`, justificando a conversão na chamada de `printf`. O formato e o endereço apresentados dependem da implementação e da execução.
 
 | Expressão | Significado |
-|---|---|
+| --- | --- |
 | `numero` | Objeto inteiro. |
 | `&numero` | Endereço desse objeto. |
 | `ponteiro` | Variável que armazena um endereço. |
@@ -924,7 +924,7 @@ printf("%d\n", *ambos);  // 50.
 ```
 
 | Declaração | Reatribuir o ponteiro | Alterar o dado por ele |
-|---|---|---|
+| --- | --- | --- |
 | `int *p` | Sim. | Sim, se o objeto for modificável. |
 | `const int *p` | Sim. | Não. |
 | `int *const p` | Não. | Sim, se o objeto for modificável. |
@@ -1092,7 +1092,7 @@ int main(void) {
 O parâmetro `int matriz[][3]` é ajustado para `int (*matriz)[3]`. O número de colunas integra o tipo e permite calcular os deslocamentos.
 
 | Declaração | Significado |
-|---|---|
+| --- | --- |
 | `int (*p)[3]` | Ponteiro para *array* de três inteiros. |
 | `int *p[3]` | *Array* de três ponteiros para inteiros. |
 
@@ -1247,7 +1247,7 @@ O ponteiro funciona como um endereço de acesso, enquanto a alocação fornece o
 Os exemplos deste resumo utilizam principalmente três formas de duração de armazenamento:
 
 | Duração | Exemplos | Tempo de vida | Controle da liberação |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | Automática | Parâmetros e variáveis locais comuns. | Normalmente, até sair do bloco correspondente. | Administrado automaticamente. |
 | Estática | Variáveis fora das funções e locais com `static`. | Toda a execução do programa. | Não depende de `free`. |
 | Alocada, ou dinâmica | Espaço obtido por `malloc` e `calloc`. | Da alocação à desalocação. | Controlado pelo programa com as funções apropriadas. |
@@ -1317,7 +1317,7 @@ Em um uso simples entre arquivos, a definição `int compartilhado = 0;` aparece
 Em implementações usuais, a memória de um programa pode ser visualizada por regiões. Essa representação ajuda a compreender seu funcionamento, mas **C não exige um desenho físico único**.
 
 | Região usual | Papel |
-|---|---|
+| --- | --- |
 | Código | Instruções executáveis das funções. |
 | Dados de duração estática | Variáveis globais e objetos `static`, frequentemente separados em áreas de dados inicializados e de inicialização com zero. |
 | Dados somente de leitura | Constantes e literais que a implementação decide colocar em uma região protegida contra escrita. |
@@ -1344,7 +1344,7 @@ Grandes objetos automáticos e recursão profunda podem esgotar a pilha disponí
 A alocação automática costuma atender a dados temporários e de tamanho administrável. A duração estática atende a dados que precisam persistir durante toda a execução. A dinâmica permite ajustar a reserva às necessidades e manter dados além da função que os criou.
 
 | Situação | Escolha usual |
-|---|---|
+| --- | --- |
 | Poucos valores temporários de uma função. | Variáveis automáticas. |
 | Contador que preserva estado entre chamadas. | Variável local `static`. |
 | Quantidade de elementos conhecida apenas durante a execução. | Alocação dinâmica, especialmente quando o tamanho pode ser grande ou precisa mudar. |
@@ -1362,7 +1362,7 @@ Fragmentação ocorre quando o aproveitamento da memória é prejudicado pela di
 As funções básicas estão declaradas em `stdlib.h`. Seus tamanhos utilizam `size_t`, e as funções de alocação retornam `void *`, convertido automaticamente para ponteiros de objetos em C.
 
 | Função | Operação |
-|---|---|
+| --- | --- |
 | `malloc(bytes)` | Reserva uma região sem inicializar seus valores. |
 | `calloc(quantidade, tamanho)` | Reserva espaço para os elementos e preenche todos os bits com zero. |
 | `realloc(ponteiro, bytes)` | Solicita outro tamanho para uma alocação, preservando o conteúdo que cabe em ambos os tamanhos. |
@@ -1505,7 +1505,7 @@ if (dono != NULL) {
 ## Problemas Comuns:
 
 | Problema | Causa e consequência |
-|---|---|
+| --- | --- |
 | Vazamento de memória (*memory leak*) | Uma reserva deixa de ser necessária, mas não é liberada; perder seu último endereço impede recuperá-la pelos acessos normais do programa. |
 | Uso após liberação (*use-after-free*) | Acesso a um objeto cujo tempo de vida terminou; comportamento indefinido. |
 | Liberação duplicada (*double free*) | Duas liberações da mesma alocação sem uma nova reserva válida; comportamento indefinido. |
@@ -1529,7 +1529,7 @@ O pré-processamento pode ser comparado à preparação de um documento: reúne 
 ## Etapas de Construção:
 
 | Etapa | Função |
-|---|---|
+| --- | --- |
 | Pré-processamento | Processa diretivas, inclui cabeçalhos e expande *macros*. |
 | Compilação propriamente dita | Analisa o código e produz uma representação de destino, normalmente com otimizações. |
 | Montagem | Converte código de montagem em arquivos objeto. |
@@ -1591,7 +1591,7 @@ int i = 2;
 As diretivas condicionais selecionam trechos durante a construção do programa. Um `if` comum expressa uma decisão do programa; `#if` decide qual código será encaminhado à compilação.
 
 | Diretiva | Papel |
-|---|---|
+| --- | --- |
 | `#if expressao` | Testa uma expressão inteira do pré-processador. |
 | `#ifdef NOME` | Testa se a *macro* está definida. |
 | `#ifndef NOME` | Testa se a *macro* não está definida. |
@@ -1639,7 +1639,7 @@ Nesse caso, a saída contém o diagnóstico e `Modo simples`. Sem essas opções
 ### *Macros* Predefinidas:
 
 | *Macro* | Informação |
-|---|---|
+| --- | --- |
 | `__FILE__` | Nome do arquivo-fonte, como *string*. |
 | `__LINE__` | Número da linha, como constante inteira. |
 | `__DATE__` | Data do processamento do arquivo, como *string*. |
@@ -1727,7 +1727,7 @@ gcc -std=c17 -Wall -Wextra -Wpedantic main.c calculos.c -o programa
 O GCC também permite interromper o processo em etapas:
 
 | Opção | Resultado |
-|---|---|
+| --- | --- |
 | `-E` | Código pré-processado. |
 | `-S` | Código de montagem. |
 | `-c` | Arquivo objeto, sem realizar a ligação. |
@@ -1749,7 +1749,7 @@ O compilador pode antecipar cálculos conhecidos, eliminar operações sem efeit
 No GCC, opções como `-O2` habilitam conjuntos de otimizações. Elas podem aumentar o tempo de compilação e dificultar o acompanhamento passo a passo, sem garantir melhora de desempenho em todo programa.
 
 | Momento | Exemplos de problemas |
-|---|---|
+| --- | --- |
 | Pré-processamento | Cabeçalho não encontrado ou configuração rejeitada por `#error`. |
 | Compilação | Sintaxe inválida ou certas incompatibilidades de tipos. |
 | Ligação | Definição externa ausente ou definida em duplicidade. |
@@ -1770,7 +1770,7 @@ Em C, essas organizações podem ser construídas combinando *arrays*, `structs`
 Um *array* mantém seus elementos em posições consecutivas. Uma estrutura encadeada utiliza referências para conectar elementos que podem estar em regiões diferentes da memória.
 
 | Organização | Vantagens | Limitações |
-|---|---|---|
+| --- | --- | --- |
 | Contígua | Acesso direto por índice, poucos dados auxiliares e boa proximidade entre elementos na memória. | Inserções e remoções intermediárias podem exigir deslocamentos (crescer uma região dinâmica pode exigir realocação). |
 | Encadeada | Permite conectar e desconectar nós sem deslocar os demais elementos. | Exige espaço para os ponteiros e normalmente precisa percorrer os nós para localizar uma posição. |
 
@@ -1820,7 +1820,7 @@ Uma lista **duplamente encadeada** também guarda o endereço do antecessor, fac
 Essas estruturas, como **pilhas** e **filas**, definem principalmente uma **regra de acesso**. Ambas podem ser implementadas com *arrays* ou nós encadeados.
 
 | Estrutura | Regra de retirada | Entradas: `10`, `20`, `30` | Analogia |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | Pilha | Último a entrar, primeiro a sair - *LIFO*. | Retirada: `30`, `20`, `10`. | Pilha de pratos: o último colocado fica no topo. |
 | Fila | Primeiro a entrar, primeiro a sair - *FIFO*. | Retirada: `10`, `20`, `30`. | Fila de atendimento: quem chegou antes é atendido antes. |
 
@@ -1886,7 +1886,7 @@ Quando a árvore mantém altura proporcional ao logaritmo da quantidade de nós,
 ## Escolha da Estrutura:
 
 | Necessidade principal | Opção usual |
-|---|---|
+| --- | --- |
 | Acessar diretamente uma posição conhecida. | *Array*. |
 | Conectar ou retirar elementos sem deslocar todo o conjunto. | Lista encadeada, considerando o custo de localizar o ponto da alteração. |
 | Recuperar primeiro o que foi adicionado por último. | Pilha. |

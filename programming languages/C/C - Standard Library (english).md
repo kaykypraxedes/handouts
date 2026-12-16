@@ -44,7 +44,7 @@ The fragments assume inclusion of the corresponding header and can be placed in 
 The `<stdio.h>` header groups operations on **streams**: sequences of data received or produced by the program. Three streams are available when programs run in hosted environments:
 
 | Stream | Purpose | Usual Association |
-|---|---|---|
+| --- | --- | --- |
 | `stdin` | Standard input | Keyboard |
 | `stdout` | Standard output | Terminal |
 | `stderr` | Errors and diagnostics | Terminal |
@@ -56,7 +56,7 @@ These associations can change through redirection. Thus, `printf` writes to `std
 `printf(formato, ...)` combines text and specifiers corresponding to the arguments in the same order. It returns the number of characters written or a negative value on error.
 
 | Format | Use in `printf` |
-|---|---|
+| --- | --- |
 | `%d` / `%i` | `int` in decimal |
 | `%u`, `%o`, `%x` / `%X` | `unsigned int` in decimal, octal, or hexadecimal |
 | `%ld` / `%lu` | `long` / `unsigned long` |
@@ -87,7 +87,7 @@ Width does not cut off larger values: `%4d` prints all digits of `123456`. Forma
 ## Characters and Simple Output:
 
 | Function | Operation | Return |
-|---|---|---|
+| --- | --- | --- |
 | `puts(texto)` | Writes to `stdout` and adds `\n`; does not interpret formats | Nonnegative on success; `EOF` on failure |
 | `putchar(c)` | Writes a character to `stdout` | Character written; `EOF` on failure |
 | `getchar()` | Reads a character from `stdin` | Character read; `EOF` for end of input or error |
@@ -200,7 +200,7 @@ The capacity must correspond to the available memory. `sizeof etiqueta` works be
 ### Opening Modes:
 
 | Mode | Access | If It Does Not Exist | Existing Content |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | `"r"` | Read | Fails | Preserved |
 | `"w"` | Write | Creates | Erased on opening |
 | `"a"` | Write at the end | Creates | Preserved |
@@ -217,7 +217,7 @@ The `b` character selects binary mode: `"rb"`, `"wb"`, `"ab"`, `"r+b"`, `"w+b"`,
 The work sequence is shared: **open, transfer data, check the results, and close**. The difference lies in the chosen representation and transfer functions.
 
 | Functions | Transfer | Return |
-|---|---|---|
+| --- | --- | --- |
 | `fprintf` / `fscanf` | Convert between values and text, like `printf` / `scanf` | Characters written or negative / assignment count or `EOF` |
 | `fputs` / `fgets` | Write a string / read part of a line | Nonnegative or `EOF` / buffer or `NULL` |
 | `fputc` / `fgetc` | Write / read a character | Character as `unsigned char` converted to `int`, or `EOF` |
@@ -282,7 +282,7 @@ Direct writing depends on sizes, byte order, numeric representation, and possibl
 Operations advance a position indicator, like a marker within the file. Repositioning it does not mean incrementing the `FILE *` variable.
 
 | Facility | Purpose |
-|---|---|
+| --- | --- |
 | `ftell(arquivo)` | Obtains a position indication; returns `-1L` on failure |
 | `fseek(arquivo, deslocamento, referência)` | Requests repositioning; returns `0` on success |
 | `rewind(arquivo)` | Requests the beginning and clears the error and end indicators; returns no status |
@@ -317,7 +317,7 @@ The `<stdlib.h>` header groups numeric conversions, dynamic allocation, sorting,
 Converting a string means interpreting its characters and producing a numeric value. A cast such as `(int)` does not perform this operation: converting `"120"` requires a function that interprets the text.
 
 | Function | Type Produced | Conversion Control |
-|---|---|---|
+| --- | --- | --- |
 | `atoi`, `atol`, `atoll` | `int`, `long`, `long long` | Decimal conversion without sufficient diagnostics |
 | `atof` | `double` | Conversion without sufficient diagnostics |
 | `strtol`, `strtoll` | `long`, `long long` | Base, stopping point, and range error |
@@ -399,7 +399,7 @@ This example requires the immediate end of the string, so it rejects trailing wh
 The functions below manage memory blocks whose lifetime is controlled by the program. Memory organization and the concepts of ownership and lifetime were introduced in the C handout.
 
 | Function | Operation |
-|---|---|
+| --- | --- |
 | `malloc(bytes)` | Allocates a block without initializing its contents |
 | `calloc(quantidade, tamanho)` | Allocates space for the elements and zeroes all bits |
 | `realloc(ponteiro, bytes)` | Resizes a block, possibly moving it |
@@ -456,7 +456,7 @@ After success, access must use the returned pointer: the previous pointer and an
 These functions work with arrays of different types. The program supplies the starting address, the element count, the size of each element, and a **comparison function**.
 
 | Comparator Return | Relationship between Elements |
-|---|---|
+| --- | --- |
 | Negative | First comes before second |
 | Zero | Equivalent under the chosen criterion |
 | Positive | First comes after second |
@@ -500,7 +500,7 @@ int main(void) {
 ## Integer Operations - Absolute Value and Division:
 
 | Function | Types Used | Result |
-|---|---|---|
+| --- | --- | --- |
 | `abs`, `labs`, `llabs` | `int`, `long`, `long long` | Absolute value in the same type |
 | `div`, `ldiv`, `lldiv` | `int`, `long`, `long long` | Structure with quotient and remainder |
 
@@ -575,7 +575,7 @@ The functions receive `int`, but the argument must be `EOF` or a value represent
 Classification functions return **zero when the condition is false** and **a nonzero value when it is true**. They can therefore be used directly in conditions, such as `if (isdigit(c))`.
 
 | Function | Checks whether the Character Is | True Examples |
-|---|---|---|
+| --- | --- | --- |
 | `isalpha(c)` | Letter | `'A'`, `'b'` |
 | `isdigit(c)` | Decimal digit | `'0'`, `'8'` |
 | `isalnum(c)` | Letter or decimal digit | `'A'`, `'7'` |
@@ -596,7 +596,7 @@ In the initial `"C"` locale, `isspace` recognizes space, `\t`, `\n`, `\r`, `\f`,
 ## Conversion between Uppercase and Lowercase:
 
 | Function | Operation |
-|---|---|
+| --- | --- |
 | `toupper(c)` | Returns the corresponding uppercase character, when applicable |
 | `tolower(c)` | Returns the corresponding lowercase character, when applicable |
 
@@ -672,7 +672,7 @@ printf("Comprimento: %zu; capacidade: %zu\n", strlen(texto), sizeof texto);
 Arguments follow the order **destination, source**. The functions below return the destination's address.
 
 | Function | Operation | Terminator |
-|---|---|---|
+| --- | --- | --- |
 | `strcpy(destino, origem)` | Copies the entire string | Also copies `'\0'` |
 | `strncpy(destino, origem, n)` | Writes `n` positions, copying up to the end of the source and padding with zeros | May not add `'\0'` if the source has at least `n` bytes before the terminator |
 | `strcat(destino, origem)` | Appends the source to the end of the destination | Includes `'\0'` at the end |
@@ -702,7 +702,7 @@ Limiting the copy can cause truncation. When the complete text is needed, capaci
 `strcmp(a, b)` compares strings until the first difference or the terminator. `strncmp(a, b, n)` compares at most `n` bytes, also respecting the end of the strings.
 
 | Return | Meaning |
-|---|---|
+| --- | --- |
 | Negative | `a` comes before `b` in byte order |
 | Zero | Equivalent content in the compared part |
 | Positive | `a` comes after `b` in byte order |
@@ -720,7 +720,7 @@ The comparison distinguishes uppercase from lowercase and interprets bytes as `u
 ## Searching for Characters and Substrings:
 
 | Function | Searches for |
-|---|---|
+| --- | --- |
 | `strchr(texto, c)` | First occurrence of the character |
 | `strrchr(texto, c)` | Last occurrence of the character |
 | `strstr(texto, trecho)` | First occurrence of the substring |
@@ -744,7 +744,7 @@ Printing continues until the original terminator. If the intention is to modify 
 The `mem...` functions do not interpret strings or stop at `'\0'`. Their limits are expressed in **bytes**, allowing work with arrays and other memory representations.
 
 | Function | Operation |
-|---|---|
+| --- | --- |
 | `memcpy(destino, origem, n)` | Copies `n` bytes; regions must not overlap |
 | `memmove(destino, origem, n)` | Copies `n` bytes, allowing overlap |
 | `memset(destino, valor, n)` | Fills `n` bytes with the value converted to `unsigned char` |
@@ -782,7 +782,7 @@ The names are defined through `typedef`: they correspond to integer types provid
 ## Exact Width:
 
 | Signed | Unsigned | Width |
-|---|---|---|
+| --- | --- | --- |
 | `int8_t` | `uint8_t` | 8 bits |
 | `int16_t` | `uint16_t` | 16 bits |
 | `int32_t` | `uint32_t` | 32 bits |
@@ -795,7 +795,7 @@ For example, `int8_t` represents values from `-128` to `127`, while `uint8_t` re
 ## Other Families:
 
 | Family | Purpose | Example |
-|---|---|---|
+| --- | --- | ---|
 | `int_leastN_t` / `uint_leastN_t` | Smallest available size with at least `N` bits | `uint_least16_t` |
 | `int_fastN_t` / `uint_fastN_t` | Type chosen by the implementation to favor operations with at least `N` bits | `int_fast32_t` |
 | `intmax_t` / `uintmax_t` | Represent any value of signed / unsigned integer types | `uintmax_t` |
@@ -845,7 +845,7 @@ The examples use `<math.h>` and `<stdio.h>`. Calculations follow the precision a
 ## Powers, Roots, and Logarithms:
 
 | Function | Operation |
-|---|---|
+| --- | --- |
 | `pow(x, y)` | Power with base `x` and exponent `y` |
 | `sqrt(x)` / `cbrt(x)` | Square / cube root |
 | `exp(x)` | Exponential with base `e` |
@@ -868,7 +868,7 @@ printf("Hipotenusa: %.1f\n", hypot(3.0, 4.0)); // 5.0
 The functions below still return floating point, even when the result has an integer value.
 
 | Function | Criterion | For `2.7` | For `-2.7` |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | `floor(x)` | Nearest integer toward negative infinity | `2.0` | `-3.0` |
 | `ceil(x)` | Nearest integer toward positive infinity | `3.0` | `-2.0` |
 | `trunc(x)` | Discards the fractional part, toward zero | `2.0` | `-2.0` |
@@ -891,7 +891,7 @@ The `%` operator is reserved for integers. `fmod` allows working with fractional
 ## Trigonometry:
 
 | Functions | Operation |
-|---|---|
+| --- | --- |
 | `sin(x)`, `cos(x)`, `tan(x)` | Sine, cosine, and tangent; argument in radians |
 | `asin(x)`, `acos(x)`, `atan(x)` | Inverse functions; result in radians |
 | `atan2(y, x)` | Angle of the direction `(x, y)`, accounting for the quadrant |
@@ -912,7 +912,7 @@ Converting degrees to radians multiplies by `pi / 180`; the reverse operation mu
 Some operations impose restrictions: `sqrt` requires a nonnegative argument for a real result, logarithms require a positive argument, and `asin`/`acos` receive values between `-1` and `1`.
 
 | Macro | Checks whether the Value Is |
-|---|---|
+| --- | --- |
 | `isfinite(x)` | Finite, neither infinite nor NaN |
 | `isinf(x)` | Infinite |
 | `isnan(x)` | NaN (Not a Number) |
@@ -944,7 +944,7 @@ The function does not automatically discover how many arguments it received or t
 ## Main Facilities:
 
 | Facility | Purpose |
-|---|---|
+| --- | --- |
 | `va_list` | Type maintaining the argument access state |
 | `va_start(lista, ultimo)` | Initializes access; `ultimo` is the last named parameter |
 | `va_arg(lista, tipo)` | Obtains the next argument in the specified type and advances reading |
@@ -1008,7 +1008,7 @@ Each initialization with `va_start` or `va_copy` requires a corresponding `va_en
 In C17, `<stdbool.h>` provides more readable names for representing logical conditions. The fundamental type is `_Bool`; the header defines macros for its use.
 
 | Macro | Expansion in C17 |
-|---|---|
+| --- | --- |
 | `bool` | `_Bool` |
 | `true` | Integer constant `1` |
 | `false` | Integer constant `0` |
