@@ -16,7 +16,7 @@
 - [1. Limites e Continuidade](#1-limites-e-continuidade)
 - [2. Derivadas](#2-derivadas)
 - [3. Integrais](#3-integrais)
-- [Apêndice A. Deduções Complementares](#apêndice-a-deduções-complementares)
+- [Apêndice A. Deduções Complementares](#apendice-a-deducoes-complementares)
 - [Fontes](#fontes)
 
 ---
@@ -1007,7 +1007,7 @@ $$
 $$
 
 ---
-
+<a name="apendice-a-deducoes-complementares"></a>
 # Apêndice A. Deduções Complementares
 
 > As deduções abaixo complementam as regras usadas na apostila. Podem ser consultadas separadamente, sem interromper a sequência dos capítulos.

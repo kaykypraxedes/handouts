@@ -13,16 +13,16 @@
 
 # Sumário
 
-- [0. Introdução](#0-introdução)
-- [1. Esquema Elétrico](#1-esquema-elétrico)
-- [2. Esquema Lógico](#2-esquema-lógico)
+- [0. Introdução](#0-introducao)
+- [1. Esquema Elétrico](#1-esquema-eletrico)
+- [2. Esquema Lógico](#2-esquema-logico)
 - [3. Quadros](#3-quadros)
 - [4. Funcionamento](#4-funcionamento)
-- [Apêndice A. Desenvolvimento e Simulação](#apêndice-a-desenvolvimento-e-simulação)
+- [Apêndice A. Desenvolvimento e Simulação](#apendice-a-desenvolvimento-e-simulacao)
 - [Fontes](#fontes)
 
 ---
-
+<a name="0-introducao"></a>
 # 0. Introdução
 
 > Esta apostila utiliza o **CAN clássico**, com a camada física de alta velocidade, como referência.
@@ -69,7 +69,7 @@ Um **quadro** (*frame*) é a mensagem organizada no formato do protocolo, com id
 > O **CAN FD** amplia a carga útil para até 64 *bytes* e permite uma taxa maior durante parte do quadro.
 
 ---
-
+<a name="1-esquema-eletrico"></a>
 # 1. Esquema Elétrico
 
 A conexão de um nó ao barramento envolve o processamento da aplicação, o controlador CAN e o *transceiver*. Cada parte cuida de uma etapa da comunicação.
@@ -137,7 +137,7 @@ A compatibilidade das tensões dos pinos digitais precisa ser verificada no comp
 > A isolação galvânica exige componentes ou circuitos próprios. O projeto também precisa manter as diferenças de potencial entre os nós dentro dos limites suportados pelas interfaces.
 
 ---
-
+<a name="2-esquema-logico"></a>
 # 2. Esquema Lógico
 
 O CAN representa os *bits* por dois estados do barramento, chamados **dominante** e **recessivo**. Esses nomes indicam o resultado quando vários nós tentam transmitir ao mesmo tempo.
@@ -394,7 +394,7 @@ Essa progressão ajuda a limitar o impacto de um nó com problemas sobre os dema
 Se houver falha, o tratamento de erros pode interromper esse percurso e provocar uma nova tentativa de transmissão.
 
 ---
-
+<a name="apendice-a-desenvolvimento-e-simulacao"></a>
 # Apêndice A. Desenvolvimento e Simulação
 
 ## *Frameworks* e *Drivers*

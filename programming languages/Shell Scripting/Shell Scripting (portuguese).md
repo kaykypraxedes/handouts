@@ -21,22 +21,22 @@
 
 # Sumário
 
-- [0. Conceitos Básicos](#0-conceitos-básicos)
+- [0. Conceitos Básicos](#0-conceitos-basicos)
 - [1. Processamento de Texto](#1-processamento-de-texto)
 - [2. Sistema de Arquivos](#2-sistema-de-arquivos)
 - [3. Processos](#3-processos)
-- [4. Entradas, Saídas e Redirecionamentos](#4-entradas-saídas-e-redirecionamentos)
-- [5. Expansões](#5-expansões)
-- [6. Variáveis e Parâmetros](#6-variáveis-e-parâmetros)
+- [4. Entradas, Saídas e Redirecionamentos](#4-entradas-saidas-e-redirecionamentos)
+- [5. Expansões](#5-expansoes)
+- [6. Variáveis e Parâmetros](#6-variaveis-e-parametros)
 - [7. Estruturas Condicionais](#7-estruturas-condicionais)
-- [8. Estruturas de Repetição](#8-estruturas-de-repetição)
-- [9. Expressões Regulares](#9-expressões-regulares)
-- [Apêndice A. `sed`](#apêndice-a-sed)
-- [Apêndice B. AWK](#apêndice-b-awk)
+- [8. Estruturas de Repetição](#8-estruturas-de-repeticao)
+- [9. Expressões Regulares](#9-expressoes-regulares)
+- [Apêndice A. `sed`](#apendice-a-sed)
+- [Apêndice B. AWK](#apendice-b-awk)
 - [Fontes](#fontes)
 
 ---
-
+<a name="0-conceitos-basicos"></a>
 # 0. Conceitos Básicos
 
 > Este resumo utiliza **Bash em GNU/*Linux***. Os comandos de sistema podem variar conforme a distribuição; recursos próprios do Bash não estão necessariamente disponíveis em outras *shells* ou ao executar um arquivo com `sh`. 
@@ -501,7 +501,7 @@ Um programa pode tratar ou ignorar vários sinais, mas não `SIGKILL` (`kill -KI
 - `wait {PID ou %job}` - Aguarda o término de um processo filho ou trabalho e retorna seu *status*. Sem argumento, aguarda todos os trabalhos em segundo plano da *shell*.
 
 ---
-
+<a name="4-entradas-saidas-e-redirecionamentos"></a>
 # 4. Entradas, Saídas e Redirecionamentos
 
 ## Entrada e Saída Padrão:
@@ -562,7 +562,7 @@ Sem proteção no delimitador, o bloco permite expansão de parâmetros, substit
 > `<<-` realiza a mesma função, mas remove tabulações do início das linhas do bloco e do delimitador final (não remove espaços comuns).
 
 ---
-
+<a name="5-expansoes"></a>
 # 5. Expansões
 
 Antes de executar um comando, a *shell* reconhece a estrutura da linha e realiza **expansões**, substituindo certas expressões por valores, resultados ou nomes de arquivos. Só depois entrega os argumentos já “mastigados” ao programa.
@@ -664,7 +664,7 @@ Aspas e *escapes* controlam quais caracteres conservam seu significado especial 
 > Uma barra invertida imediatamente antes de uma quebra de linha permite continuar o comando na linha seguinte, fora de aspas simples. Já sequências como `\n` dependem de quem as interpreta: `printf 'Linha 1\nLinha 2\n'` produz duas linhas. No Bash, `echo -e` também interpreta essas sequências, mas o comportamento de `echo` varia com opções e implementação.
 
 ---
-
+<a name="6-variaveis-e-parametros"></a>
 # 6. Variáveis e Parâmetros
 
 Variáveis associam um nome a um valor, que pode ser recuperado com `${nome}` ou `$nome`. As chaves delimitam onde o nome termina: `${nome}_copia` utiliza a variável `nome`, enquanto `$nome_copia` procura uma variável chamada `nome_copia`.
@@ -974,7 +974,7 @@ O *status* de uma lista com `&&` ou `||` é o do último comando efetivamente ex
 > `a && b || c` não equivale a um `if/else` geral: `c` também executa quando `a` tem sucesso, mas `b` falha. Quando a intenção é escolher entre dois ramos, `if/else` torna essa decisão explícita.
 
 ---
-
+<a name="8-estruturas-de-repeticao"></a>
 # 8. Estruturas de Repetição
 
 Executam um bloco de comandos várias vezes, percorrendo uma lista ou avaliando uma condição. No Bash, `for`, `while`, `until` e `select` delimitam o corpo com **`do`** e **`done`**.
@@ -1094,7 +1094,7 @@ done
 > **`PS3`** é a variável da *shell* que define o *prompt* do `select`, cujo valor padrão é `#? `. Não precisa ser exportada. O menu e o *prompt* são escritos na saída de erro; a escolha é lida da entrada padrão.
 
 ---
-
+<a name="9-expressoes-regulares"></a>
 # 9. Expressões Regulares
 
 Uma **expressão regular** (*regex*) descreve um padrão de texto: letras esperadas, posições, alternativas e repetições. É como definir um conjunto de textos possíveis, onde uma sequência que atende às regras **corresponde** à expressão. Ferramentas como `grep`, `sed` e `awk` utilizam esses padrões para buscar ou transformar texto.
@@ -1254,7 +1254,7 @@ fi
 As aspas na atribuição preservam a regex como texto. No teste, **`$padrao` fica sem aspas** para que seus operadores sejam interpretados como regex; `"$padrao"` faria uma comparação literal com o conteúdo expandido. Nesse contexto, não ocorre separação de palavras nem expansão de nomes de arquivos.
 
 ---
-
+<a name="apendice-a-sed"></a>
 # Apêndice A. `sed`
 
 O `sed` (*stream editor*) aplica instruções de edição ao texto de um arquivo ou da entrada padrão (via *pipe*, por exemplo). Por padrão, lê uma linha por vez e envia o resultado para a saída padrão.
@@ -1446,7 +1446,7 @@ Na tabela, `\n` representa a quebra de linha interna. As duas substituições d�
 > `H` e `G` acrescentam a quebra mesmo que o destino esteja vazio. Para acumular linhas sem começar com uma linha vazia, use `h` para guardar a primeira e `H` para acrescentar as seguintes. O comando isolado `g` recupera a reserva. O `g` ao final de `s/padrão/texto/g` indica substituição global.
 
 ---
-
+<a name="apendice-b-awk"></a>
 # Apêndice B. AWK
 
 > Este capítulo utiliza o **GNU AWK (`gawk`)**. Outras implementações (como as utilizadas em sistemas BSD), podem apresentar diferenças de recursos. Em sistemas nos quais `awk` chama o `gawk`, ele funciona, na prática, como um *alias* desse programa.

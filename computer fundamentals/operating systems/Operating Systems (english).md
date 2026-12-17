@@ -983,6 +983,8 @@ The **working set** is the set of distinct pages the process used during a recen
 
 If active processes repeatedly need more pages than fit in RAM, the system can spend much of its time evicting and reloading pages it still needs. This is called **thrashing**. A program can reduce its working set by processing part of the data at a time. The OS can reduce the number of tasks competing for memory at once so the remaining tasks can make progress.
 
+---
+
 # 5. Input and Output
 
 ## Devices and Controllers:
@@ -1051,6 +1053,8 @@ If the data needs to come from the SSD, the same request follows these steps on 
 4. **Return.** When the task resumes, the kernel can finish copying the data into the application's buffer and return the number of bytes read.
 
 The size and order of requests affect their cost. Reading **4 KiB at once** or making **4096 one-byte calls** retrieves the same amount of data. In the second case, the program enters and leaves the kernel thousands of times. If the data is already in the file cache, the kernel can handle those calls without new physical reads. When investigating a slow read, it helps to distinguish three measurements: **how many calls the program made, how many bytes it transferred, and how often it had to wait for the device**.
+
+---
 
 # 6. Files
 
@@ -1123,6 +1127,8 @@ Writing a file can require several changes, such as writing its contents, updati
 A **file system check** looks for such inconsistencies by comparing directories, metadata, and free-space records. File systems such as ext4 also use a **journal** to record metadata changes before applying them in their final locations. After a failure, the system checks the journal to recover a consistent state. The most recent contents that were only in RAM may be lost.
 
 > Some systems use **copy-on-write**. They write modified blocks to another location before updating the references to point to the new version.
+
+---
 
 # 7. Security
 

@@ -21,20 +21,20 @@ ______            _                   _
 
 # Sumário
 
-- [0. Conceitos Básicos](#0-conceitos-básicos)
+- [0. Conceitos Básicos](#0-conceitos-basicos)
 - [1. Modelo de Camadas](#1-modelo-de-camadas)
-- [2. Camada Física](#2-camada-física)
+- [2. Camada Física](#2-camada-fisica)
 - [3. Camada de Enlace](#3-camada-de-enlace)
 - [4. Camada de Rede](#4-camada-de-rede)
 - [5. Camada de Transporte](#5-camada-de-transporte)
-- [6. Camada de Aplicação](#6-camada-de-aplicação)
-- [Apêndice A. Arquitetura Prática de Redes](#apêndice-a-arquitetura-prática-de-redes)
-- [Apêndice B. Modelo OSI](#apêndice-b-modelo-osi)
-- [Apêndice C. Comandos Importantes](#apêndice-c-comandos-importantes)
+- [6. Camada de Aplicação](#6-camada-de-aplicacao)
+- [Apêndice A. Arquitetura Prática de Redes](#apendice-a-arquitetura-pratica-de-redes)
+- [Apêndice B. Modelo OSI](#apendice-b-modelo-osi)
+- [Apêndice C. Comandos Importantes](#apendice-c-comandos-importantes)
 - [Fontes](#fontes)
 
 ---
-
+<a name="0-conceitos-basicos"></a>
 # 0. Conceitos Básicos
 
 > O que é uma rede de computadores e como ela permite que dispositivos troquem informações e compartilhem recursos?
@@ -185,7 +185,7 @@ No modelo de cinco camadas, protocolos e bibliotecas usados pelas aplicações p
 > O OSI permaneceu como modelo de referência (perdeu espaço para o TCP/IP, que já estava em uso enquanto os padrões do OSI ainda eram discutidos). A complexidade da suíte também dificultou sua adoção (mais burocracia e *overhead* mesmo em operações simples, onde a velocidade é mais importante). Recursos interessantes dessa camada foram adotados em partes em protocolos específicos da camadas de transporte e da camada de aplicação (como a criptografia no HTTPS). O Apêndice B detalha como o OSI as organiza.
 
 ---
-
+<a name="2-camada-fisica"></a>
 # 2. Camada Física
 
 > Como é possível enviar uma mensagem de um ponto a outro? Como o receptor reconhece e interpreta essa mensagem? O que pode atrapalhar a transmissão?
@@ -889,7 +889,7 @@ O **controle de congestionamento** ajusta o envio às condições da **rede**. O
 > Já sabemos como os dados chegam ao processo certo. Agora, como as aplicações interpretam o que recebem?
 
 ---
-
+<a name="6-camada-de-aplicacao"></a>
 # 6. Camada de Aplicação
 
 Como duas aplicações combinam o formato e o significado das mensagens? Por exemplo, como um navegador pede uma página e entende a resposta do servidor?
@@ -1006,7 +1006,7 @@ O **SNMP** (*Simple Network Management Protocol*) permite consultar informaçõe
 Em uma **consulta**, o gerente solicita um valor e o agente responde. Em uma **notificação**, o equipamento toma a iniciativa: pode enviar um *trap* quando uma interface perde o enlace. O gerente normalmente recebe notificações na porta `162/UDP`.
 
 ---
-
+<a name="apendice-a-arquitetura-pratica-de-redes"></a>
 # Apêndice A. Arquitetura Prática de Redes
 
 > Como os equipamentos e protocolos de uma rede realizam na prática as funções descritas nos modelos de camadas?
@@ -1555,7 +1555,7 @@ Uma estação de gerenciamento acompanha a interface de índice `2` de um rotead
 O gerente pode então consultar `ifOperStatus.2` novamente para verificar o estado atual. O *trap* informa que ocorreu uma mudança; a consulta mostra qual é o estado no momento da resposta.
 
 ---
-
+<a name="apendice-b-modelo-osi"></a>
 # Apêndice B. Modelo OSI
 
 A ISO desenvolveu o **modelo OSI** (*Open Systems Interconnection*) para orientar a criação de padrões que permitissem a comunicação entre sistemas de diferentes fabricantes. O modelo organiza essa comunicação em sete camadas. Da mesma forma que o modelo TCP/IP, cada camada oferece um serviço à camada superior e utiliza os serviços da camada inferior.
@@ -1574,7 +1574,7 @@ As três primeiras camadas - **Física**, **Enlace**, **Rede** e **Transporte** 
 > No modelo de cinco camadas usado nesta apostila, o Transporte continua responsável pela comunicação fim a fim. As funções que o OSI distribui entre **Sessão**, **Apresentação** e **Aplicação** ficam reunidas na camada de Aplicação e podem ser realizadas pelos próprios programas, por protocolos ou por bibliotecas.
 
 ---
-
+<a name="apendice-c-comandos-importantes"></a>
 # Apêndice C. Comandos Importantes
 
 > Nos modelos de sintaxe, **os elementos entre chaves indicam valores a substituir**. Digite o valor sem as chaves. `{opções}` e `{função}` indicam modificadores opcionais; a descrição principal apresenta o comportamento sem eles, considerando os argumentos indicados. Os demais elementos entre chaves são obrigatórios na forma apresentada.

@@ -17,10 +17,10 @@
 - [2. Sistemas Lineares](#2-sistemas-lineares)
 - [3. Vetores](#3-vetores)
 - [4. Retas e Planos](#4-retas-e-planos)
-- [5. Espaços e Subespaços](#5-espaços-e-subespaços)
-- [6. Autovalores e Diagonalização](#6-autovalores-e-diagonalização)
-- [Apêndice A. Deduções Complementares](#apêndice-a-deduções-complementares)
-- [Apêndice B. Seções Cônicas](#apêndice-b-seções-cônicas)
+- [5. Espaços e Subespaços](#5-espacos-e-subespacos)
+- [6. Autovalores e Diagonalização](#6-autovalores-e-diagonalizacao)
+- [Apêndice A. Deduções Complementares](#apendice-a-deducoes-complementares)
+- [Apêndice B. Seções Cônicas](#apendice-b-secoes-conicas)
 
 ---
 
@@ -742,7 +742,7 @@ $$
 > O Apêndice B, *Seções Cônicas*, retoma a distância de ponto a reta para definir a parábola a partir de seu foco e de sua diretriz.
 
 ---
-
+<a name="5-espacos-e-subespacos"></a>
 # 5. Espaços e Subespaços
 
 ## Combinação Linear:
@@ -912,7 +912,7 @@ $$
 $$
 
 ---
-
+<a name="6-autovalores-e-diagonalizacao"></a>
 # 6. Autovalores e Diagonalização
 
 ## Autovalores e Autovetores:
@@ -1079,7 +1079,7 @@ Ambas têm polinômio característico $(2-\lambda)^2$. A diferença aparece ao p
 Para $C$, todos os autovetores são múltiplos de $(1,0)$. Por mais que escolhamos dois deles, as colunas de $P$ serão dependentes. É a dimensão do autoespaço que explica por que a diagonalização falha nesse caso.
 
 ---
-
+<a name="apendice-a-deducoes-complementares"></a>
 # Apêndice A. Deduções Complementares
 
 As seções deste apêndice seguem os nomes dos capítulos. Cada dedução parte da definição usada no texto principal e chega à propriedade ou fórmula que se deseja justificar.
@@ -1321,7 +1321,7 @@ $$
 Esse é precisamente o sistema $A\vec p_1=\lambda_1\vec p_1$. O mesmo vale para a segunda coluna. Se os autovetores formam uma base, $P$ é inversível e podemos passar de $AP=PD$ para $P^{-1}AP=D$. O argumento vale em qualquer ordem, uma coluna por vez.
 
 ---
-
+<a name="apendice-b-secoes-conicas"></a>
 # Apêndice B. Seções Cônicas
 
 Uma superfície cônica de duas folhas pode ser cortada por um plano. Conforme a inclinação do corte, a curva obtida pode ser uma **parábola**, uma **elipse** ou uma **hipérbole**. Vamos descrever essas curvas no plano pelas distâncias de um ponto variável $P$ a elementos fixos.

@@ -13,14 +13,14 @@
 
 # Sumário
 
-- [0. Conceitos Básicos](#0-conceitos-básicos)
-- [1. Comandos Básicos](#1-comandos-básicos)
+- [0. Conceitos Básicos](#0-conceitos-basicos)
+- [1. Comandos Básicos](#1-comandos-basicos)
 - [2. *Branches* e Mesclagem](#2-branches-e-mesclagem)
-- [3. Repositórios Remotos](#3-repositórios-remotos)
+- [3. Repositórios Remotos](#3-repositorios-remotos)
 - [Fontes](#fontes)
 
 ---
-
+<a name="0-conceitos-basicos"></a>
 # 0. Conceitos Básicos
 
 ## Git e Controle de Versões:
@@ -88,7 +88,7 @@ A opção `--global` aplica a configuração ao usuário atual. Para usar outra 
 - `git config --list` - Lista as configurações aplicáveis. `--show-origin` também mostra de qual arquivo cada uma veio.
 
 ---
-
+<a name="1-comandos-basicos"></a>
 # 1. Comandos Básicos
 
 ## Estrutura dos Comandos:
@@ -373,7 +373,7 @@ São alternativas: escolha apenas uma para o arquivo, confira e execute `git add
 O cancelamento pode não reconstruir edições que já estavam pendentes antes do início; por isso, a preparação anterior ao *merge* é importante.
 
 ---
-
+<a name="3-repositorios-remotos"></a>
 # 3. Repositórios Remotos
 
 ## Repositório Local e Remoto:

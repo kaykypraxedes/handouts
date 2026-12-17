@@ -14,16 +14,16 @@
 
 # Sumário
 
-- [0. Características Básicas da Linguagem](#0-características-básicas-da-linguagem)
+- [0. Características Básicas da Linguagem](#0-caracteristicas-basicas-da-linguagem)
 - [1. Fundamentos da Linguagem](#1-fundamentos-da-linguagem)
-- [2. Programação Orientada a Objetos](#2-programação-orientada-a-objetos)
-- [3. Memória, Tempo de Vida e Recursos](#3-memória-tempo-de-vida-e-recursos)
-- [4. Pré-processamento, Compilação e Ligação](#4-pré-processamento-compilação-e-ligação)
-- [Apêndice A. Introdução aos *Templates*](#apêndice-a-introdução-aos-templates)
+- [2. Programação Orientada a Objetos](#2-programacao-orientada-a-objetos)
+- [3. Memória, Tempo de Vida e Recursos](#3-memoria-tempo-de-vida-e-recursos)
+- [4. Pré-processamento, Compilação e Ligação](#4-pre-processamento-compilacao-e-ligacao)
+- [Apêndice A. Introdução aos *Templates*](#apendice-a-introducao-aos-templates)
 - [Fontes](#fontes)
 
 ---
-
+<a name="0-caracteristicas-basicas-da-linguagem"></a>
 # 0. Características Básicas da Linguagem
 
 > Esta apostila utiliza o **C++20** como referência.
@@ -1034,7 +1034,7 @@ As chamadas `medidas::area_circulo(2.0)`, `area_circulo(2.0)` e `med::area_circu
 A declaração equivalente com `typedef` é `typedef unsigned long Contador;`.
 
 ---
-
+<a name="2-programacao-orientada-a-objetos"></a>
 # 2. Programação Orientada a Objetos
 
 A **Programação Orientada a Objetos** (POO) permite organizar um programa em torno de objetos que possuem características e comportamentos próprios. Uma conta bancária, por exemplo, possui um saldo e admite operações como depósitos e retiradas.
@@ -1716,7 +1716,7 @@ Funções `friend` também podem ser utilizadas independentemente da sobrecarga 
 > Esse acesso pode ser concedido a uma classe inteira com `friend class Nome;`. Ela não é automaticamente recíproca, transitiva ou herdada.
 
 ---
-
+<a name="3-memoria-tempo-de-vida-e-recursos"></a>
 # 3. Memória, Tempo de Vida e Recursos
 
 Uma função pode criar uma turma, preencher seus dados e devolvê-la ao chamador. Ao terminar a função, suas variáveis locais comuns deixam de existir. Para entender quais dados continuam disponíveis, é preciso distinguir o espaço reservado, os objetos que o utilizam e a responsabilidade pela liberação.
@@ -2190,7 +2190,7 @@ O nome **Regra do Zero** faz referência à quantidade de funções especiais qu
 > A escolha dos membros também determina as operações disponíveis para a classe. Se um dos membros fosse um `std::unique_ptr`, a cópia automática da classe ficaria indisponível, preservando a propriedade exclusiva do recurso.
 
 ---
-
+<a name="4-pre-processamento-compilacao-e-ligacao"></a>
 # 4. Pré-processamento, Compilação e Ligação
 
 Nos exemplos anteriores, um único arquivo `.cpp` reunia a função `main` e as definições utilizadas pelo programa. Em um projeto com vários arquivos, a definição de uma classe pode ser compartilhada entre eles, enquanto seus métodos podem ser implementados e compilados separadamente.
@@ -2526,7 +2526,7 @@ Uma alteração em um cabeçalho pode exigir a recompilação de vários arquivo
 > No GCC, `-O2` habilita um conjunto de otimizações e `-g` acrescenta informações para depuração. As otimizações podem eliminar operações ou reorganizar instruções, dificultando o acompanhamento passo a passo. A construção bem-sucedida não garante a correção do programa.
 
 ---
-
+<a name="apendice-a-introducao-aos-templates"></a>
 # Apêndice A. Introdução aos *Templates*
 
 A **programação genérica** permite escrever funções e classes cujo funcionamento pode ser aplicado a diferentes tipos de dados. Em C++, um dos principais recursos utilizados para essa finalidade são os ***templates*** (modelos).

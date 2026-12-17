@@ -21,18 +21,18 @@
 
 # Sumário
 
-- [0. Conceitos Básicos](#0-conceitos-básicos)
+- [0. Conceitos Básicos](#0-conceitos-basicos)
 - [1. Arquitetura](#1-arquitetura)
 - [2. Tarefas](#2-tarefas)
-- [3. Comunicação](#3-comunicação)
-- [4. Memória](#4-memória)
-- [5. Entrada e Saída](#5-entrada-e-saída)
+- [3. Comunicação](#3-comunicacao)
+- [4. Memória](#4-memoria)
+- [5. Entrada e Saída](#5-entrada-e-saida)
 - [6. Arquivos](#6-arquivos)
-- [7. Segurança](#7-segurança)
+- [7. Segurança](#7-seguranca)
 - [Fontes](#fontes)
 
 ---
-
+<a name="0-conceitos-basicos"></a>
 # 0. Conceitos Básicos
 
 ## O que é um Sistema Operacional:
@@ -364,7 +364,7 @@ A tarefa que possui o recurso pode **herdar temporariamente a prioridade** da ta
 > A herança reduz o atraso causado por tarefas intermediárias, mas não elimina o tempo necessário para liberar o recurso nem resolve impasses por si só.
 
 ---
-
+<a name="3-comunicacao"></a>
 # 3. Comunicação
 
 **Comunicação** permite trocar informações; **sincronização** coordena a ordem das operações e o acesso aos recursos. *Threads* de um processo podem usar a memória que já compartilham, enquanto processos separados recorrem a mecanismos como canais de mensagens ou memória compartilhada autorizada pelo SO.
@@ -679,7 +679,7 @@ Recuperar pode exigir restaurar estados ou descartar trabalho, com custo elevado
 > No **impasse**, as dependências impedem o progresso das tarefas envolvidas. Na **inanição**, uma tarefa é continuamente preterida enquanto outras avançam. No ***livelock***, as tarefas continuam ativas, mas suas tentativas de reação não produzem progresso útil.
 
 ---
-
+<a name="4-memoria"></a>
 # 4. Memória
 
 ## O que é Memória:
@@ -981,6 +981,8 @@ O **conjunto de trabalho** é o conjunto de páginas distintas que o processo us
 
 Se os processos ativos precisarem repetidamente de mais páginas do que cabem na RAM, o sistema pode gastar boa parte do tempo retirando e trazendo de volta páginas ainda necessárias. Esse fenômeno é o ***thrashing***. Do lado do programa, processar uma parte dos dados por vez pode reduzir o conjunto de trabalho. Do lado do SO, reduzir a quantidade de tarefas que disputam memória ao mesmo tempo pode permitir que as restantes voltem a progredir.
 
+---
+<a name="5-entrada-e-saida"></a>
 # 5. Entrada e Saída
 
 ## Dispositivos e Controladores:
@@ -1049,6 +1051,8 @@ Se o trecho precisar vir do SSD, acompanhe o mesmo pedido em um sistema que usa 
 4. **Retorno.** Quando a tarefa retoma a execução, o núcleo pode concluir a cópia para o *buffer* da aplicação e retornar a quantidade lida.
 
 O tamanho e a ordem dos pedidos mudam o custo. Ler **4 KiB de uma vez** ou fazer **4096 chamadas de um *byte*** permite obter o mesmo volume de dados, mas, no segundo caso, o programa entra e sai do núcleo milhares de vezes. Se os dados já estiverem na *cache* de arquivos, essas chamadas podem ser atendidas sem novas leituras físicas. Por isso, ao investigar uma leitura lenta, vale distinguir três medidas: **quantas chamadas o programa fez, quantos *bytes* movimentou e quantas vezes precisou esperar pelo dispositivo**.
+
+---
 
 # 6. Arquivos
 
@@ -1122,6 +1126,8 @@ A **verificação do sistema de arquivos** procura essas inconsistências compar
 
 > Alguns sistemas usam **cópia na escrita** (*copy-on-write*). Os blocos alterados são gravados em outro local antes que as referências passem a apontar para a nova versão.
 
+---
+<a name="7-seguranca"></a>
 # 7. Segurança
 
 ## O que o SO Protege:

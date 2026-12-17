@@ -19,21 +19,21 @@
 
 # Sumário
 
-- [0. Conceitos Básicos](#0-conceitos-básicos)
+- [0. Conceitos Básicos](#0-conceitos-basicos)
 - [1. Estrutura das Tabelas](#1-estrutura-das-tabelas)
-- [2. Consultas Básicas](#2-consultas-básicas)
-- [3. Manipulação e Transações](#3-manipulação-e-transações)
-- [4. Funções e Expressões](#4-funções-e-expressões)
-- [5. Agrupamento e Agregação](#5-agrupamento-e-agregação)
-- [6. Consultas com Múltiplas Tabelas](#6-consultas-com-múltiplas-tabelas)
-- [7. Visões](#7-visões)
+- [2. Consultas Básicas](#2-consultas-basicas)
+- [3. Manipulação e Transações](#3-manipulacao-e-transacoes)
+- [4. Funções e Expressões](#4-funcoes-e-expressoes)
+- [5. Agrupamento e Agregação](#5-agrupamento-e-agregacao)
+- [6. Consultas com Múltiplas Tabelas](#6-consultas-com-multiplas-tabelas)
+- [7. Visões](#7-visoes)
 - [8. *Triggers*](#8-triggers)
 - [9. Ferramentas Administrativas](#9-ferramentas-administrativas)
-- [Apêndice A. Tabelas dos Exemplos](#apêndice-a-tabelas-dos-exemplos)
+- [Apêndice A. Tabelas dos Exemplos](#apendice-a-tabelas-dos-exemplos)
 - [Fontes](#fontes)
 
 ---
-
+<a name="0-conceitos-basicos"></a>
 # 0. Conceitos Básicos
 
 > Esta apostila aborda SQL no *Oracle Database*. Os exemplos administrativos utilizam `FREEPDB1` como nome de serviço (esse nome depende da instalação).
@@ -201,7 +201,7 @@ DROP TABLE Departamento_Aux;
 ```
 
 ---
-
+<a name="2-consultas-basicas"></a>
 # 2. Consultas Básicas
 
 > As aplicações e os exemplos de comandos SQL a partir daqui foram montados com base nas estruturas definidas no apêndice, permitindo testar os comandos de maneira interativa.
@@ -296,7 +296,7 @@ SELECT 2 + 3 AS resultado FROM DUAL; -- 5.
 O salário simulado aparece apenas na consulta. Para gravar o novo valor, utiliza-se um comando de alteração.
 
 ---
-
+<a name="3-manipulacao-e-transacoes"></a>
 # 3. Manipulação e Transações
 
 ## Comandos DML:
@@ -396,7 +396,7 @@ DROP SEQUENCE seq_Exemplo;
 ```
 
 ---
-
+<a name="4-funcoes-e-expressoes"></a>
 # 4. Funções e Expressões
 
 As funções de linha única calculam um resultado para cada linha. Podem receber valores literais, colunas ou resultados de outras funções, como em `ROUND(ABS(variacao), 2)`.
@@ -547,7 +547,7 @@ FROM Produto;
 Nesse exemplo, ausência de desconto é tratada como zero; estoque zero produz uma razão nula. A substituição de valores ausentes depende da regra do problema.
 
 ---
-
+<a name="5-agrupamento-e-agregacao"></a>
 # 5. Agrupamento e Agregação
 
 As funções de grupo resumem várias linhas. `GROUP BY` separa as linhas em conjuntos; sem ele, a agregação considera todo o resultado selecionado como um grupo.
@@ -597,7 +597,7 @@ FROM Funcionario;
 ```
 
 ---
-
+<a name="6-consultas-com-multiplas-tabelas"></a>
 # 6. Consultas com Múltiplas Tabelas
 
 ## Junções:
@@ -747,7 +747,7 @@ ORDER BY dept_id; -- 60.
 ```
 
 ---
-
+<a name="7-visoes"></a>
 # 7. Visões
 
 Uma **visão** (*view*) é uma consulta armazenada, utilizada como uma tabela virtual. Funciona como uma janela sobre os dados: pode simplificar consultas e expor apenas as linhas e colunas necessárias.
@@ -1013,7 +1013,7 @@ SELECT privilege FROM dba_sys_privs WHERE grantee = 'USUARIO';
 ```
 
 ---
-
+<a name="apendice-a-tabelas-dos-exemplos"></a>
 # Apêndice A. Tabelas dos Exemplos
 
 Prepare um cenário, execute seus exemplos e faça a limpeza ao final. Os cenários de consultas e gatilhos reutilizam o nome `Funcionario` com estruturas diferentes; no mesmo usuário, limpe o primeiro antes de preparar o segundo.

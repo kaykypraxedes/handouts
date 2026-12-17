@@ -14,19 +14,19 @@
 
 # Sumário
 
-- [0. Introdução](#0-introdução)
-- [1. Entrada e Saída - `<stdio.h>`](#1-entrada-e-saída---stdioh)
+- [0. Introdução](#0-introducao)
+- [1. Entrada e Saída - `<stdio.h>`](#1-entrada-e-saida---stdioh)
 - [2. Utilidades Gerais - `<stdlib.h>`](#2-utilidades-gerais---stdlibh)
-- [3. Classificação e Conversão de Caracteres - `<ctype.h>`](#3-classificação-e-conversão-de-caracteres---ctypeh)
-- [4. *Strings* e Blocos de Memória - `<string.h>`](#4-strings-e-blocos-de-memória---stringh)
+- [3. Classificação e Conversão de Caracteres - `<ctype.h>`](#3-classificacao-e-conversao-de-caracteres---ctypeh)
+- [4. *Strings* e Blocos de Memória - `<string.h>`](#4-strings-e-blocos-de-memoria---stringh)
 - [5. Tipos Inteiros Padronizados - `<stdint.h>`](#5-tipos-inteiros-padronizados---stdinth)
-- [6. Funções Matemáticas - `<math.h>`](#6-funções-matemáticas---mathh)
-- [7. Argumentos Variáveis - `<stdarg.h>`](#7-argumentos-variáveis---stdargh)
+- [6. Funções Matemáticas - `<math.h>`](#6-funcoes-matematicas---mathh)
+- [7. Argumentos Variáveis - `<stdarg.h>`](#7-argumentos-variaveis---stdargh)
 - [8. Valores Booleanos - `<stdbool.h>`](#8-valores-booleanos---stdboolh)
 - [Fontes](#fontes)
 
 ---
-
+<a name="0-introducao"></a>
 # 0. Introdução
 
 > Esta apostila utiliza o **C17** como referência.
@@ -38,7 +38,7 @@ O cabeçalho apresenta as declarações ao compilador; a implementação das fun
 Os trechos pressupõem a inclusão do cabeçalho correspondente e podem ser colocados em `main`, salvo indicação contrária. O uso de cada função envolve três cuidados: **tipos dos argumentos, retorno e limites da memória utilizada**.
 
 ---
-
+<a name="1-entrada-e-saida---stdioh"></a>
 # 1. Entrada e Saída - `<stdio.h>`
 
 O cabeçalho `<stdio.h>` reúne operações sobre **fluxos** (*streams*): sequências de dados recebidas ou produzidas pelo programa. Três fluxos estão disponíveis na execução de programas em ambientes hospedados:
@@ -563,7 +563,7 @@ int main(void) {
 O registro não substitui a liberação de recursos quando deixam de ser necessários durante a execução. Já `abort()` provoca término anormal e não executa as funções registradas com `atexit`.
 
 ---
-
+<a name="3-classificacao-e-conversao-de-caracteres---ctypeh"></a>
 # 3. Classificação e Conversão de Caracteres - `<ctype.h>`
 
 O cabeçalho `<ctype.h>` permite identificar propriedades de caracteres e converter entre maiúsculas e minúsculas. As operações são individuais; uma *string* é processada percorrendo seus caracteres.
@@ -646,7 +646,7 @@ Essas funções não processam automaticamente caracteres Unicode compostos por 
 > Para resultados de `getchar` ou `fgetc`, o valor permanece em `int` até a verificação de `EOF`. Convertê-lo antes para `unsigned char` elimina a distinção entre esse indicador e um *byte* válido.
 
 ---
-
+<a name="4-strings-e-blocos-de-memoria---stringh"></a>
 # 4. *Strings* e Blocos de Memória - `<string.h>`
 
 O cabeçalho `<string.h>` reúne operações de cópia, concatenação, comparação e busca. As funções para *strings* reconhecem `'\0'` como terminador; as operações `mem...` trabalham com uma quantidade explícita de *bytes*, inclusive *bytes* de valor zero.
@@ -835,7 +835,7 @@ Em `"%" PRIu32`, a *macro* fornece parte do formato, e os literais adjacentes s�
 > Largura fixa ajuda a definir os dados, mas não padroniza a ordem dos *bytes* nem os preenchimentos entre campos de uma `struct`. Um formato binário portável ainda precisa especificar como os valores serão gravados.
 
 ---
-
+<a name="6-funcoes-matematicas---mathh"></a>
 # 6. Funções Matemáticas - `<math.h>`
 
 O cabeçalho `<math.h>` reúne operações matemáticas e classificação de valores de ponto flutuante. Em geral, a versão sem sufixo trabalha com `double`, a versão com `f` usa `float` e a versão com `l` usa `long double`: `sqrt`, `sqrtf` e `sqrtl`.
@@ -934,7 +934,7 @@ gcc -std=c17 programa.c -o programa -lm
 Essa opção pertence à organização da ferramenta e do sistema, não à sintaxe de C; outros ambientes podem dispensá-la.
 
 ---
-
+<a name="7-argumentos-variaveis---stdargh"></a>
 # 7. Argumentos Variáveis - `<stdarg.h>`
 
 O cabeçalho `<stdarg.h>` permite acessar os argumentos de uma função variádica, cuja quantidade de argumentos pode mudar entre chamadas. A declaração termina com `...` e, em C17, precisa ter pelo menos um parâmetro nomeado antes das reticências.

@@ -13,19 +13,19 @@ ______               _
 
 # Sumário
 
-- [0. Conceitos Básicos](#0-conceitos-básicos)
-- [1. Configuração e Permissões](#1-configuração-e-permissões)
+- [0. Conceitos Básicos](#0-conceitos-basicos)
+- [1. Configuração e Permissões](#1-configuracao-e-permissoes)
 - [2. Imagens e *Registries*](#2-imagens-e-registries)
 - [3. *Containers*](#3-containers)
-- [4. *Dockerfile* e Construção de Imagens](#4-dockerfile-e-construção-de-imagens)
+- [4. *Dockerfile* e Construção de Imagens](#4-dockerfile-e-construcao-de-imagens)
 - [5. Armazenamento](#5-armazenamento)
 - [6. Redes e Portas](#6-redes-e-portas)
 - [7. *Docker Compose*](#7-docker-compose)
-- [8. Manutenção e Segurança](#8-manutenção-e-segurança)
+- [8. Manutenção e Segurança](#8-manutencao-e-seguranca)
 - [Fontes](#fontes)
 
 ---
-
+<a name="0-conceitos-basicos"></a>
 # 0. Conceitos Básicos
 
 ## Docker:
@@ -73,7 +73,7 @@ Alguns comandos possuem formas curtas: `docker container run` equivale a `docker
 - `docker compose {comando} --help` - Mostra a ajuda de uma operação do Compose (capítulo 7). Sem o comando, `docker compose --help` mostra a ajuda geral.
 
 ---
-
+<a name="1-configuracao-e-permissoes"></a>
 # 1. Configuração e Permissões
 
 ## Instalação e Verificação:
@@ -282,7 +282,7 @@ Essas configurações são definidas ao criar o *container*. Um `start` reutiliz
 > Para necessidades específicas, `--memory` e `--cpus` limitam recursos; `-u` escolhe o usuário do processo; `--pull` controla quando obter a imagem. Consulte `docker container run --help` para a sintaxe e os valores aceitos. Portas, redes e armazenamento são detalhados nos capítulos 5 e 6.
 
 ---
-
+<a name="4-dockerfile-e-construcao-de-imagens"></a>
 # 4. *Dockerfile* e Construção de Imagens
 
 ## *Dockerfile*:
@@ -612,7 +612,7 @@ APP_PORT=8082
 **`down -v` pode apagar os dados persistentes da aplicação.** Para apenas interromper o trabalho e retomá-lo depois, utilize `stop` e `start`.
 
 ---
-
+<a name="8-manutencao-e-seguranca"></a>
 # 8. Manutenção e Segurança
 
 ## Consultar e Liberar Espaço:

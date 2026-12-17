@@ -14,16 +14,16 @@
 
 # Sumário
 
-- [0. Características Básicas da Linguagem](#0-características-básicas-da-linguagem)
+- [0. Características Básicas da Linguagem](#0-caracteristicas-basicas-da-linguagem)
 - [1. Fundamentos da Linguagem](#1-fundamentos-da-linguagem)
 - [2. Ponteiros](#2-ponteiros)
-- [3. Memória e Alocação](#3-memória-e-alocação)
-- [4. Pré-processamento, Compilação e Ligação](#4-pré-processamento-compilação-e-ligação)
-- [Apêndice A. Estruturas de Dados](#apêndice-a-estruturas-de-dados)
+- [3. Memória e Alocação](#3-memoria-e-alocacao)
+- [4. Pré-processamento, Compilação e Ligação](#4-pre-processamento-compilacao-e-ligacao)
+- [Apêndice A. Estruturas de Dados](#apendice-a-estruturas-de-dados)
 - [Fontes](#fontes)
 
 ---
-
+<a name="0-caracteristicas-basicas-da-linguagem"></a>
 # 0. Características Básicas da Linguagem
 
 > Esta apostila utiliza o **C17** como referência.
@@ -1235,7 +1235,7 @@ int main(void) {
 *Callbacks* aparecem, por exemplo, em critérios de ordenação. A função chamada deve ser compatível com o ponteiro. Ponteiros para funções não admitem aritmética de *arrays*, e C17 não garante sua conversão para `void *`.
 
 ---
-
+<a name="3-memoria-e-alocacao"></a>
 # 3. Memória e Alocação
 
 Alocar memória significa **reservar armazenamento para dados**. O tamanho necessário, o tempo de vida dos objetos e a responsabilidade pela liberação determinam a forma de administrar esse espaço.
@@ -1519,7 +1519,7 @@ if (dono != NULL) {
 Perder uma variável ponteiro não encerra automaticamente a reserva; manter um ponteiro também não prolonga um objeto já liberado. A separação entre **endereço**, **armazenamento** e **tempo de vida** orienta tanto *arrays* dinâmicos quanto as estruturas do próximo capítulo.
 
 ---
-
+<a name="4-pre-processamento-compilacao-e-ligacao"></a>
 # 4. Pré-processamento, Compilação e Ligação
 
 A construção de um programa transforma o código-fonte em um executável. As diretivas orientam parte dessa preparação: incluem arquivos, definem substituições e selecionam quais trechos serão compilados.
@@ -1758,7 +1758,7 @@ No GCC, opções como `-O2` habilitam conjuntos de otimizações. Elas podem aum
 > Nem todo erro é diagnosticado. Comportamento indefinido pode passar despercebido e produzir resultados diferentes com otimização. O compilador pode assumir que as regras da linguagem são respeitadas ao transformar o código.
 
 ---
-
+<a name="apendice-a-estruturas-de-dados"></a>
 # Apêndice A. Estruturas de Dados
 
 Estruturas de dados organizam informações conforme as operações que o programa precisa realizar: percorrer registros, atender solicitações, recuperar ações recentes ou procurar valores.
