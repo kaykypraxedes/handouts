@@ -184,7 +184,7 @@ O sufixo `f` indica um literal `float`. Sem sufixo, `26.5` é `double`. Ambos po
 
 Um `char` ocupa um *byte*, normalmente de oito *bits*. Tamanhos como quatro *bytes* para `int` e `float` e oito para `double` são comuns, mas dependem da implementação.
 
-> Um caractere visual pode ocupar vários *bytes* em codificações como UTF-8.
+> Um caractere acentuado, por exemplo, pode ocupar vários *bytes* em codificações como UTF-8.
 
 ### Inteiros com e sem Sinal:
 
@@ -498,7 +498,7 @@ if (nota >= 6) {
 
 > Sem chaves, apenas a instrução seguinte pertence ao ramo. C++ também permite uma inicialização antes da condição, como em `if (int dobro = nota * 2; dobro >= 10) { ... }`. O nome permanece disponível nos ramos desse `if`.
 
-### `switch` e `case`:
+### `switch case`:
 
 `switch` seleciona um ponto de entrada conforme um valor inteiro ou de enumeração. Os rótulos `case` utilizam expressões constantes. O rótulo opcional `default` atende a valores sem correspondência. `break` encerra o `switch`.
 
@@ -624,9 +624,9 @@ std::cout << media << '\n';  // 7.5.
 
 > Para o próprio *array*, `sizeof notas / sizeof notas[0]` também fornece a quantidade. Se cada inteiro ocupar quatro *bytes*, a conta será $\frac{16\,\text{bytes}}{4\,\text{bytes}} = 4$. Esse cálculo não se aplica a um ponteiro nem a um parâmetro ajustado para ponteiro.
 
-### `for` Baseado em Intervalo:
+### *Range-Based* `for`:
 
-O **`for` baseado em intervalo** (*range-based for*) percorre os elementos de um grupo compatível sem controlar o índice manualmente. Cada iteração abaixo recebe uma cópia da nota.
+O `for` percorre os elementos de um grupo compatível sem controlar o índice manualmente. Cada iteração abaixo recebe uma cópia da nota.
 
 ```cpp
 int notas[]{8, 7, 9, 6};
@@ -656,7 +656,7 @@ for (int linha{0}; linha < 2; linha++) {
 
 A primeira dimensão pode ser deduzida do inicializador. As seguintes definem a organização de cada elemento composto. No exemplo, a matriz possui duas linhas de três elementos.
 
-### Texto com `std::string`:
+### *Strings*:
 
 Uma **`std::string`** é um objeto que armazena uma sequência de caracteres e administra o espaço necessário. O cabeçalho `<string>` disponibiliza esse tipo, que permite atribuir, comparar e juntar textos diretamente.
 
@@ -700,9 +700,9 @@ Nessa representação, `=` não copia integralmente o *array* e `==` entre dois 
 
 > O literal `"Ana"` não pode ser modificado. No exemplo, seus caracteres inicializam um *array* próprio e modificável. A ausência do terminador em um *array* passado como texto a `std::cout` pode provocar leituras além de seus limites.
 
-### Estruturas com `struct`:
+### `struct`:
 
-Uma **estrutura** (`struct`) reúne membros de tipos possivelmente diferentes, cada um com armazenamento próprio, como uma ficha com código, nome e preço. A definição descreve o tipo, e o operador `.` seleciona um membro do objeto.
+Uma `struct` reúne membros de tipos possivelmente diferentes, cada um com armazenamento próprio, como uma ficha com código, nome e preço. A definição descreve o tipo, e o operador `.` seleciona um membro do objeto.
 
 ```cpp
 struct Produto {
@@ -727,7 +727,7 @@ Em C++, o nome `Produto` já identifica o tipo sem repetir `struct` nem criar um
 
 > A inicialização com nomes de membros está disponível a partir de C++20 para agregados como este. Os nomes precisam seguir a ordem de declaração, embora seja possível omitir membros. Uma `struct` também pode possuir funções-membro, apresentadas no próximo capítulo.
 
-### Enumerações com `enum class`:
+### `enum class`:
 
 Enumerações definem um tipo com valores nomeados, como estados de um equipamento. `enum class` mantém os nomes dentro do escopo da enumeração e não os converte implicitamente para inteiros.
 
@@ -743,7 +743,7 @@ Sem valor explícito, o primeiro enumerador recebe zero e os seguintes recebem o
 
 > O `enum` sem `class`, semelhante ao de C, também existe e possui regras de escopo e conversão menos restritivas. Converter um inteiro para uma enumeração não garante que o resultado corresponda a um dos nomes declarados.
 
-### Uniões com `union`:
+### `union`:
 
 Os membros de uma `union` compartilham armazenamento, como um compartimento que admite formatos diferentes de conteúdo, usados um de cada vez.
 
@@ -1006,9 +1006,9 @@ int main() {
 
 O **sombreamento** (*shadowing*) faz o nome identificar a declaração mais interna, sem eliminar o objeto externo. Escopo indica onde o nome é utilizável, enquanto tempo de vida indica por quanto tempo o objeto existe.
 
-### Espaços de Nomes com `namespace`:
+### `namespace`:
 
-Um **espaço de nomes** (*namespace*) agrupa declarações sob um nome, como pastas que permitem organizar arquivos com nomes iguais. O operador `::` seleciona um nome dentro desse grupo.
+Um ***namespace*** agrupa declarações sob um nome, como pastas que permitem organizar arquivos com nomes iguais. O operador `::` seleciona um nome dentro desse grupo.
 
 ```cpp
 namespace medidas {
@@ -1027,9 +1027,11 @@ As chamadas `medidas::area_circulo(2.0)`, `area_circulo(2.0)` e `med::area_circu
 
 > `using namespace std;` permite procurar nomes de todo esse espaço sem escrever `std::`, mas pode gerar conflitos e tornar sua origem menos clara. Os exemplos mantêm o prefixo explícito. `::nome`, sem outro nome à esquerda, procura no escopo global.
 
-### Apelidos de Tipos com `using`:
+### Apelidos com `using` e `typedef`:
 
-`using Nome = Tipo;` cria um nome alternativo para um tipo existente, sem criar um tipo diferente nem modificar seu armazenamento. Por exemplo, `using Contador = unsigned long;` permite declarar `Contador acessos{0};`. A declaração equivalente com `typedef` é `typedef unsigned long Contador;`.
+`using Nome = Tipo;` cria um nome alternativo para um tipo existente, sem criar um tipo diferente nem modificar seu armazenamento. Por exemplo, `using Contador = unsigned long;` permite declarar `Contador acessos{0};`. 
+
+A declaração equivalente com `typedef` é `typedef unsigned long Contador;`.
 
 ---
 
@@ -1132,7 +1134,7 @@ O **construtor padrão** admite uma chamada sem argumentos. No exemplo, `Aluno()
 
 O segundo construtor recebe os valores iniciais. A parte após `:` é a **lista de inicialização dos membros**. Em `nome{nome}`, o primeiro `nome` identifica o atributo e o segundo identifica o parâmetro.
 
-Os membros são inicializados antes da execução do corpo do construtor, seguindo a ordem em que foram declarados na classe. A lista de inicialização também permite inicializar atributos constantes e referências.
+> Os membros são inicializados antes da execução do corpo do construtor, seguindo a ordem em que foram declarados na classe. A lista de inicialização também permite inicializar atributos constantes e referências.
 
 ```cpp
 class Produto {
@@ -1267,7 +1269,7 @@ A nota começa em zero. O método `definir` aceita apenas valores entre zero e d
 
 O conjunto de operações públicas constitui a **interface** da classe. A condição que deve permanecer verdadeira para o objeto, nesse caso $0 \leq \text{nota} \leq 10$, é chamada de **invariante** da classe.
 
-Métodos utilizados para consultar e alterar atributos são frequentemente chamados de *getters* e *setters*, respectivamente. A classe também pode oferecer operações mais específicas, como `aplicar_bonus`, ou disponibilizar determinados atributos apenas para consulta.
+> Métodos utilizados para consultar e alterar atributos são frequentemente chamados de *getters* e *setters*, respectivamente. A classe também pode oferecer operações mais específicas, como `aplicar_bonus`, ou disponibilizar determinados atributos apenas para consulta.
 
 > O sufixo `_` em `valor_` é uma convenção utilizada para distinguir atributos de outras variáveis. Não possui significado especial nessa declaração.
 
@@ -1393,13 +1395,6 @@ std::cout << ponteiro->nome() << '\n';   // Ana.
 ```
 
 A referência `pessoa` continua associada ao mesmo objeto `Aluno`, mas disponibiliza as operações declaradas na interface de `Pessoa`.
-
-Uma forma de distinguir composição e herança pública é observar a relação representada:
-
-| Relação | Exemplo | Representação |
-| --- | --- | --- |
-| Composição | Um aluno **possui uma** nota. | `Nota nota;` |
-| Herança pública | Um aluno **é uma** pessoa. | `class Aluno : public Pessoa` |
 
 > C++ também permite **herança múltipla**, na qual uma classe possui mais de uma classe base, como em `class C : public A, public B`. Essa possibilidade exige cuidados adicionais com ambiguidades e com a existência de bases comuns.
 
@@ -1676,9 +1671,9 @@ A sobrecarga possui algumas restrições:
 
 ## Funções `friend`:
 
-Uma **função amiga** é uma função que recebe permissão explícita para acessar os membros privados e protegidos de uma classe. A permissão é concedida pela própria classe por meio da palavra-chave `friend`.
+Uma **função `friend`** é uma função que recebe permissão explícita para acessar os membros privados e protegidos de uma classe. A permissão é concedida pela própria classe.
 
-Esse recurso é útil, por exemplo, na sobrecarga de `<<` para permitir a impressão de um objeto com `std::cout`.
+> Esse recurso é útil, por exemplo, na sobrecarga de `<<` para permitir a impressão de um objeto com `std::cout`.
 
 Na expressão `std::cout << vetor`, o primeiro operando é o fluxo de saída. Como o objeto `Vetor` aparece à direita, a operação pode ser implementada por uma função livre que recebe os dois operandos.
 
@@ -1716,9 +1711,9 @@ A declaração `friend` permite que a função externa consulte `x_` e `y_` dire
 
 O parâmetro `std::ostream&` recebe uma referência para o fluxo de saída. O retorno dessa mesma referência permite encadear operações, como em `std::cout << a << b;`.
 
-Funções amigas também podem ser utilizadas independentemente da sobrecarga de operadores. Da mesma forma, uma função externa pode implementar um operador sem receber a permissão `friend` quando a interface pública da classe já oferece os dados necessários.
+Funções `friend` também podem ser utilizadas independentemente da sobrecarga de operadores. Da mesma forma, uma função externa pode implementar um operador sem receber a permissão `friend` quando a interface pública da classe já oferece os dados necessários.
 
-> A amizade também pode ser concedida a uma classe inteira com `friend class Nome;`. Ela não é automaticamente recíproca, transitiva ou herdada.
+> Esse acesso pode ser concedido a uma classe inteira com `friend class Nome;`. Ela não é automaticamente recíproca, transitiva ou herdada.
 
 ---
 
@@ -1849,8 +1844,8 @@ std::cout << aluno->nota << '\n';  // 9.
 
 delete aluno;
 aluno = nullptr;
-// outro->nota = 7.0;  // Uso após a liberação.
-// delete outro;       // Liberação duplicada.
+// outro->nota = 7.0;  // Erro: Uso após a liberação.
+// delete outro;       // Erro: Liberação duplicada.
 ```
 
 Os dois ponteiros davam acesso ao mesmo aluno. Atribuir `nullptr` a um deles não altera o outro. Se o programa perdesse ambos os endereços antes do `delete`, a reserva ficaria inacessível, provocando um **vazamento de memória** (*memory leak*).
@@ -1906,7 +1901,7 @@ Cabecalho
 Inicio
 ```
 
-O objeto `relatorio` foi construído por último. Após a execução do corpo de `~Relatorio()`, seus membros são destruídos automaticamente, começando por `dados`.
+> O objeto `relatorio` foi construído por último. Após a execução do corpo de `~Relatorio()`, seus membros são destruídos automaticamente, começando por `dados`.
 
 ### Gerenciamento de Recursos:
 
@@ -2042,42 +2037,62 @@ Ao sair do bloco, o ponteiro inteligente libera o círculo por meio de um `Forma
 
 ### Propriedade Compartilhada e Observação:
 
-`std::shared_ptr` permite que vários proprietários mantenham o mesmo objeto em uso. `std::weak_ptr` permite acompanhar sua disponibilidade sem prolongar seu tempo de vida.
+O `std::shared_ptr` permite que vários ponteiros compartilhem a propriedade de um mesmo objeto. Para isso, é mantida uma **contagem de referências fortes**, correspondente à quantidade de proprietários do objeto.
+
+Ao copiar um `shared_ptr`, essa contagem aumenta. Quando um dos proprietários é destruído ou libera sua participação por meio de `reset()`, a contagem diminui. Ao atingir zero, o objeto é destruído automaticamente.
+
+Em algumas situações, entretanto, uma parte do programa precisa acessar um objeto enquanto ele existir, mas não deve impedir sua destruição. Para isso, utiliza-se o **`std::weak_ptr`**.
+
+O `weak_ptr` é um ponteiro inteligente que mantém uma **referência fraca** a um objeto administrado por `shared_ptr`. Sua criação não aumenta a contagem de referências fortes. Quando o último proprietário é liberado, o objeto é destruído normalmente e os `weak_ptr` associados passam a indicar que ele expirou.
 
 ```cpp
 auto a = std::make_shared<Aluno>();
 a->nome = "Ana";
 a->nota = 8.0;
 
-auto b = a;
-std::weak_ptr<Aluno> consulta{a};
+auto b = a;                        // Dois proprietários.
+std::weak_ptr<Aluno> consulta{a};  // Observador, sem propriedade.
 
 b->nota = 9.0;
-std::cout << a->nota << '\n';  // 9.
-a.reset();
+std::cout << a->nota << '\n';      // 9.
+a.reset();                         // Resta um proprietário.
 
 if (auto aluno = consulta.lock()) {
     std::cout << aluno->nome << '\n';  // Ana.
 }
 
-b.reset();
+b.reset();  // Último proprietário liberado. O aluno é destruído.
+
 std::cout << consulta.expired() << '\n';  // 1.
+
+if (auto aluno = consulta.lock()) {
+    std::cout << aluno->nome << '\n';     // Não executado.
+}
 ```
 
-O método `lock()` tenta obter um `std::shared_ptr` para o objeto observado. Se o objeto já tiver sido destruído, o resultado será um ponteiro inteligente vazio. `expired()` informa se já não existem proprietários.
+Como o objeto observado pode deixar de existir, o `weak_ptr` não permite acessá-lo diretamente por `*` ou `->`. Para consultar o objeto, utiliza-se um dos seguintes métodos:
 
-| Momento | Proprietários do aluno | Quantidade |
+- **`expired()`** verifica se o objeto já não possui proprietários.
+- **`lock()`** tenta obter um `shared_ptr` para o objeto observado. Se ele ainda existir, a operação cria temporariamente um novo proprietário, garantindo sua existência durante o acesso. Caso contrário, retorna um `shared_ptr` vazio.
+
+| Momento | Proprietários do aluno | Referências fortes |
 | --- | --- | --- |
 | Após `make_shared` | `a` | 1 |
-| Após a cópia e a criação de `consulta` | `a` e `b` | 2 |
+| Após `auto b = a` | `a` e `b` | 2 |
+| Após a criação de `consulta` | `a` e `b` | 2 |
 | Após `a.reset()` | `b` | 1 |
-| Dentro do `if` | `b` e `aluno` | 2 |
-| Após o `if` | `b` | 1 |
+| Dentro do primeiro `if` | `b` e `aluno` | 2 |
+| Após o primeiro `if` | `b` | 1 |
 | Após `b.reset()` | Nenhum. O aluno é destruído. | 0 |
+| Após a segunda chamada de `lock()` | Nenhum. A chamada retorna um ponteiro vazio. | 0 |
 
-> Se dois objetos mantiverem um `shared_ptr` um para o outro, pode surgir um **ciclo de propriedade**. Mesmo depois que o restante do programa abandonar ambos, cada um mantém o outro vivo. Uma ligação apenas de consulta pode utilizar `weak_ptr` para interromper o ciclo.
+O próprio `weak_ptr` continua existindo após a destruição do aluno. As informações de controle necessárias para identificar que o objeto expirou permanecem disponíveis enquanto houver observadores associados.
 
-## Cópia, Movimentação e Regra do Zero:
+Uma aplicação desse recurso seria um sistema em que uma escola mantém a propriedade dos cadastros de alunos, enquanto outras partes do programa apenas consultam esses cadastros. A utilização de `weak_ptr` permite que a remoção de um cadastro pela escola resulte na destruição do objeto quando não houver mais proprietários, mesmo que ainda existam referências de consulta.
+
+> Outra aplicação é evitar **ciclos de propriedade**. Se dois objetos mantiverem um `shared_ptr` um para o outro, mesmo depois que o restante do programa abandonar ambos, cada um manterá o outro vivo. Substituir uma das relações de propriedade por um `weak_ptr` permite interromper o ciclo.
+
+## Cópia e Movimentação:
 
 Na **cópia**, um objeto recebe o valor de outro. O que passa a ser independente ou compartilhado depende de como o tipo implementa essa operação.
 
@@ -2103,9 +2118,52 @@ O aluno permanece no mesmo endereço. Apenas a responsabilidade pela sua destrui
 
 > O estado vazio após a movimentação é garantido para `std::unique_ptr`. Para outros tipos, como `std::string`, o objeto de origem permanece válido, mas seu conteúdo pode ficar em um estado não especificado. Pode-se atribuir um novo valor antes de reutilizá-lo.
 
-### Regra do Zero:
+## Regra do Zero:
 
-A **Regra do Zero** recomenda que uma classe delegue o gerenciamento de recursos aos seus membros sempre que possível. Assim, pode dispensar a implementação manual do destrutor, dos construtores de cópia e movimentação e dos operadores de atribuição correspondentes.
+Ao definir uma classe, o compilador pode gerar automaticamente as operações necessárias para copiar, movimentar e destruir seus objetos. Essas operações utilizam os mecanismos correspondentes de cada membro da classe.
+
+Entretanto, quando uma classe administra diretamente um recurso, as operações geradas pelo compilador podem produzir resultados indesejados.
+
+Considere uma turma que armazena seus alunos em um *array* alocado dinamicamente.
+
+```cpp
+struct Turma {
+    Aluno* alunos{new Aluno[30]};
+
+    ~Turma() {
+        delete[] alunos;
+    }
+};
+```
+
+O destrutor garante a liberação do *array* ao final da vida do objeto. Porém, surge um problema ao copiar a turma.
+
+```cpp
+Turma original{};
+Turma copia{original};  // Copia o endereço do array.
+
+copia.alunos[0].nota = 10.0;
+
+std::cout << original.alunos[0].nota << '\n';  // 10.
+std::cout << copia.alunos[0].nota << '\n';     // 10.
+
+// Ao final do bloco, ambos os destrutores tentarão
+// liberar o mesmo array, causando comportamento indefinido.
+```
+
+A cópia automática de um ponteiro simples copia apenas o endereço armazenado. Consequentemente, as duas turmas acessam os mesmos alunos e ambas se consideram responsáveis pela liberação da mesma memória.
+
+Para que cada turma possua seus próprios alunos, seria necessário implementar uma cópia que reservasse outro *array* e copiasse seus elementos. Também seria preciso tratar corretamente a substituição de recursos em atribuições e sua transferência em movimentações.
+
+A **Regra do Zero** (*Rule of Zero*) recomenda delegar essas responsabilidades a membros que já implementam o gerenciamento adequado dos recursos. Dessa forma, a classe pode dispensar a implementação manual de cinco funções-membro especiais:
+
+- Destrutor.
+- Construtor de cópia.
+- Operador de atribuição por cópia.
+- Construtor de movimentação.
+- Operador de atribuição por movimentação.
+
+No exemplo da turma, o `std::vector` pode assumir a responsabilidade pelo armazenamento dos alunos.
 
 ```cpp
 struct Turma {
@@ -2125,9 +2183,11 @@ outra = std::move(copia);    // Atribuição por movimentação.
 std::cout << outra.alunos.size() << '\n';      // 2.
 ```
 
-A cópia de `Turma` utiliza as operações de cópia de `std::string` e `std::vector`. Quando uma turma é destruída, seus próprios membros cuidam da liberação dos recursos.
+A implementação gerada pelo compilador utiliza as operações já definidas por `std::string` e `std::vector`. A cópia do vetor cria elementos independentes, a movimentação permite transferir seu armazenamento e o destrutor libera automaticamente os recursos administrados.
 
-Se um dos membros fosse um `std::unique_ptr`, a cópia automática da classe ficaria indisponível. Essa restrição preserva a propriedade exclusiva do recurso.
+O nome **Regra do Zero** faz referência à quantidade de funções especiais que o programador precisou implementar manualmente nessa classe.
+
+> A escolha dos membros também determina as operações disponíveis para a classe. Se um dos membros fosse um `std::unique_ptr`, a cópia automática da classe ficaria indisponível, preservando a propriedade exclusiva do recurso.
 
 ---
 
@@ -2348,11 +2408,11 @@ Suponha que `main.cpp` inclua `Aluno.hpp` e `Turma.hpp`, e que `Turma.hpp` tamb�
 
 A proteção evita repetir a definição da classe dentro da mesma unidade de tradução. Ao processar `Aluno.cpp`, o pré-processador começa outra unidade, na qual o cabeçalho precisa ser disponibilizado novamente.
 
-> Cada cabeçalho deve utilizar um nome de proteção distinto. A diretiva `#pragma once` é uma alternativa aceita pelo GCC e por outros compiladores, embora não faça parte do padrão C++20.
+> Cada cabeçalho deve utilizar um nome de proteção distinto. A diretiva `#pragma once` é uma alternativa aceita pelo GCC e por outros compiladores.
 
-## Regra da Definição Única e `inline`:
+## ODR e `inline`:
 
-A **Regra da Definição Única** (*One Definition Rule*, ODR) estabelece limites para as definições de uma mesma entidade. Dentro de uma unidade de tradução, uma classe, função ou variável só pode ser definida uma vez.
+A **ODR** (*One Definition Rule*) estabelece limites para as definições de uma mesma entidade. Dentro de uma unidade de tradução, uma classe, função ou variável só pode ser definida uma vez.
 
 Entre unidades diferentes, as regras dependem da entidade. No projeto anterior, tanto `main.cpp` quanto `Aluno.cpp` recebem a definição da classe `Aluno`. Já o corpo de `Aluno::definir_nota` aparece apenas em `Aluno.cpp`.
 
