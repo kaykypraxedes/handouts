@@ -982,6 +982,101 @@ A chamada `fatorial(5)` depende de `fatorial(4)` e assim sucessivamente até `fa
 
 > Cada chamada possui seus próprios parâmetros e variáveis locais comuns. Profundidade excessiva pode esgotar recursos, e resultados grandes podem ultrapassar a faixa do tipo. O exemplo atende a valores pequenos.
 
+## Expressões Lambda:
+
+Uma **expressão lambda** define uma operação no próprio ponto de uso. O objeto criado, chamado de **fechamento** (*closure*), possui um tipo próprio, pode armazenar dados e admite chamadas como uma função.
+
+> As *lambdas* são muito usadas como **funções anônimas**. Imagine que dentro de uma função exista uma operação que se repete várias vezes, mas que não tenha utilidade em nenhuma outra parte do programa. Nesse caso, pode-se criar uma *lambda* dentro da própria função, evitando tanto a repetição de código quanto a poluição do escopo global com funções de uso exclusivamente local.
+
+```cpp
+auto media = [](int a, int b) -> double { return (a + b) / 2.0; };
+auto somar = [](auto a, auto b) { return a + b; };
+
+std::cout << media(7, 8) << '\n';    // 7.5.
+std::cout << somar(2, 3.5) << '\n';  // 5.5.
+```
+
+Em `[capturas](parametros) -> tipo { corpo }`, pode-se omitir `-> tipo` para que o compilador deduza o tipo de retorno. O `auto` antes do nome da variável deduz o tipo do fechamento.
+
+> O uso de `auto` nos parâmetros torna a *lambda* **genérica**. Em `somar(2, 3.5)`, o compilador deduz `int` para `a` e `double` para `b`, por um mecanismo relacionado aos *templates* do Apêndice A.
+
+### Capturas por Valor e por Referência:
+
+Uma **captura** permite utilizar variáveis locais externas à *lambda*. As capturas são estabelecidas na criação do objeto e os argumentos são fornecidos a cada chamada.
+
+```cpp
+int minima{6};
+auto por_valor = [minima](int nota) { return nota >= minima; };
+auto por_referencia = [&minima](int nota) { return nota >= minima; };
+
+minima = 7;
+std::cout << por_valor(6) << '\n';       // 1: conserva a cópia de valor 6.
+std::cout << por_referencia(6) << '\n';  // 0: consulta o valor atual, 7.
+```
+
+| Captura | Comportamento |
+| --- | --- |
+| `[]` | Sem capturas. |
+| `[x]` | Captura `x` por valor. |
+| `[&x]` | Captura `x` por referência. |
+| `[=]` | Captura por valor as variáveis locais necessárias. |
+| `[&]` | Captura por referência as variáveis locais necessárias. |
+| `[x, &y]` | Captura `x` por valor e `y` por referência. |
+| `[=, &x]` | Captura `x` por referência e as demais necessárias por valor. |
+| `[&, x]` | Captura `x` por valor e as demais necessárias por referência. |
+
+> A captura por referência não prolonga o tempo de vida do objeto. Se uma função retornar uma *lambda* que captura uma variável local comum por referência, acessar essa variável após o retorno causa comportamento indefinido.
+
+### *Lambdas* como Argumentos:
+
+A função `std::ranges::count_if`, disponível em `<algorithm>` desde C++20, conta os elementos que satisfazem uma condição. Utilizando as *lambdas* anteriores, basta trocar o argumento para alterar o critério de aprovação.
+
+```cpp
+int notas[]{8, 5, 9, 6, 4};
+std::cout << std::ranges::count_if(notas, por_valor) << '\n';       // 3: 8, 9 e 6.
+std::cout << std::ranges::count_if(notas, por_referencia) << '\n';  // 2: 8 e 9.
+```
+
+### Captura de `this`:
+
+> O ponteiro `this` e os métodos de instância serão apresentados no capítulo de Programação Orientada a Objetos.
+
+Em um método de instância, `[this]` captura o ponteiro para o objeto original. Desde C++17, `[*this]` permite capturar uma cópia do objeto.
+
+```cpp
+struct Avaliacao {
+    int minima{6};
+
+    auto criterio() const {
+        return [this](int nota) { return nota >= minima; };
+    }
+};
+
+Avaliacao avaliacao{};
+auto aprovado = avaliacao.criterio();
+avaliacao.minima = 7;
+std::cout << aprovado(6) << '\n';  // 0.
+```
+
+Com `[this]`, a *lambda* consulta `this->minima`, que passou a valer `7`. Com `[*this]`, a cópia manteria `6` e a saída seria `1`.
+
+> Capturar `this` não prolonga a vida do objeto original. Acessar seus membros por esse ponteiro após a destruição do objeto causa comportamento indefinido.
+
+### Alteração de Cópias com `mutable`:
+
+Por padrão, a *lambda* trata as cópias capturadas como constantes. `mutable` permite alterá-las e conservar as alterações entre chamadas do mesmo objeto.
+
+```cpp
+int contador{0};
+auto proximo = [contador]() mutable { return ++contador; };
+
+std::cout << proximo() << '\n';  // 1.
+std::cout << proximo() << '\n';  // 2.
+std::cout << contador << '\n';   // 0.
+```
+
+Com `[&contador]`, o incremento alteraria a variável original e dispensaria `mutable`.
+
 ## Escopos e Organização de Nomes:
 
 ### Escopo e Sombreamento:
@@ -2531,7 +2626,7 @@ Uma alteração em um cabeçalho pode exigir a recompilação de vários arquivo
 
 A **programação genérica** permite escrever funções e classes cujo funcionamento pode ser aplicado a diferentes tipos de dados. Em C++, um dos principais recursos utilizados para essa finalidade são os ***templates*** (modelos).
 
-Um *template* permite parametrizar uma definição, deixando determinadas informações, como os tipos utilizados, para serem especificadas ou deduzidas durante a compilação.
+> Um *template* permite parametrizar uma definição, deixando determinadas informações, como os tipos utilizados, para serem especificadas ou deduzidas **durante a compilação**.
 
 ## *Templates* de Função e Dedução de Tipos:
 
@@ -2676,7 +2771,7 @@ Par<Aluno> alunos{Aluno{"Ana", 8.0}, Aluno{"Bruno", 6.5}};
 
 Na instanciação implícita de uma classe genérica, os corpos de seus métodos comuns são normalmente instanciados conforme a necessidade. Por isso, é possível criar o objeto `alunos` e encontrar o erro apenas ao utilizar `maior()`.
 
-A sobrecarga de `operator>` para `Aluno`, estabelecendo um critério de comparação entre alunos, permitiria utilizar esse método.
+> A sobrecarga de `operator>` para `Aluno`, estabelecendo um critério de comparação entre alunos, permitiria utilizar esse método.
 
 ### Utilização na Biblioteca Padrão:
 
