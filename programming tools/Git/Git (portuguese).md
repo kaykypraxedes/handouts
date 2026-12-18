@@ -29,7 +29,7 @@ O **Git** é um sistema de controle de versões: registra estados de um projeto 
 
 O histórico fica no próprio computador. Não é necessário ter uma conta em um serviço ou uma conexão com a internet para registrar alterações localmente.
 
-**GitHub**, **GitLab** e **Bitbucket** são serviços que hospedam repositórios Git e oferecem recursos de colaboração. Eles utilizam o Git, mas não são o Git; o uso de repositórios remotos é explicado no capítulo 3.
+> **GitHub**, **GitLab** e **Bitbucket** são serviços que hospedam repositórios Git e oferecem recursos de colaboração. Eles utilizam o Git, mas não são o Git; o uso de repositórios remotos é explicado no capítulo 3.
 
 ## Repositório e *Commits*:
 
@@ -37,7 +37,7 @@ Um **repositório** reúne os arquivos do projeto e os dados que o Git utiliza p
 
 Um ***commit*** é um registro de uma versão do projeto. Ele associa uma fotografia lógica dos arquivos (*snapshot*) a informações como autor, data, mensagem e versões anteriores. A mensagem descreve o que foi feito; o identificador, também chamado de *hash*, permite localizar esse registro.
 
-O identificador pode aparecer abreviado, como `a1b2c3d`. Alterar o conteúdo ou a mensagem de um *commit* produz outro *commit*, com outro identificador.
+> O identificador pode aparecer abreviado, como `a1b2c3d`. Alterar o conteúdo ou a mensagem de um *commit* produz outro *commit*, com outro identificador.
 
 ## Diretório de Trabalho, Preparação e Histórico:
 
@@ -53,7 +53,7 @@ O fluxo comum consiste em editar os arquivos, selecionar as alterações com `gi
 
 Um arquivo novo é **não rastreado** (*untracked*) até ser adicionado ao Git. Depois disso, suas alterações podem estar **modificadas** (*modified*, ainda não preparadas) ou **preparadas** (*staged*, selecionadas para o próximo registro). Quando o arquivo corresponde ao estado registrado, ele está **não modificado** (*unmodified*).
 
-Um mesmo arquivo pode ter alterações preparadas e outras não preparadas. Por exemplo, se você executar `git add` e depois editar novamente o arquivo, o próximo *commit* incluirá a versão preparada antes dessa última edição. É necessário outro `git add` para atualizar a preparação.
+> Um mesmo arquivo pode ter alterações preparadas e outras não preparadas. Por exemplo, se você executar `git add` e depois editar novamente o arquivo, o próximo *commit* incluirá a versão preparada antes dessa última edição. É necessário outro `git add` para atualizar a preparação.
 
 ## *Branches* e `HEAD`:
 
@@ -61,7 +61,7 @@ Uma ***branch*** representa uma linha de desenvolvimento. Ela aponta para um *co
 
 Normalmente, **`HEAD`** indica a *branch* selecionada; quando usado como referência a uma versão, representa o *commit* atual dessa *branch*. `HEAD~1` indica seu antecessor e `HEAD~2`, dois passos para trás. Em uma mesclagem, essa contagem acompanha a linha do primeiro pai, e não a ordem das datas dos *commits*.
 
-Nos exemplos, `main` é o nome da *branch* principal. Esse nome é uma convenção e pode ser diferente em outros projetos.
+> Nos exemplos, `main` é o nome da *branch* principal. Esse nome é uma convenção e pode ser diferente em outros projetos.
 
 ## Instalação:
 
@@ -158,7 +158,9 @@ O `.gitignore` não interrompe o rastreamento de arquivos já adicionados. Para 
 
 - `git rm --cached {arquivo}` - Prepara a remoção do arquivo do versionamento, sem apagar a cópia local. `-r` permite aplicar a operação a um diretório.
 
-Depois, inclua o caminho no `.gitignore` e registre ambas as alterações em um *commit*. Isso não remove o arquivo dos *commits* anteriores. Se uma credencial já foi publicada, removê-la do projeto não basta: ela deve ser revogada no serviço correspondente.
+Depois, inclua o caminho no `.gitignore` e registre ambas as alterações em um *commit*. 
+
+> Isso não remove o arquivo dos *commits* anteriores. Se uma credencial já foi publicada, removê-la do projeto não basta: ela deve ser revogada no serviço correspondente.
 
 ## Restaurar Arquivos e Retirar da Preparação:
 
@@ -192,7 +194,7 @@ git commit --amend --no-edit
 
 Para alterar apenas a mensagem, use `git commit --amend -m "Nova mensagem"` sem outras alterações preparadas. Caso existam, elas também serão incluídas.
 
-O identificador do *commit* muda. Utilize essa correção preferencialmente antes de publicar o registro; substituir *commits* que outras pessoas já utilizam exige coordenação.
+> O identificador do *commit* muda. Utilize essa correção preferencialmente antes de publicar o registro; substituir *commits* que outras pessoas já utilizam exige coordenação.
 
 ## Desfazer *Commits*:
 
@@ -411,59 +413,97 @@ git remote add origin https://github.com/usuario/projeto.git
 
 ## Autenticação e Credenciais:
 
-O nome e o e-mail configurados em `user.name` e `user.email` identificam a autoria dos *commits*. A **autenticação** determina qual conta acessa o servidor e quais operações ela pode realizar. Alterar o e-mail local não troca a conta autenticada.
+O nome e o e-mail configurados em `user.name` e `user.email` identificam a autoria dos *commits*. A **autenticação** identifica a conta que acessa o servidor, enquanto a **autorização** determina quais operações ela pode realizar. Alterar o e-mail local não troca a conta autenticada.
 
-Repositórios públicos normalmente permitem leitura sem autenticação. O envio de alterações e o acesso a projetos privados exigem credenciais e permissão. A URL escolhida determina o método utilizado, principalmente HTTPS ou SSH.
+Repositórios públicos normalmente permitem leitura sem autenticação. O envio de alterações e o acesso a projetos privados exigem credenciais e permissões adequadas. A URL do remoto determina o protocolo utilizado, principalmente HTTPS ou SSH.
 
 ### HTTPS e Armazenamento de Credenciais:
 
-Uma URL HTTPS tem a forma `https://servidor/usuario/projeto.git`. O serviço pode autenticar por navegador ou solicitar uma credencial, como um **token**: um código que autoriza operações dentro das permissões concedidas.
+Uma URL HTTPS possui a forma `https://servidor/usuario/projeto.git`. Ao realizar uma operação que exige autenticação, como `git push`, o Git pode solicitar o usuário e a senha ou iniciar a autenticação pelo navegador.
 
-No GitHub, a senha comum da conta não autentica operações Git por HTTPS. Ao inserir as credenciais manualmente, informe o usuário e utilize um *Personal Access Token* no campo de senha. Outros serviços possuem seus próprios procedimentos.
+> No GitHub, a senha convencional da conta deve ser substituída por um ***Personal Access Token*** (PAT), gerado nas [configurações da conta](https://github.com/settings/tokens), com as permissões necessárias para acessar o repositório.
 
-Um ***credential helper*** guarda ou recupera credenciais para evitar digitá-las a cada operação. Os mecanismos abaixo são alternativas, não etapas para executar em sequência.
+Um ***credential helper*** permite armazenar ou recuperar credenciais, evitando digitá-las a cada operação. Os mecanismos abaixo são alternativas.
 
-| Mecanismo | Utilidade e Uso Básico |
-| --- | --- |
-| `cache` | Guarda temporariamente em memória, em sistemas com suporte, como Linux. Configure com `git config --global credential.helper 'cache --timeout=3600'` para manter por até uma hora. |
-| `store` | Grava em arquivo sem criptografia. É habilitado com `git config --global credential.helper store`, mas expõe o token a quem puder ler o arquivo; prefira um cofre de credenciais. |
-| Git Credential Manager | Gerencia autenticação HTTPS e integração com armazenamento de credenciais. Depois de instalado, `git credential-manager configure` configura seu uso pelo Git. |
-| GitHub CLI | Oferece autenticação pelo navegador e pode fornecer a credencial ao Git. É específico para GitHub, incluindo suas instalações empresariais. |
+- **`cache`:** armazena temporariamente as credenciais em memória, em sistemas com suporte, como Linux.
 
-No Git Credential Manager, Windows e macOS possuem cofres padrão; no Linux é necessário selecionar e configurar um armazenamento compatível. Consulte as instruções oficiais de [instalação](https://github.com/git-ecosystem/git-credential-manager#download-and-install), [uso](https://github.com/git-ecosystem/git-credential-manager/blob/main/docs/usage.md) e [armazenamento](https://github.com/git-ecosystem/git-credential-manager/blob/main/docs/credstores.md).
+    ```bash
+    git config --global credential.helper 'cache --timeout=3600'
+    ```
 
-Com o [GitHub CLI](https://cli.github.com/) instalado:
+    Na próxima operação que exigir autenticação, informe as credenciais caso solicitado. Após a autenticação, elas serão mantidas por até uma hora. Utilize `git credential-cache exit` para descartá-las antecipadamente.
 
-- `gh auth login` - Inicia a autenticação; escolha HTTPS e o fluxo pelo navegador para esse uso.
+- **`store`:** armazena as credenciais em disco, inclusive entre reinicializações.
 
-- `gh auth setup-git` - Configura o Git para aproveitar a autenticação do GitHub CLI.
+    ```bash
+    git config --global credential.helper store
+    ```
 
-- `gh auth status` - Confere a conta e a autenticação utilizadas pela ferramenta.
+    O comando apenas habilita o armazenamento. No próximo `git push`, caso solicitado, informe o usuário e o *token*. Após a autenticação bem-sucedida, os dados serão gravados e reutilizados automaticamente.
 
-O GitHub CLI tenta usar o cofre do sistema, mas pode recorrer a arquivo sem criptografia se ele não estiver disponível. Confira os avisos de autenticação. Tokens não devem ser incluídos no projeto nem na URL do remoto.
+    > As credenciais são armazenadas sem criptografia, normalmente em `~/.git-credentials`. Prefira mecanismos integrados ao cofre de credenciais do sistema.
+
+- **Git Credential Manager:** permite autenticação pelo navegador e integração com o armazenamento seguro do sistema. Após a [instalação](https://github.com/git-ecosystem/git-credential-manager#download-and-install), caso não esteja configurado, execute:
+
+    ```bash
+    git credential-manager configure
+    ```
+
+    Na próxima operação que exigir autenticação, siga as instruções de acesso à conta. O gerenciador cuidará das autenticações seguintes.
+
+    > Windows e macOS possuem cofres padrão. No Linux, é necessário selecionar um [mecanismo de armazenamento](https://github.com/git-ecosystem/git-credential-manager/blob/main/docs/credstores.md).
+
+- **GitHub CLI:** permite autenticar uma conta do GitHub pelo navegador. Com a [ferramenta](https://cli.github.com/) instalada, execute:
+
+    ```bash
+    gh auth login      # Selecione HTTPS e autenticação pelo navegador.
+    gh auth setup-git  # Configura o Git para utilizar essas credenciais.
+    gh auth status     # Verifica a autenticação.
+    ```
+
+    > Na ausência de um cofre disponível, a ferramenta pode armazenar o token em um arquivo sem criptografia.
+
+Para consultar ou remover a configuração dos mecanismos de armazenamento:
+
+```bash
+git config --show-origin --get-all credential.helper
+git config --global --unset-all credential.helper
+```
+
+> Remover a configuração não apaga as credenciais já armazenadas. Nunca inclua *tokens* no projeto ou na URL do remoto.
 
 ### SSH:
 
-No SSH, a autenticação utiliza um par de chaves: a **pública** é cadastrada no serviço; a **privada** permanece no computador. Uma senha de proteção (*passphrase*) pode proteger o arquivo da chave privada.
+O SSH utiliza um par de chaves criptográficas. A **chave pública** é cadastrada no servidor e a **chave privada** permanece no computador.
 
-Para criar e carregar uma chave, em Bash ou Git Bash:
+Para gerar um par de chaves, utilizando Bash ou Git Bash:
 
 ```bash
 ssh-keygen -t ed25519 -C "email@exemplo.com"
-eval "$(ssh-agent -s)"
-ssh-add ~/.ssh/id_ed25519
 ```
 
-Os dois últimos comandos pressupõem que você aceitou o caminho padrão na criação. Se já existir uma chave nesse caminho, não a sobrescreva sem verificar seu uso. Cadastre no serviço o conteúdo de `~/.ssh/id_ed25519.pub`; nunca envie o arquivo sem `.pub`.
+Pressione `Enter` para aceitar o caminho padrão e, se desejar, informe uma senha de proteção (*passphrase*). Caso já exista uma chave nesse caminho, verifique sua utilização antes de sobrescrevê-la.
 
-Copie a URL SSH fornecida pelo serviço e utilize-a na clonagem ou na configuração do remoto. Por exemplo, no GitHub:
+Em seguida, carregue a chave privada e copie o conteúdo da chave pública:
+
+```bash
+eval "$(ssh-agent -s)"       # Inicia o agente.
+ssh-add ~/.ssh/id_ed25519    # Carrega a chave privada.
+cat ~/.ssh/id_ed25519.pub    # Exibe a chave pública.
+```
+
+Cadastre o conteúdo apresentado nas configurações SSH do servidor. No GitHub, acesse `Settings > SSH and GPG keys > New SSH key`.
+
+Para testar a autenticação e alterar um remoto existente para SSH:
 
 ```bash
 ssh -T git@github.com
 git remote set-url origin git@github.com:usuario/projeto.git
 ```
 
-Na primeira conexão, confira a identificação do servidor com a documentação oficial antes de aceitá-la. O primeiro comando testa a autenticação; o segundo altera um remoto já existente. O `ssh-agent` permite reutilizar a chave carregada durante a sessão.
+Na primeira conexão, confira a [identificação do servidor](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/githubs-ssh-key-fingerprints) antes de aceitá-la. As próximas operações utilizarão a chave SSH automaticamente.
+
+> O `ssh-agent` permite reutilizar a chave carregada durante a sessão. Nunca compartilhe a chave privada, correspondente ao arquivo sem a extensão `.pub`.
 
 ## Enviar e Receber Alterações:
 

@@ -29,7 +29,7 @@
 
 The history stays on the computer itself. It is not necessary to have an account on a service or an internet connection to record changes locally.
 
-**GitHub**, **GitLab**, and **Bitbucket** are services that host Git repositories and offer collaboration features. They use Git, but they are not Git; the use of remote repositories is explained in chapter 3.
+> **GitHub**, **GitLab**, and **Bitbucket** are services that host Git repositories and offer collaboration features. They use Git, but they are not Git; the use of remote repositories is explained in chapter 3.
 
 ## Repository and Commits:
 
@@ -37,7 +37,7 @@ A **repository** gathers the project files and the data Git uses to track its hi
 
 A **commit** is a record of a version of the project. It associates a logical snapshot of the files with information such as author, date, message, and previous versions. The message describes what was done; the identifier, also called a hash, allows locating that record.
 
-The identifier can appear abbreviated, such as `a1b2c3d`. Changing the content or the message of a commit produces another commit, with another identifier.
+> The identifier can appear abbreviated, such as `a1b2c3d`. Changing the content or the message of a commit produces another commit, with another identifier.
 
 ## Working Directory, Staging, and History:
 
@@ -53,7 +53,7 @@ The common flow consists of editing the files, selecting the changes with `git a
 
 A new file is **untracked** (untracked) until it is added to Git. After that, its changes can be **modified** (modified, not yet staged) or **staged** (staged, selected for the next record). When the file matches the recorded state, it is **unmodified** (unmodified).
 
-The same file can have staged changes and other unstaged changes. For example, if you run `git add` and then edit the file again, the next commit will include the version staged before that last edit. Another `git add` is needed to update the staging.
+> The same file can have staged changes and other unstaged changes. For example, if you run `git add` and then edit the file again, the next commit will include the version staged before that last edit. Another `git add` is needed to update the staging.
 
 ## Branches and `HEAD`:
 
@@ -61,7 +61,7 @@ A **branch** represents a line of development. It points to a commit and advance
 
 Normally, **`HEAD`** indicates the selected branch; when used as a reference to a version, it represents the current commit of that branch. `HEAD~1` indicates its predecessor and `HEAD~2`, two steps back. In a merge, this count follows the line of the first parent, not the order of the commits' dates.
 
-In the examples, `main` is the name of the main branch. This name is a convention and can be different in other projects.
+> In the examples, `main` is the name of the main branch. This name is a convention and can be different in other projects.
 
 ## Installation:
 
@@ -158,7 +158,9 @@ The `.gitignore` does not interrupt the tracking of files already added. To stop
 
 - `git rm --cached {file}` - Stages the removal of the file from versioning, without deleting the local copy. `-r` allows applying the operation to a directory.
 
-Then, include the path in `.gitignore` and record both changes in a commit. This does not remove the file from previous commits. If a credential has already been published, removing it from the project is not enough: it must be revoked on the corresponding service.
+Then, include the path in `.gitignore` and record both changes in a commit. 
+
+> This does not remove the file from previous commits. If a credential has already been published, removing it from the project is not enough: it must be revoked on the corresponding service.
 
 ## Restoring Files and Removing from Staging:
 
@@ -192,7 +194,7 @@ git commit --amend --no-edit
 
 To change only the message, use `git commit --amend -m "Nova mensagem"` without other staged changes. If they exist, they will also be included.
 
-The commit identifier changes. Use this correction preferably before publishing the record; replacing commits that other people already use requires coordination.
+> The commit identifier changes. Use this correction preferably before publishing the record; replacing commits that other people already use requires coordination.
 
 ## Undoing Commits:
 
@@ -411,59 +413,97 @@ git remote add origin https://github.com/usuario/projeto.git
 
 ## Authentication and Credentials:
 
-The name and email configured in `user.name` and `user.email` identify the authorship of the commits. **Authentication** determines which account accesses the server and which operations it can perform. Changing the local email does not switch the authenticated account.
+The name and email configured in `user.name` and `user.email` identify the authorship of commits. **Authentication** identifies the account accessing the server, while **authorization** determines which operations it can perform. Changing the local email does not change the authenticated account.
 
-Public repositories normally allow reading without authentication. Sending changes and accessing private projects require credentials and permission. The chosen URL determines the method used, mainly HTTPS or SSH.
+Public repositories usually allow read access without authentication. Pushing changes and accessing private projects require appropriate credentials and permissions. The remote URL determines the protocol used, primarily HTTPS or SSH.
 
 ### HTTPS and Credential Storage:
 
-An HTTPS URL has the form `https://server/user/project.git`. The service can authenticate through the browser or request a credential, such as a **token**: a code that authorizes operations within the granted permissions.
+An HTTPS URL has the format `https://server/user/project.git`. When performing an operation that requires authentication, such as `git push`, Git may request a username and password or initiate browser-based authentication.
 
-On GitHub, the account's common password does not authenticate Git operations over HTTPS. When entering credentials manually, inform the user and use a Personal Access Token in the password field. Other services have their own procedures.
+> On GitHub, the conventional account password must be replaced by a **Personal Access Token** (PAT), generated in the [account settings](https://github.com/settings/tokens), with the necessary permissions to access the repository.
 
-A **credential helper** stores or retrieves credentials to avoid typing them on each operation. The mechanisms below are alternatives, not steps to run in sequence.
+A **credential helper** allows credentials to be stored or retrieved, avoiding the need to enter them for every operation. The mechanisms below are alternatives.
 
-| Mechanism | Purpose and Basic Use |
-| --- | --- |
-| `cache` | Stores temporarily in memory, on supported systems, such as Linux. Configure with `git config --global credential.helper 'cache --timeout=3600'` to keep for up to one hour. |
-| `store` | Writes to a file without encryption. It is enabled with `git config --global credential.helper store`, but exposes the token to anyone who can read the file; prefer a credential vault. |
-| Git Credential Manager | Manages HTTPS authentication and integration with credential storage. Once installed, `git credential-manager configure` configures its use by Git. |
-| GitHub CLI | Offers authentication through the browser and can provide the credential to Git. It is specific to GitHub, including its enterprise installations. |
+- **`cache`:** temporarily stores credentials in memory on supported systems, such as Linux.
 
-In Git Credential Manager, Windows and macOS have default vaults; on Linux it is necessary to select and configure compatible storage. Consult the official instructions for [installation](https://github.com/git-ecosystem/git-credential-manager#download-and-install), [usage](https://github.com/git-ecosystem/git-credential-manager/blob/main/docs/usage.md), and [storage](https://github.com/git-ecosystem/git-credential-manager/blob/main/docs/credstores.md).
+    ```bash
+    git config --global credential.helper 'cache --timeout=3600'
+    ```
 
-With [GitHub CLI](https://cli.github.com/) installed:
+    On the next operation that requires authentication, enter the credentials if prompted. After authentication, they will be retained for up to one hour. Use `git credential-cache exit` to discard them earlier.
 
-- `gh auth login` - Starts authentication; choose HTTPS and the browser flow for this use.
+- **`store`:** stores credentials on disk, preserving them across restarts.
 
-- `gh auth setup-git` - Configures Git to take advantage of GitHub CLI authentication.
+    ```bash
+    git config --global credential.helper store
+    ```
 
-- `gh auth status` - Checks the account and authentication used by the tool.
+    The command only enables storage. On the next `git push`, if prompted, enter the username and token. After successful authentication, the credentials will be stored and automatically reused.
 
-GitHub CLI tries to use the system vault, but may resort to a file without encryption if it is not available. Check the authentication warnings. Tokens should not be included in the project nor in the remote URL.
+    > Credentials are stored without encryption, usually in `~/.git-credentials`. Prefer mechanisms integrated with the system's credential store.
+
+- **Git Credential Manager:** provides browser-based authentication and integration with the system's secure credential storage. After [installation](https://github.com/git-ecosystem/git-credential-manager#download-and-install), if not already configured, run:
+
+    ```bash
+    git credential-manager configure
+    ```
+
+    On the next operation that requires authentication, follow the sign-in instructions. The manager will handle subsequent authentication requests.
+
+    > Windows and macOS have default credential stores. On Linux, a [storage mechanism](https://github.com/git-ecosystem/git-credential-manager/blob/main/docs/credstores.md) must be selected.
+
+- **GitHub CLI:** allows a GitHub account to be authenticated through the browser. With the [tool](https://cli.github.com/) installed, run:
+
+    ```bash
+    gh auth login      # Select HTTPS and browser-based authentication.
+    gh auth setup-git  # Configures Git to use these credentials.
+    gh auth status     # Checks the authentication status.
+    ```
+
+    > If no credential store is available, the tool may store the token in an unencrypted file.
+
+To inspect or remove the credential helper configuration:
+
+```bash
+git config --show-origin --get-all credential.helper
+git config --global --unset-all credential.helper
+```
+
+> Removing the configuration does not delete previously stored credentials. Never include tokens in the project or in the remote URL.
 
 ### SSH:
 
-In SSH, authentication uses a key pair: the **public** one is registered on the service; the **private** one stays on the computer. A protection password (passphrase) can protect the private key file.
+SSH uses a pair of cryptographic keys. The **public key** is registered with the server, while the **private key** remains on the computer.
 
-To create and load a key, in Bash or Git Bash:
+To generate a key pair using Bash or Git Bash:
 
 ```bash
-ssh-keygen -t ed25519 -C "email@exemplo.com"
-eval "$(ssh-agent -s)"
-ssh-add ~/.ssh/id_ed25519
+ssh-keygen -t ed25519 -C "email@example.com"
 ```
 
-The last two commands assume that you accepted the default path on creation. If a key already exists at that path, do not overwrite it without checking its use. Register on the service the content of `~/.ssh/id_ed25519.pub`; never send the file without `.pub`.
+Press `Enter` to accept the default path and, optionally, enter a passphrase. If a key already exists at that path, check whether it is in use before overwriting it.
 
-Copy the SSH URL provided by the service and use it in cloning or in the remote configuration. For example, on GitHub:
+Next, load the private key and copy the contents of the public key:
+
+```bash
+eval "$(ssh-agent -s)"       # Starts the agent.
+ssh-add ~/.ssh/id_ed25519    # Loads the private key.
+cat ~/.ssh/id_ed25519.pub    # Displays the public key.
+```
+
+Register the displayed contents in the server's SSH settings. On GitHub, navigate to `Settings > SSH and GPG keys > New SSH key`.
+
+To test authentication and change an existing remote to SSH:
 
 ```bash
 ssh -T git@github.com
-git remote set-url origin git@github.com:usuario/projeto.git
+git remote set-url origin git@github.com:user/project.git
 ```
 
-On the first connection, check the server identification with the official documentation before accepting it. The first command tests authentication; the second changes an already existing remote. The `ssh-agent` allows reusing the loaded key during the session.
+On the first connection, verify the [server's identity](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/githubs-ssh-key-fingerprints) before accepting it. Subsequent operations will automatically use the SSH key.
+
+> The `ssh-agent` allows the loaded key to be reused throughout the session. Never share the private key, which corresponds to the file without the `.pub` extension.
 
 ## Sending and Receiving Changes:
 
